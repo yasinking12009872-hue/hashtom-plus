@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ویدئوساز | هشتم‌پلاس</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial;
+  background:#f0f7f3;
+  color:#183b2b;
+}
+header{
+  background:#087c50;
+  color:white;
+  padding:22px 15px;
+  text-align:center;
+}
+header h1{margin:0 0 8px}
+.container{
+  max-width:750px;
+  margin:22px auto;
+  padding:15px;
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:18px;
+  margin-bottom:16px;
+  box-shadow:0 4px 15px #0000000c;
+}
+h2{font-size:19px;margin-top:0}
+label{display:block;margin:13px 0}
+input[type=text],textarea,input[type=number]{
+  width:100%;
+  padding:13px;
+  border:1px solid #cbd9d0;
+  border-radius:10px;
+  font-family:inherit;
+  font-size:15px;
+  margin-top:7px;
+}
+textarea{min-height:150px;resize:vertical}
+.option{
+  border:1px solid #d5e5db;
+  padding:13px;
+  border-radius:12px;
+  margin:9px 0;
+}
+button{
+  border:0;
+  border-radius:12px;
+  padding:14px;
+  font-family:inherit;
+  font-size:16px;
+  cursor:pointer;
+  width:100%;
+  margin-top:10px;
+  background:#087c50;
+  color:white;
+}
+button:disabled{opacity:.5}
+.stop{background:#bd3434}
+progress{width:100%;height:18px}
+#customBox{display:none}
+#status{
+  line-height:2;
+  color:#087c50;
+  margin-top:12px;
+}
+canvas{
+  width:100%;
+  max-width:600px;
+  display:block;
+  margin:15px auto;
+  border-radius:14px;
+  background:#102f28;
+}
+.download{
+  display:none;
+  text-align:center;
+  padding:15px;
+  background:#e2f5e9;
+  border-radius:12px;
+  color:#087c50;
+  font-weight:bold;
+  margin-top:15px;
+}
+a{color:inherit}
+.back{
+  display:inline-block;
+  color:white;
+  margin-top:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎬 ویدئوساز هشتم‌پلاس</h1>
+  <p>متنت را به یک ویدئوی آموزشی تبدیل کن</p>
+  <a class="back" href="index.html">⬅ بازگشت به صفحه اصلی</a>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>۱. موضوع ویدئو</h2>
+
+    <label>
+      عنوان ویدئو:
+      <input id="videoTitle" type="text"
+      placeholder="مثلاً آموزش فصل اول علوم هشتم">
+    </label>
+
+    <label>
+      متن آموزشی:
+      <textarea id="videoText"
+      placeholder="متن درس یا توضیحات خود را اینجا بنویس..."></textarea>
+    </label>
+  </div>
+
+  <div class="card">
+    <h2>۲. مدت زمان ویدئو</h2>
+
+    <label class="option">
+      <input type="radio" name="duration" value="short" checked>
+      ⚡ کوتاه — ۱ دقیقه
+    </label>
+
+    <label class="option">
+      <input type="radio" name="duration" value="long">
+      🎥 بلند — ۱۰ دقیقه
+    </label>
+
+    <label class="option">
+      <input type="radio" name="duration" value="custom">
+      ⏱ سفارشی — انتخاب مدت دلخواه
+    </label>
+
+    <div id="customBox">
+      <label>
+        مدت ویدئو به دقیقه:
+        <input id="customMinutes" type="number"
+        min="1" max="30" value="3">
+      </label>
+      <small>حداقل ۱ و حداکثر ۳۰ دقیقه</small>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>۳. ساخت ویدئو</h2>
+
+    <button id="startButton">🚀 شروع ساخت ویدئو</button>
+    <button id="stopButton" class="stop" disabled>
+      توقف ویدئو
+    </button>
+
+    <p id="status">آماده ساخت ویدئو هستیم!</p>
+    <progress id="progress" value="0" max="100"></progress>
+
+    <canvas id="canvas" width="1280" height="720"></canvas>
+
+    <a id="download" class="download">
+      ⬇ دریافت ویدئوی ساخته‌شده
+    </a>
+  </div>
+
+</div>
+
+<script>
+const titleInput = document.getElementById("videoTitle");
+const textInput = document.getElementById("videoText");
+const customBox = document.getElementById("customBox");
+const customInput = document.getElementById("customMinutes");
+const startButton = document.getElementById("startButton");
+const stopButton = document.getElementById("stopButton");
+const statusText = document.getElementById("status");
+const progress = document.getElementById("progress");
+const download = document.getElementById("download");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let recorder = null;
+let animationId = null;
+let startedAt = 0;
+let totalTime = 0;
+let scenes = [];
+let chunks = [];
+let finished = false;
+
+document.querySelectorAll('input[name="duration"]').forEach(radio=>{
+  radio.addEventListener("change",()=>{
+    customBox.style.display =
+      radio.value === "custom" && radio.checked
+      ? "block" : "none";
+  });
+});
+
+function makeScenes(text){
+  const words = text.trim().split(/\s+/);
+  const result = [];
+  let current = "";
+
+  words.forEach(word=>{
+    if((current + " " + word).length > 150 && current){
+      result.push(current);
+      current = word;
+    }else{
+      current += (current ? " " : "") + word;
+    }
+  });
+
+  if(current) result.push(current);
+  return result.length ? result : ["به هشتم‌پلاس خوش آمدید!"];
+}
+
+function drawScene(index, percent){
+  const w = canvas.width;
+  const h = canvas.height;
+
+  const gradient = ctx.createLinearGradient(0,0,w,h);
+  gradient.addColorStop(0,"#075b42");
+  gradient.addColorStop(1,"#123c65");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0,0,w,h);
+
+  ctx.fillStyle="#ffffff";
+  ctx.textAlign="center";
+  ctx.direction="rtl";
+
+  ctx.font="bold 48px Tahoma";
+  ctx.fillText(titleInput.value.trim() || "آموزش هشتم‌پلاس",w/2,125);
+
+  ctx.fillStyle="#b7f5d2";
+  ctx.font="30px Tahoma";
+  ctx.fillText("یادگیری آسان و جذاب",w/2,190);
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="34px Tahoma";
+
+  const words = scenes[index].split(/\s+/);
+  const lines = [];
+  let line = "";
+
+  words.forEach(word=>{
+    const test = line ? line+" "+word : word;
+    if(ctx.measureText(test).width > 1050 && line){
+      lines.push(line);
+      line = word;
+    }else{
+      line = test;
+    }
+  });
+  if(line) lines.push(line);
+
+  const visibleLines = lines.slice(0,8);
+  const startY = 320 - (visibleLines.length*24);
+
+  visibleLines.forEach((item,i)=>{
+    ctx.fillText(item,w/2,startY+i*65);
+  });
+
+  ctx.fillStyle="#d7f5e5";
+  ctx.font="23px Tahoma";
+  ctx.fillText("هشتم‌پلاس | آموزش پایه هشتم",w/2,650);
+
+  ctx.fillStyle="#ffffff";
+  ctx.fillRect(100,685,1080,9);
+  ctx.fillStyle="#50e0a1";
+  ctx.fillRect(100,685,1080*percent,9);
+}
+
+function stopRecording(){
+  if(recorder && recorder.state === "recording"){
+    recorder.stop();
+  }
+}
+
+function finishVideo(){
+  if(finished) return;
+  finished = true;
+
+  cancelAnimationFrame(animationId);
+  stopButton.disabled = true;
+  startButton.disabled = false;
+  statusText.textContent = "در حال آماده‌سازی فایل ویدئو...";
+
+  if(recorder && recorder.state !== "inactive"){
+    recorder.stop();
+  }
+}
+
+function animate(){
+  if(!recorder || recorder.state !== "recording") return;
+
+  const elapsed = Date.now() - startedAt;
+  const percent = Math.min(elapsed / totalTime,1);
+
+  const sceneDuration = 8000;
+  const sceneIndex = Math.floor(elapsed / sceneDuration) % scenes.length;
+
+  drawScene(sceneIndex,percent);
+  progress.value = percent * 100;
+
+  const remaining = Math.max(0,Math.ceil((totalTime-elapsed)/1000));
+  statusText.textContent =
+    "در حال ساخت ویدئو... زمان باقی‌مانده: " + remaining + " ثانیه";
+
+  if(elapsed >= totalTime){
+    finishVideo();
+    return;
+  }
+
+  animationId = requestAnimationFrame(animate);
+}
+
+startButton.addEventListener("click",()=>{
+  if(!window.MediaRecorder || !canvas.captureStream){
+    statusText.textContent =
+      "مرورگر شما از ضبط ویدئو پشتیبانی نمی‌کند.";
+    return;
+  }
+
+  const text = textInput.value.trim();
+
+  if(!text){
+    statusText.textContent = "لطفاً متن آموزشی را وارد کن.";
+    return;
+  }
+
+  const selected = document.querySelector(
+    'input[name="duration"]:checked'
+  ).value;
+
+  if(selected === "short"){
+    totalTime = 60 * 1000;
+  }else if(selected === "long"){
+    totalTime = 10 * 60 * 1000;
+  }else{
+    const minutes = Number(customInput.value);
+
+    if(!Number.isInteger(minutes) || minutes < 1 || minutes > 30){
+      statusText.textContent =
+        "مدت ویدئو باید بین ۱ تا ۳۰ دقیقه باشد.";
+      return;
+    }
+
+    totalTime = minutes * 60 * 1000;
+  }
+
+  scenes = makeScenes(text);
+  chunks = [];
+  finished = false;
+  download.style.display = "none";
+  progress.value = 0;
+
+  drawScene(0,0);
+
+  const stream = canvas.captureStream(15);
+
+  let mimeType = "";
+  const types = [
+    "video/webm;codecs=vp9",
+    "video/webm;codecs=vp8",
+    "video/webm"
+  ];
+
+  for(const type of types){
+    if(MediaRecorder.isTypeSupported(type)){
+      mimeType = type;
+      break;
+    }
+  }
+
+  if(!mimeType){
+    stream.getTracks().forEach(track=>track.stop());
+    statusText.textContent =
+      "فرمت ضبط ویدئو در این مرورگر پشتیبانی نمی‌شود.";
+    return;
+  }
+
+  try{
+    recorder = new MediaRecorder(stream,{mimeType});
+  }catch(error){
+    stream.getTracks().forEach(track=>track.stop());
+    statusText.textContent = "ساخت ضبط‌کننده ناموفق بود.";
+    return;
+  }
+
+  recorder.ondataavailable = event=>{
+    if(event.data && event.data.size > 0){
+      chunks.push(event.data);
+    }
+  };
+
+  recorder.onstop = ()=>{
+    stream.getTracks().forEach(track=>track.stop());
+
+    if(chunks.length === 0){
+      statusText.textContent = "فایل ویدئو ساخته نشد.";
+      return;
+    }
+
+    const blob = new Blob(chunks,{type:mimeType});
+    const url = URL.createObjectURL(blob);
+
+    download.href = url;
+    download.download = "hashtom-plus-video.webm";
+    download.style.display = "block";
+    download.textContent = "⬇ دریافت ویدئوی ساخته‌شده";
+
+    statusText.textContent =
+      "ویدئوی شما آماده است! روی دریافت ویدئو بزن.";
+
+    progress.value = 100;
+  };
+
+  recorder.onerror = ()=>{
+    statusText.textContent = "هنگام ضبط خطایی رخ داد.";
+    stream.getTracks().forEach(track=>track.stop());
+    startButton.disabled = false;
+    stopButton.disabled = true;
+  };
+
+  recorder.start(1000);
+  startedAt = Date.now();
+
+  startButton.disabled = true;
+  stopButton.disabled = false;
+
+  statusText.textContent = "ضبط ویدئو شروع شد...";
+  animate();
+});
+
+stopButton.addEventListener("click",()=>{
+  finishVideo();
+});
+</script>
+
+</body>
+</html>
