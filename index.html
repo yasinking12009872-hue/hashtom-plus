@@ -14,6 +14,8 @@ body{
   background:#f3f8f4;
   color:#183b2b;
 }
+[hidden]{display:none!important}
+
 header{
   background:#126b45;
   color:white;
@@ -22,6 +24,7 @@ header{
 }
 header h1{margin:0 0 10px;font-size:30px}
 header p{margin:0}
+
 nav{
   background:white;
   padding:12px;
@@ -37,6 +40,7 @@ nav a{
   margin:7px;
   font-weight:bold;
 }
+
 .container{max-width:1050px;margin:auto;padding:18px}
 .section-title{
   color:#126b45;
@@ -63,6 +67,7 @@ nav a{
   border:1px solid #dcece1;
 }
 .tool{border-right:4px solid #28a66b}
+
 button{
   border:none;
   border-radius:9px;
@@ -89,11 +94,59 @@ footer{
   margin-top:35px;
 }
 .small{color:#668274;font-size:13px}
-#userInfo{margin:12px 0;font-weight:bold}
+
+#loginGate{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.login-box{
+  width:100%;
+  max-width:430px;
+  background:white;
+  border-radius:18px;
+  padding:28px 20px;
+  text-align:center;
+  box-shadow:0 5px 25px #00000012;
+}
+.login-box h1{color:#126b45}
+.login-box p{line-height:2}
+#userBar{
+  background:#e2f3e8;
+  padding:12px;
+  border-radius:10px;
+  margin:15px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+#userInfo{font-weight:bold}
+#statusMessage{color:#b33;line-height:1.8}
 </style>
 </head>
 
 <body>
+
+<!-- صفحه ورود؛ تا قبل از تأیید ورود نمایش داده می‌شود -->
+<section id="loginGate">
+  <div class="login-box">
+    <h1>🌱 هشتم‌پلاس</h1>
+    <h2>🔐 ورود به حساب کاربری</h2>
+    <p>
+      برای استفاده از امکانات هشتم‌پلاس،
+      ابتدا با حساب گوگل خود وارد شو.
+    </p>
+    <button id="loginBtn">ورود با حساب گوگل</button>
+    <p id="statusMessage" aria-live="polite">در حال بررسی وضعیت ورود...</p>
+  </div>
+</section>
+
+<!-- تمام امکانات سایت تا زمان ورود مخفی هستند -->
+<div id="appShell" hidden>
 
 <header>
   <h1>🌱 هشتم‌پلاس</h1>
@@ -105,10 +158,14 @@ footer{
   <a href="#subjects">درس‌ها</a>
   <a href="#tools">ابزارها</a>
   <a href="#library">کتابخانه</a>
-  <a href="#login">ورود</a>
 </nav>
 
 <main class="container">
+
+<section id="userBar">
+  <span id="userInfo"></span>
+  <button id="logoutBtn">خروج از حساب</button>
+</section>
 
 <section id="home" class="card">
   <h2>به هشتم‌پلاس خوش آمدی! 🎓</h2>
@@ -134,7 +191,6 @@ footer{
 <h2 class="section-title" id="tools">🚀 ابزارهای آموزشی</h2>
 
 <div class="grid">
-  <div class="card tool">🎧 صوت‌ساز</div>
   <div class="card tool">📊 اسلاید و پاورپوینت‌ساز</div>
   <div class="card tool">🧠 ذهن‌نگاشت</div>
   <div class="card tool">📝 آزمون‌ساز</div>
@@ -166,20 +222,14 @@ footer{
   </ol>
 </section>
 
-<section id="login" class="card">
-  <h2 class="section-title">🔐 ورود با حساب گوگل</h2>
-  <p>برای ورود به هشتم‌پلاس از حساب گوگل استفاده کن.</p>
-  <button id="loginBtn">ورود با گوگل</button>
-  <p id="userInfo">هنوز وارد نشده‌ای</p>
-  <button id="logoutBtn" hidden>خروج از حساب</button>
-</section>
-
 </main>
 
 <footer>
   <p>هشتم‌پلاس 🌱</p>
   <p>ساخته‌شده برای یادگیری بهتر دانش‌آموزان پایه هشتم</p>
 </footer>
+
+</div>
 
 <script>
 function searchLibrary(){
@@ -218,34 +268,50 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const provider=new GoogleAuthProvider();
 
+const loginGate=document.getElementById("loginGate");
+const appShell=document.getElementById("appShell");
 const loginBtn=document.getElementById("loginBtn");
 const logoutBtn=document.getElementById("logoutBtn");
 const userInfo=document.getElementById("userInfo");
+const statusMessage=document.getElementById("statusMessage");
 
-loginBtn.onclick=async()=>{
-  userInfo.textContent="در حال ورود...";
+loginBtn.addEventListener("click",async()=>{
+  statusMessage.textContent="در حال ورود با گوگل...";
+  loginBtn.disabled=true;
+
   try{
     await signInWithPopup(auth,provider);
+    statusMessage.textContent="";
   }catch(error){
-    userInfo.textContent="خطا: "+error.code;
+    statusMessage.textContent="ورود انجام نشد: "+error.message;
+    loginBtn.disabled=false;
   }
-};
+});
 
-logoutBtn.onclick=async()=>{
+logoutBtn.addEventListener("click",async()=>{
+  logoutBtn.disabled=true;
+
   try{
     await signOut(auth);
   }catch(error){
-    userInfo.textContent="خطا: "+error.code;
+    alert("خطا در خروج از حساب: "+error.message);
+    logoutBtn.disabled=false;
   }
-};
+});
 
 onAuthStateChanged(auth,user=>{
-  userInfo.textContent=user
-    ?"خوش آمدی "+user.displayName
-    :"هنوز وارد نشده‌ای";
-
-  loginBtn.hidden=!!user;
-  logoutBtn.hidden=!user;
+  if(user){
+    loginGate.hidden=true;
+    appShell.hidden=false;
+    userInfo.textContent="سلام، "+(user.displayName || user.email);
+  }else{
+    appShell.hidden=true;
+    loginGate.hidden=false;
+    userInfo.textContent="";
+    loginBtn.disabled=false;
+    statusMessage.textContent="برای استفاده از سایت با گوگل وارد شو.";
+    logoutBtn.disabled=false;
+  }
 });
 </script>
 
