@@ -8,12 +8,14 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Tahoma,Arial,sans-serif;
   background:#f3f8f4;
   color:#183b2b;
 }
+
 [hidden]{display:none!important}
 
 header{
@@ -25,29 +27,20 @@ header{
 header h1{margin:0 0 10px;font-size:30px}
 header p{margin:0}
 
-nav{
-  background:white;
-  padding:12px;
-  text-align:center;
-  position:sticky;
-  top:0;
-  z-index:5;
-  box-shadow:0 2px 8px #0001;
-}
-nav a{
-  color:#126b45;
-  text-decoration:none;
-  margin:7px;
-  font-weight:bold;
+.container{
+  max-width:1050px;
+  margin:auto;
+  padding:18px;
+  padding-bottom:105px;
 }
 
-.container{max-width:1050px;margin:auto;padding:18px}
 .section-title{
   color:#126b45;
   border-right:5px solid #28a66b;
   padding-right:10px;
   margin-top:30px;
 }
+
 .card{
   background:white;
   border-radius:15px;
@@ -55,17 +48,20 @@ nav a{
   margin:12px 0;
   box-shadow:0 3px 12px #0000000d;
 }
+
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
   gap:12px;
 }
+
 .subject{
   text-align:center;
   font-weight:bold;
   color:#126b45;
   border:1px solid #dcece1;
 }
+
 .tool{border-right:4px solid #28a66b}
 
 button{
@@ -76,8 +72,11 @@ button{
   padding:11px 17px;
   cursor:pointer;
   font-size:14px;
+  font-family:inherit;
 }
+
 button:hover{background:#0d6039}
+
 input,textarea,select{
   width:100%;
   padding:12px;
@@ -86,6 +85,7 @@ input,textarea,select{
   border-radius:9px;
   font-family:inherit;
 }
+
 footer{
   background:#126b45;
   color:white;
@@ -93,7 +93,6 @@ footer{
   padding:20px;
   margin-top:35px;
 }
-.small{color:#668274;font-size:13px}
 
 #loginGate{
   min-height:100vh;
@@ -102,6 +101,7 @@ footer{
   justify-content:center;
   padding:20px;
 }
+
 .login-box{
   width:100%;
   max-width:430px;
@@ -111,8 +111,10 @@ footer{
   text-align:center;
   box-shadow:0 5px 25px #00000012;
 }
+
 .login-box h1{color:#126b45}
 .login-box p{line-height:2}
+
 #userBar{
   background:#e2f3e8;
   padding:12px;
@@ -124,14 +126,78 @@ footer{
   gap:10px;
   flex-wrap:wrap;
 }
+
 #userInfo{font-weight:bold}
 #statusMessage{color:#b33;line-height:1.8}
+
+/* صفحه‌های مستقل */
+.page{
+  display:none;
+  animation:showPage .2s ease;
+}
+.page.active{display:block}
+
+@keyframes showPage{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* منوی ثابت پایین */
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  right:0;
+  left:0;
+  z-index:20;
+  background:white;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+  box-shadow:0 -3px 15px #00000012;
+  border-top:1px solid #e1eee5;
+}
+
+.nav-item{
+  flex:1;
+  background:transparent;
+  color:#718579;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  padding:8px 4px;
+  border-radius:12px;
+  font-size:12px;
+}
+
+.nav-item:hover{background:#edf7f0;color:#126b45}
+
+.nav-item.active{
+  background:#e4f4e9;
+  color:#126b45;
+  font-weight:bold;
+}
+
+.nav-icon{font-size:23px}
+
+@media(min-width:700px){
+  .bottom-nav{
+    max-width:520px;
+    right:50%;
+    left:auto;
+    transform:translateX(50%);
+    bottom:15px;
+    border-radius:18px;
+    border:1px solid #e1eee5;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<!-- صفحه ورود؛ تا قبل از تأیید ورود نمایش داده می‌شود -->
+<!-- صفحه ورود -->
 <section id="loginGate">
   <div class="login-box">
     <h1>🌱 هشتم‌پلاس</h1>
@@ -141,24 +207,19 @@ footer{
       ابتدا با حساب گوگل خود وارد شو.
     </p>
     <button id="loginBtn">ورود با حساب گوگل</button>
-    <p id="statusMessage" aria-live="polite">در حال بررسی وضعیت ورود...</p>
+    <p id="statusMessage" aria-live="polite">
+      در حال بررسی وضعیت ورود...
+    </p>
   </div>
 </section>
 
-<!-- تمام امکانات سایت تا زمان ورود مخفی هستند -->
+<!-- محیط اصلی سایت -->
 <div id="appShell" hidden>
 
 <header>
   <h1>🌱 هشتم‌پلاس</h1>
   <p>همراه هوشمند تو در مسیر یادگیری پایه هشتم</p>
 </header>
-
-<nav>
-  <a href="#home">خانه</a>
-  <a href="#subjects">درس‌ها</a>
-  <a href="#tools">ابزارها</a>
-  <a href="#library">کتابخانه</a>
-</nav>
 
 <main class="container">
 
@@ -167,59 +228,89 @@ footer{
   <button id="logoutBtn">خروج از حساب</button>
 </section>
 
-<section id="home" class="card">
-  <h2>به هشتم‌پلاس خوش آمدی! 🎓</h2>
-  <p>
-    اینجا می‌توانی درس بخوانی، آزمون تمرینی بسازی،
-    فلش‌کارت درست کنی و برای امتحانات آماده شوی.
+<!-- صفحه خانه -->
+<section id="homePage" class="page active">
+
+  <section class="card">
+    <h2>به هشتم‌پلاس خوش آمدی! 🎓</h2>
+    <p>
+      اینجا می‌توانی درس بخوانی، آزمون تمرینی بسازی،
+      فلش‌کارت درست کنی و برای امتحانات آماده شوی.
+    </p>
+  </section>
+
+  <h2 class="section-title">📚 درس‌های پایه هشتم</h2>
+
+  <div class="grid">
+    <div class="card subject">➗ ریاضی</div>
+    <div class="card subject">🔬 علوم تجربی</div>
+    <div class="card subject">📖 فارسی</div>
+    <div class="card subject">🕌 عربی</div>
+    <div class="card subject">🇬🇧 زبان انگلیسی</div>
+    <div class="card subject">🌍 مطالعات اجتماعی</div>
+    <div class="card subject">☀️ پیام‌های آسمان</div>
+    <div class="card subject">📗 قرآن</div>
+  </div>
+
+  <section class="card">
+    <h2 class="section-title">🪜 راهنمای گام‌به‌گام</h2>
+    <p>برای یادگیری بهتر، مراحل زیر را دنبال کن:</p>
+    <ol>
+      <li>درس موردنظرت را انتخاب کن.</li>
+      <li>موضوعی را که می‌خواهی یاد بگیری مشخص کن.</li>
+      <li>مطالب را مطالعه کن.</li>
+      <li>با آزمون و فلش‌کارت تمرین کن.</li>
+      <li>نتیجه یادگیری خودت را بررسی کن.</li>
+    </ol>
+  </section>
+
+</section>
+
+<!-- صفحه کتابخانه -->
+<section id="libraryPage" class="page">
+
+  <section class="card">
+    <h2 class="section-title">📚 کتابخانه هشتم‌پلاس</h2>
+    <p>به کتابخانه آموزشی پایه هشتم خوش آمدی.</p>
+
+    <input
+      id="searchBox"
+      placeholder="نام درس یا موضوع را جست‌وجو کن..."
+    >
+
+    <button id="searchBtn">جست‌وجو</button>
+
+    <p id="searchResult"></p>
+  </section>
+
+  <section class="card">
+    <h3>📖 منابع آموزشی</h3>
+    <p>منابع و کتاب‌های درسی به‌زودی در این قسمت قرار می‌گیرند.</p>
+  </section>
+
+</section>
+
+<!-- صفحه ابزارها -->
+<section id="toolsPage" class="page">
+
+  <h2 class="section-title">🚀 ابزارهای آموزشی</h2>
+
+  <div class="grid">
+    <div class="card tool">📊 اسلاید و پاورپوینت‌ساز</div>
+    <div class="card tool">🧠 ذهن‌نگاشت</div>
+    <div class="card tool">📝 آزمون‌ساز</div>
+    <div class="card tool">🃏 فلش‌کارت</div>
+    <div class="card tool">📈 گزارش‌ها</div>
+    <div class="card tool">🎨 اینفوگرافیک</div>
+    <div class="card tool">📚 داستان مصور</div>
+    <div class="card tool">🤖 دستیار هوشمند</div>
+    <div class="card tool">📄 نمونه‌سؤالات امتحانی</div>
+  </div>
+
+  <p class="small">
+    ابزارها به‌مرور فعال و تکمیل خواهند شد.
   </p>
-</section>
 
-<h2 class="section-title" id="subjects">📚 درس‌های پایه هشتم</h2>
-
-<div class="grid">
-  <div class="card subject">➗ ریاضی</div>
-  <div class="card subject">🔬 علوم تجربی</div>
-  <div class="card subject">📖 فارسی</div>
-  <div class="card subject">🕌 عربی</div>
-  <div class="card subject">🇬🇧 زبان انگلیسی</div>
-  <div class="card subject">🌍 مطالعات اجتماعی</div>
-  <div class="card subject">☀️ پیام‌های آسمان</div>
-  <div class="card subject">📗 قرآن</div>
-</div>
-
-<h2 class="section-title" id="tools">🚀 ابزارهای آموزشی</h2>
-
-<div class="grid">
-  <div class="card tool">📊 اسلاید و پاورپوینت‌ساز</div>
-  <div class="card tool">🧠 ذهن‌نگاشت</div>
-  <div class="card tool">📝 آزمون‌ساز</div>
-  <div class="card tool">🃏 فلش‌کارت</div>
-  <div class="card tool">📈 گزارش‌ها</div>
-  <div class="card tool">🎨 اینفوگرافیک</div>
-  <div class="card tool">📚 داستان مصور</div>
-  <div class="card tool">🤖 دستیار هوشمند</div>
-  <div class="card tool">📄 نمونه‌سؤالات امتحانی</div>
-</div>
-
-<section id="library" class="card">
-  <h2 class="section-title">📚 کتابخانه درسی</h2>
-  <p>منابع و مطالب آموزشی پایه هشتم در این بخش قرار می‌گیرند.</p>
-  <input id="searchBox" placeholder="نام درس یا موضوع را جست‌وجو کن...">
-  <button onclick="searchLibrary()">جست‌وجو</button>
-  <p id="searchResult"></p>
-</section>
-
-<section class="card">
-  <h2 class="section-title">🪜 راهنمای گام‌به‌گام</h2>
-  <p>برای یادگیری بهتر، مراحل زیر را دنبال کن:</p>
-  <ol>
-    <li>درس موردنظرت را انتخاب کن.</li>
-    <li>موضوعی را که می‌خواهی یاد بگیری مشخص کن.</li>
-    <li>مطالب را مطالعه کن.</li>
-    <li>با آزمون و فلش‌کارت تمرین کن.</li>
-    <li>نتیجه یادگیری خودت را بررسی کن.</li>
-  </ol>
 </section>
 
 </main>
@@ -229,9 +320,48 @@ footer{
   <p>ساخته‌شده برای یادگیری بهتر دانش‌آموزان پایه هشتم</p>
 </footer>
 
+<!-- منوی پایین صفحه -->
+<nav class="bottom-nav" aria-label="منوی اصلی">
+
+  <button class="nav-item active" data-page="homePage">
+    <span class="nav-icon">🏠</span>
+    <span>خانه</span>
+  </button>
+
+  <button class="nav-item" data-page="libraryPage">
+    <span class="nav-icon">📚</span>
+    <span>کتابخانه</span>
+  </button>
+
+  <button class="nav-item" data-page="toolsPage">
+    <span class="nav-icon">🧰</span>
+    <span>ابزارها</span>
+  </button>
+
+</nav>
+
 </div>
 
 <script>
+const navItems=document.querySelectorAll(".nav-item");
+const pages=document.querySelectorAll(".page");
+
+navItems.forEach(item=>{
+  item.addEventListener("click",()=>{
+    const target=item.dataset.page;
+
+    pages.forEach(page=>{
+      page.classList.toggle("active",page.id===target);
+    });
+
+    navItems.forEach(button=>{
+      button.classList.toggle("active",button===item);
+    });
+
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+});
+
 function searchLibrary(){
   const value=document.getElementById("searchBox").value.trim();
   const result=document.getElementById("searchResult");
@@ -239,9 +369,12 @@ function searchLibrary(){
   if(!value){
     result.textContent="لطفاً نام درس یا موضوع را بنویس.";
   }else{
-    result.textContent="موضوع «"+value+"» جست‌وجو شد. منابع این بخش به‌زودی اضافه می‌شوند.";
+    result.textContent=
+      "موضوع «"+value+"» جست‌وجو شد. منابع این بخش به‌زودی اضافه می‌شوند.";
   }
 }
+
+document.getElementById("searchBtn").addEventListener("click",searchLibrary);
 </script>
 
 <script type="module">
@@ -281,7 +414,6 @@ loginBtn.addEventListener("click",async()=>{
 
   try{
     await signInWithPopup(auth,provider);
-    statusMessage.textContent="";
   }catch(error){
     statusMessage.textContent="ورود انجام نشد: "+error.message;
     loginBtn.disabled=false;
