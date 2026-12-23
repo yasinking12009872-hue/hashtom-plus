@@ -38,4 +38,59 @@ function filterTiles(){let q=document.getElementById('search').value.trim();docu
 function guide(){let t=document.getElementById('topic').value.trim();let level=document.getElementById('level').value;let r=document.getElementById('result');if(!t){r.textContent='لطفاً اول موضوع یا سؤال را بنویس.';return}
 if(t.includes('2x')||t.includes('معادله')){r.textContent='۱. عبارت یا معادله را با دقت بخوان.\n۲. مجهول را مشخص کن.\n۳. برای تنها ماندن مجهول، عمل‌های معکوس را انجام بده.\n۴. جواب را در عبارت اولیه جای‌گذاری و بررسی کن.\n\nموضوع واردشده: '+t+'\nسطح: '+level}
 else{r.textContent='۱. موضوع را به بخش‌های کوچک تقسیم کن.\n۲. واژه‌ها و نکته‌های مهم را مشخص کن.\n۳. هر بخش را جداگانه مطالعه کن.\n۴. یک مثال یا نمونه برای آن پیدا کن.\n۵. در پایان، آموخته‌هایت را مرور کن.\n\nموضوع: '+t+'\nاین راهنمای عمومی است؛ برای پاسخ دقیق‌تر، متن کامل سؤال را وارد کن.'}}
-</script></body></html>
+</script>
+<div id="google-login" style="text-align:center;padding:20px">
+  <button id="loginBtn" style="background:#167447;color:white;padding:12px 24px;border:0;border-radius:10px">
+    ورود با حساب گوگل
+  </button>
+  <p id="userInfo"></p>
+  <button id="logoutBtn" hidden>خروج از حساب</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithRedirect,
+  getRedirectResult,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD3Kqnko4kJhauERFDCNGK4HCZ4CBRD-gE",
+  authDomain: "hashtom-plus-c8d4a.firebaseapp.com",
+  projectId: "hashtom-plus-c8d4a",
+  storageBucket: "hashtom-plus-c8d4a.firebasestorage.app",
+  messagingSenderId: "525332481197",
+  appId: "1:525332481197:web:0ae2de0eade5bbf4453224"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+document.getElementById("loginBtn").onclick = () => {
+  signInWithRedirect(auth, provider);
+};
+
+document.getElementById("logoutBtn").onclick = () => {
+  signOut(auth);
+};
+
+getRedirectResult(auth).catch(error => {
+  document.getElementById("userInfo").textContent =
+    "خطا در ورود: " + error.message;
+});
+
+onAuthStateChanged(auth, user => {
+  document.getElementById("userInfo").textContent =
+    user ? "خوش آمدی " + user.displayName : "هنوز وارد نشده‌ای";
+
+  document.getElementById("loginBtn").hidden = !!user;
+  document.getElementById("logoutBtn").hidden = !user;
+});
+</script>
+</body>
+</body></html>
