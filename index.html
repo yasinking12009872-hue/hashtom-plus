@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هشتم‌پلاس | آموزش پایه هشتم</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f8f4;color:#183526;line-height:1.8}
+header{background:#167447;color:white;padding:28px 16px;text-align:center}header h1{margin:0;font-size:30px}header p{margin:6px 0 0}
+main{max-width:980px;margin:22px auto;padding:0 14px}.intro,.panel{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #153d2410}
+h2{color:#167447;margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.tile{background:#e8f4ec;border:1px solid #cfe5d6;border-radius:13px;padding:14px;text-align:center;font-weight:bold}
+input,select,textarea,button{font:inherit;border-radius:10px;padding:10px;border:1px solid #b8cdbf;width:100%;margin:6px 0}
+button{background:#167447;color:white;border:0;font-weight:bold;cursor:pointer}
+#result{background:#f0f7f2;border-radius:12px;padding:14px;white-space:pre-wrap;min-height:45px}
+footer{text-align:center;color:#55715f;padding:24px}
+</style>
+</head>
+<body>
+<header><h1>هشتم‌پلاس</h1><p>همراه هوشمند یادگیری دانش‌آموزان پایه هشتم</p></header>
+<main>
+<section class="intro"><h2>به هشتم‌پلاس خوش آمدی!</h2><p>اینجا می‌توانی درس‌ها و ابزارهای کمک‌آموزشی پایه هشتم را یک‌جا پیدا کنی.</p></section>
+<section class="panel"><h2>جست‌وجوی درس یا ابزار</h2><input id="search" placeholder="مثلاً ریاضی، علوم یا آزمون‌ساز..." oninput="filterTiles()"></section>
+<section class="panel"><h2>درس‌های پایه هشتم</h2><div class="grid" id="subjects">
+<div class="tile">ریاضی</div><div class="tile">علوم تجربی</div><div class="tile">فارسی</div><div class="tile">عربی</div><div class="tile">زبان انگلیسی</div><div class="tile">مطالعات اجتماعی</div><div class="tile">پیام‌های آسمان</div><div class="tile">قرآن</div>
+</div></section>
+<section class="panel"><h2>ابزارهای آموزشی</h2><div class="grid" id="tools">
+<div class="tile">ویدئوساز</div><div class="tile">صوت‌ساز</div><div class="tile">اسلایدساز</div><div class="tile">ذهن‌نگاشت</div><div class="tile">آزمون‌ساز</div><div class="tile">فلش‌کارت</div><div class="tile">گزارش یادگیری</div><div class="tile">اینفوگرافیک</div><div class="tile">داستان مصور</div><div class="tile">کتابخانه درسی</div><div class="tile">دستیار هوشمند</div><div class="tile">نمونه‌سؤالات امتحانی</div>
+</div></section>
+<section class="panel"><h2>راهنمای گام‌به‌گام</h2><p>موضوع یا سؤال درسی‌ات را بنویس تا یک الگوی مرحله‌ای برای حل آن ببینی.</p>
+<input id="topic" placeholder="موضوع یا سؤال را وارد کن">
+<select id="level"><option>راهنمایی ساده</option><option>توضیح کامل</option><option>تمرین بیشتر</option></select>
+<button onclick="guide()">نمایش راهنما</button><div id="result">راهنما اینجا نمایش داده می‌شود.</div>
+</section>
+</main><footer>هشتم‌پلاس · یادگیری آسان‌تر، قدم‌به‌قدم</footer>
+<script>
+function filterTiles(){let q=document.getElementById('search').value.trim();document.querySelectorAll('.tile').forEach(x=>x.style.display=x.textContent.includes(q)?'':'none')}
+function guide(){let t=document.getElementById('topic').value.trim();let level=document.getElementById('level').value;let r=document.getElementById('result');if(!t){r.textContent='لطفاً اول موضوع یا سؤال را بنویس.';return}
+if(t.includes('2x')||t.includes('معادله')){r.textContent='۱. عبارت یا معادله را با دقت بخوان.\n۲. مجهول را مشخص کن.\n۳. برای تنها ماندن مجهول، عمل‌های معکوس را انجام بده.\n۴. جواب را در عبارت اولیه جای‌گذاری و بررسی کن.\n\nموضوع واردشده: '+t+'\nسطح: '+level}
+else{r.textContent='۱. موضوع را به بخش‌های کوچک تقسیم کن.\n۲. واژه‌ها و نکته‌های مهم را مشخص کن.\n۳. هر بخش را جداگانه مطالعه کن.\n۴. یک مثال یا نمونه برای آن پیدا کن.\n۵. در پایان، آموخته‌هایت را مرور کن.\n\nموضوع: '+t+'\nاین راهنمای عمومی است؛ برای پاسخ دقیق‌تر، متن کامل سؤال را وارد کن.'}}
+</script></body></html>
