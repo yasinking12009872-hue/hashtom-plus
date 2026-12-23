@@ -1,96 +1,212 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>هشتم‌پلاس | آموزش پایه هشتم</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هشتم‌پلاس | آموزش هوشمند پایه هشتم</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f8f4;color:#183526;line-height:1.8}
-header{background:#167447;color:white;padding:28px 16px;text-align:center}header h1{margin:0;font-size:30px}header p{margin:6px 0 0}
-main{max-width:980px;margin:22px auto;padding:0 14px}.intro,.panel{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #153d2410}
-h2{color:#167447;margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.tile{background:#e8f4ec;border:1px solid #cfe5d6;border-radius:13px;padding:14px;text-align:center;font-weight:bold}
-input,select,textarea,button{font:inherit;border-radius:10px;padding:10px;border:1px solid #b8cdbf;width:100%;margin:6px 0}
-button{background:#167447;color:white;border:0;font-weight:bold;cursor:pointer}
-#result{background:#f0f7f2;border-radius:12px;padding:14px;white-space:pre-wrap;min-height:45px}
-footer{text-align:center;color:#55715f;padding:24px}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f3f8f4;
+  color: #183b2b;
+}
+header {
+  background: #126b45;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+header h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+}
+header p {
+  margin: 0;
+}
+nav {
+  background: white;
+  padding: 12px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 2px 8px #0001;
+}
+nav a {
+  color: #126b45;
+  text-decoration: none;
+  margin: 7px;
+  font-weight: bold;
+}
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 18px;
+}
+.section-title {
+  color: #126b45;
+  border-right: 5px solid #28a66b;
+  padding-right: 10px;
+  margin-top: 30px;
+}
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 18px;
+  margin: 12px 0;
+  box-shadow: 0 3px 12px #0000000d;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 12px;
+}
+.subject {
+  text-align: center;
+  font-weight: bold;
+  color: #126b45;
+  border: 1px solid #dcece1;
+}
+.tool {
+  border-right: 4px solid #28a66b;
+}
+button {
+  border: none;
+  border-radius: 9px;
+  background: #168452;
+  color: white;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-size: 14px;
+}
+button:hover {
+  background: #0d6039;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #cbded1;
+  border-radius: 9px;
+  font-family: inherit;
+}
+footer {
+  background: #126b45;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 35px;
+}
+.small {
+  color: #668274;
+  font-size: 13px;
+}
+#userInfo {
+  margin: 12px 0;
+  font-weight: bold;
+}
 </style>
 </head>
 <body>
-<header><h1>هشتم‌پلاس</h1><p>همراه هوشمند یادگیری دانش‌آموزان پایه هشتم</p></header>
-<main>
-<section class="intro"><h2>به هشتم‌پلاس خوش آمدی!</h2><p>اینجا می‌توانی درس‌ها و ابزارهای کمک‌آموزشی پایه هشتم را یک‌جا پیدا کنی.</p></section>
-<section class="panel"><h2>جست‌وجوی درس یا ابزار</h2><input id="search" placeholder="مثلاً ریاضی، علوم یا آزمون‌ساز..." oninput="filterTiles()"></section>
-<section class="panel"><h2>درس‌های پایه هشتم</h2><div class="grid" id="subjects">
-<div class="tile">ریاضی</div><div class="tile">علوم تجربی</div><div class="tile">فارسی</div><div class="tile">عربی</div><div class="tile">زبان انگلیسی</div><div class="tile">مطالعات اجتماعی</div><div class="tile">پیام‌های آسمان</div><div class="tile">قرآن</div>
-</div></section>
-<section class="panel"><h2>ابزارهای آموزشی</h2><div class="grid" id="tools">
-<div class="tile">ویدئوساز</div><div class="tile">صوت‌ساز</div><div class="tile">اسلایدساز</div><div class="tile">ذهن‌نگاشت</div><div class="tile">آزمون‌ساز</div><div class="tile">فلش‌کارت</div><div class="tile">گزارش یادگیری</div><div class="tile">اینفوگرافیک</div><div class="tile">داستان مصور</div><div class="tile">کتابخانه درسی</div><div class="tile">دستیار هوشمند</div><div class="tile">نمونه‌سؤالات امتحانی</div>
-</div></section>
-<section class="panel"><h2>راهنمای گام‌به‌گام</h2><p>موضوع یا سؤال درسی‌ات را بنویس تا یک الگوی مرحله‌ای برای حل آن ببینی.</p>
-<input id="topic" placeholder="موضوع یا سؤال را وارد کن">
-<select id="level"><option>راهنمایی ساده</option><option>توضیح کامل</option><option>تمرین بیشتر</option></select>
-<button onclick="guide()">نمایش راهنما</button><div id="result">راهنما اینجا نمایش داده می‌شود.</div>
+
+<header>
+  <h1>🌱 هشتم‌پلاس</h1>
+  <p>همراه هوشمند تو در مسیر یادگیری پایه هشتم</p>
+</header>
+
+<nav>
+  <a href="#home">خانه</a>
+  <a href="#subjects">درس‌ها</a>
+  <a href="#tools">ابزارها</a>
+  <a href="#library">کتابخانه</a>
+  <a href="#login">ورود</a>
+</nav>
+
+<main class="container">
+
+<section id="home" class="card">
+  <h2>به هشتم‌پلاس خوش آمدی! 🎓</h2>
+  <p>
+    اینجا می‌توانی درس بخوانی، آزمون تمرینی بسازی،
+    فلش‌کارت درست کنی و برای امتحانات آماده شوی.
+  </p>
 </section>
-</main><footer>هشتم‌پلاس · یادگیری آسان‌تر، قدم‌به‌قدم</footer>
-<script>
-function filterTiles(){let q=document.getElementById('search').value.trim();document.querySelectorAll('.tile').forEach(x=>x.style.display=x.textContent.includes(q)?'':'none')}
-function guide(){let t=document.getElementById('topic').value.trim();let level=document.getElementById('level').value;let r=document.getElementById('result');if(!t){r.textContent='لطفاً اول موضوع یا سؤال را بنویس.';return}
-if(t.includes('2x')||t.includes('معادله')){r.textContent='۱. عبارت یا معادله را با دقت بخوان.\n۲. مجهول را مشخص کن.\n۳. برای تنها ماندن مجهول، عمل‌های معکوس را انجام بده.\n۴. جواب را در عبارت اولیه جای‌گذاری و بررسی کن.\n\nموضوع واردشده: '+t+'\nسطح: '+level}
-else{r.textContent='۱. موضوع را به بخش‌های کوچک تقسیم کن.\n۲. واژه‌ها و نکته‌های مهم را مشخص کن.\n۳. هر بخش را جداگانه مطالعه کن.\n۴. یک مثال یا نمونه برای آن پیدا کن.\n۵. در پایان، آموخته‌هایت را مرور کن.\n\nموضوع: '+t+'\nاین راهنمای عمومی است؛ برای پاسخ دقیق‌تر، متن کامل سؤال را وارد کن.'}}
-</script>
-<div id="google-login" style="text-align:center;padding:20px">
-  <button id="loginBtn" style="background:#167447;color:white;padding:12px 24px;border:0;border-radius:10px">
-    ورود با حساب گوگل
-  </button>
-  <p id="userInfo"></p>
-  <button id="logoutBtn" hidden>خروج از حساب</button>
+
+<h2 class="section-title" id="subjects">📚 درس‌های پایه هشتم</h2>
+<div class="grid">
+  <div class="card subject">➗ ریاضی</div>
+  <div class="card subject">🔬 علوم تجربی</div>
+  <div class="card subject">📖 فارسی</div>
+  <div class="card subject">🕌 عربی</div>
+  <div class="card subject">🇬🇧 زبان انگلیسی</div>
+  <div class="card subject">🌍 مطالعات اجتماعی</div>
+  <div class="card subject">☀️ پیام‌های آسمان</div>
+  <div class="card subject">📗 قرآن</div>
 </div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithRedirect,
-  getRedirectResult,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+<h2 class="section-title" id="tools">🚀 ابزارهای آموزشی</h2>
+<div class="grid">
+  <div class="card tool">🎬 ویدئوساز</div>
+  <div class="card tool">🎧 صوت‌ساز</div>
+  <div class="card tool">📊 اسلاید و پاورپوینت‌ساز</div>
+  <div class="card tool">🧠 ذهن‌نگاشت</div>
+  <div class="card tool">📝 آزمون‌ساز</div>
+  <div class="card tool">🃏 فلش‌کارت</div>
+  <div class="card tool">📈 گزارش‌ها</div>
+  <div class="card tool">🎨 اینفوگرافیک</div>
+  <div class="card tool">📚 داستان مصور</div>
+  <div class="card tool">🤖 دستیار هوشمند</div>
+  <div class="card tool">📄 نمونه‌سؤالات امتحانی</div>
+</div>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyD3Kqnko4kJhauERFDCNGK4HCZ4CBRD-gE",
-  authDomain: "hashtom-plus-c8d4a.firebaseapp.com",
-  projectId: "hashtom-plus-c8d4a",
-  storageBucket: "hashtom-plus-c8d4a.firebasestorage.app",
-  messagingSenderId: "525332481197",
-  appId: "1:525332481197:web:0ae2de0eade5bbf4453224"
-};
+<section id="library" class="card">
+  <h2 class="section-title">📚 کتابخانه درسی</h2>
+  <p>منابع و مطالب آموزشی پایه هشتم در این بخش قرار می‌گیرند.</p>
+  <input id="searchBox" placeholder="نام درس یا موضوع را جست‌وجو کن...">
+  <button onclick="searchLibrary()">جست‌وجو</button>
+  <p id="searchResult"></p>
+</section>
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
+<section class="card">
+  <h2 class="section-title">🪜 راهنمای گام‌به‌گام</h2>
+  <p>برای یادگیری بهتر، مراحل زیر را دنبال کن:</p>
+  <ol>
+    <li>درس موردنظرت را انتخاب کن.</li>
+    <li>موضوعی را که می‌خواهی یاد بگیری مشخص کن.</li>
+    <li>مطالب را مطالعه کن.</li>
+    <li>با آزمون و فلش‌کارت تمرین کن.</li>
+    <li>نتیجه یادگیری خودت را بررسی کن.</li>
+  </ol>
+</section>
 
-document.getElementById("loginBtn").onclick = () => {
-  signInWithRedirect(auth, provider);
-};
+<section id="login" class="card">
+  <h2 class="section-title">🔐 ورود با حساب گوگل</h2>
+  <p>برای ورود به هشتم‌پلاس از حساب گوگل استفاده کن.</p>
+  <button id="loginBtn">ورود با گوگل</button>
+  <p id="userInfo">هنوز وارد نشده‌ای</p>
+  <button id="logoutBtn" hidden>خروج از حساب</button>
+</section>
 
-document.getElementById("logoutBtn").onclick = () => {
-  signOut(auth);
-};
+</main>
 
-getRedirectResult(auth).catch(error => {
-  document.getElementById("userInfo").textContent =
-    "خطا در ورود: " + error.message;
-});
+<footer>
+  <p>هشتم‌پلاس 🌱</p>
+  <p>ساخته‌شده برای یادگیری بهتر دانش‌آموزان پایه هشتم</p>
+</footer>
 
-onAuthStateChanged(auth, user => {
-  document.getElementById("userInfo").textContent =
-    user ? "خوش آمدی " + user.displayName : "هنوز وارد نشده‌ای";
+<script>
+function searchLibrary() {
+  const value = document.getElementById("searchBox").value.trim();
+  const result = document.getElementById("searchResult");
 
-  document.getElementById("loginBtn").hidden = !!user;
-  document.getElementById("logoutBtn").hidden = !user;
-});
+  if (!value) {
+    result.textContent = "لطفاً نام درس یا موضوع را بنویس.";
+  } else {
+    result.textContent = "موضوع «" + value + "» جست‌وجو شد. منابع این بخش به‌زودی اضافه می‌شوند.";
+  }
+}
 </script>
-</body>
-</body></html>
