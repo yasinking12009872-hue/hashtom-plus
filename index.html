@@ -209,4 +209,61 @@ function searchLibrary() {
     result.textContent = "موضوع «" + value + "» جست‌وجو شد. منابع این بخش به‌زودی اضافه می‌شوند.";
   }
 }
+</script><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD3Kqnko4kJhauERFDCNGK4HCZ4CBRD-gE",
+  authDomain: "hashtom-plus-c8d4a.firebaseapp.com",
+  projectId: "hashtom-plus-c8d4a",
+  storageBucket: "hashtom-plus-c8d4a.firebasestorage.app",
+  messagingSenderId: "525332481197",
+  appId: "1:525332481197:web:0ae2de0eade5bbf4453224"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const loginBtn = document.getElementById("loginBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+const userInfo = document.getElementById("userInfo");
+
+loginBtn.onclick = async () => {
+  userInfo.textContent = "در حال ورود...";
+
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    userInfo.textContent = "خطا: " + error.code;
+  }
+};
+
+logoutBtn.onclick = async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    userInfo.textContent = "خطا: " + error.code;
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  userInfo.textContent = user
+    ? "خوش آمدی " + user.displayName
+    : "هنوز وارد نشده‌ای";
+
+  loginBtn.hidden = !!user;
+  logoutBtn.hidden = !user;
+});
 </script>
+
+</body>
+</html>
