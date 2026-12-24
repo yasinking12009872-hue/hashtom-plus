@@ -705,5 +705,175 @@ const uidStatus=document.getElementById("uidStatus");
 const copyUidBtn=document.getElementById("copyUidBtn");
 const hideUidBtn=document.getElementById("hideUidBtn");
 
-let auth=null;
-let googleProvider=null;
+  
+<script type="module">
+let auth = null;
+let googleProvider = null;
+
+const statusMessage = document.getElementById("statusMessage");
+const loginGate = document.getElementById("loginGate");
+const appShell = document.getElementById("appShell");
+
+const setStatus = (message) => {
+  if (statusMessage) statusMessage.textContent = message;
+};
+
+function showLoggedOut() {
+  if (loginGate) loginGate.hidden = false;
+  if (appShell) appShell.hidden = true;
+
+  const launcher = document.getElementById("assistantLauncher");
+  const panel = document.getElementById("assistantPanel");
+
+  if (launcher) launcher.hidden = true;
+  if (panel) panel.hidden = true;
+
+  setStatus("برای استفاده از هشتم‌پلاس ابتدا وارد حساب گوگل شو.");
+}
+
+function showLoggedIn(user) {
+  window.currentHashtomUser = user;
+
+  if (loginGate) loginGate.hidden = true;
+  if (appShell) appShell.hidden = false;
+
+  const launcher = document.getElementById("assistantLauncher");
+  if (launcher) launcher.hidden = false;
+
+  const userName = document.getElementById("userName");
+  if (userName) {
+    userName.textContent = user.displayName || user.email || "کاربر هشتم‌پلاس";
+  }
+
+  const uidElement =
+    document.getElementById("userUID") ||
+    document.getElementById("uidText");
+
+  if (uidElement) uidElement.textContent = user.uid;
+
+  const userBar = document.getElementById("userBar");
+  if (userBar) userBar.hidden = false;
+
+  if (typeof window.loadColors === "function") {
+    window.loadColors();
+  }
+
+  setStatus("ورود موفقیت‌آمیز بود.");
+}
+
+async function startFirebase() {
+  try {
+    setStatus("در حال اتصال به سرویس ورود گوگل...");
+
+    const appModule = await import(
+      "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"
+    );
+
+    const authModule = await import(
+      "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"
+    );
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD3Kqnko4kJhauERFDCNGK4HCZ4CBRD-gE",
+      authDomain: "hashtom-plus-c8d4a.firebaseapp.com",
+      projectId: "hashtom-plus-c8d4a",
+      storageBucket: "hashtom-plus-c8d4a.firebasestorage.app",
+      messagingSenderId: "525332481197",
+      appId: "1:525332481197:web:0ae2de0eade5bbf4453224"
+    };
+
+    const app = appModule.initializeApp(firebaseConfig);
+
+    auth = authModule.getAuth(app);
+    googleProvider = new authModule.GoogleAuthProvider();
+
+    googleProvider.setCustomParameters({
+      prompt: "select_account"
+    });
+
+    await authModule.getRedirectResult(auth);
+
+    authModule.onAuthStateChanged(auth, (user) => {
+      if (user) {
+        showLoggedIn(user);
+      } else {
+        window.currentHashtomUser = null;
+        showLoggedOut();
+      }
+    });
+
+    window.loginWithGoogle = async function () {
+      try {
+        setStatus("در حال ورود به حساب گوگل...");
+
+        await authModule.signInWithPopup(auth, googleProvider);
+      } catch (error) {
+        if (
+          error.code === "auth/popup-blocked" ||
+          error.code === "auth/popup-closed-by-user" ||
+          error.code === "auth/operation-not-supported-in-this-environment"
+        ) {
+          try {
+            await authModule.signInWithRedirect(auth, googleProvider);
+          } catch (redirectError) {
+            setStatus("خطا در ورود: " + redirectError.message);
+          }
+        } else {
+          setStatus("خطا در ورود: " + error.message);
+        }
+      }
+    };
+
+    window.logoutHashtom = async function () {
+      try {
+        await authModule.signOut(auth);
+        window.currentHashtomUser = null;
+        showLoggedOut();
+      } catch (error) {
+        setStatus("خطا در خروج: " + error.message);
+      }
+    };
+
+    window.copyHashtomUID = async function () {
+      const user = auth.currentUser;
+      if (!user) return;
+
+      try {
+        await navigator.clipboard.writeText(user.uid);
+        setStatus("شناسه کاربری کپی شد.");
+      } catch (error) {
+        setStatus("امکان کپی شناسه وجود ندارد.");
+      }
+    };
+
+    const loginButton =
+      document.getElementById("googleLoginBtn") ||
+      document.getElementById("googleSignInBtn") ||
+      document.getElementById("loginButton");
+
+    if (loginButton) {
+      loginButton.addEventListener("click", window.loginWithGoogle);
+    }
+
+    const logoutButton =
+      document.getElementById("logoutBtn") ||
+      document.getElementById("logoutButton");
+
+    if (logoutButton) {
+      logoutButton.addEventListener("click", window.logoutHashtom);
+    }
+
+    setStatus("اتصال برقرار شد؛ در حال بررسی ورود...");
+
+  } catch (error) {
+    console.error("Firebase error:", error);
+    setStatus("خطا در اتصال به Firebase: " + error.message);
+    showLoggedOut();
+  }
+}
+
+startFirebase();
+</script>
+</body>
+</html>
+
