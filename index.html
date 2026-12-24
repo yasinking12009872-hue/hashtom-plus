@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>هشتم‌پلاس | آموزش هوشمند پایه هشتم</title>
-
 <style>
 :root{
   --green:#126b45;
@@ -164,7 +162,6 @@ footer{text-align:center;color:#718078;font-size:12px;padding:20px}
 }
 </style>
 </head>
-
 <body>
 
 <div id="loginScreen">
@@ -188,7 +185,6 @@ footer{text-align:center;color:#718078;font-size:12px;padding:20px}
 </header>
 
 <main>
-
 <!-- خانه -->
 <section id="home" class="page active">
   <div class="card">
@@ -423,7 +419,6 @@ footer{text-align:center;color:#718078;font-size:12px;padding:20px}
     <p class="muted">این فهرست مجوز واقعی مدیریت ایجاد نمی‌کند.</p>
   </div>
 </section>
-
 <footer>هشتم‌پلاس | یادگیری برای همه دانش‌آموزان پایه هشتم</footer>
 </main>
 
@@ -444,7 +439,6 @@ import { initializeApp } from
 import {
   getAuth,
   GoogleAuthProvider,
-  signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
   onAuthStateChanged,
@@ -472,6 +466,10 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
+
+provider.setCustomParameters({
+  prompt: "select_account"
+});
 
 const $ = id => document.getElementById(id);
 const ADMIN_EMAIL = "yasin.king12009872@gmail.com";
@@ -505,50 +503,58 @@ document.querySelectorAll("[data-page]").forEach(button=>{
   });
 });
 
-// ورود گوگل
+// ورود گوگل با روش انتقال صفحه
 $("loginButton").addEventListener("click",async()=>{
-  status("loginStatus","در حال اتصال به گوگل...");
+  status("loginStatus","در حال انتقال به صفحه ورود گوگل...");
+
+  $("loginButton").disabled=true;
 
   try{
-    await signInWithPopup(auth,provider);
+    await signInWithRedirect(auth,provider);
   }catch(error){
-    if(
-      error.code==="auth/popup-blocked" ||
-      error.code==="auth/popup-closed-by-user" ||
-      error.code==="auth/cancelled-popup-request"
-    ){
-      try{
-        await signInWithRedirect(auth,provider);
-      }catch(e){
-        status("loginStatus","ورود ناموفق بود: "+e.message);
-      }
-    }else{
-      status("loginStatus","خطا: "+error.message);
-    }
+    $("loginButton").disabled=false;
+    status(
+      "loginStatus",
+      "ورود ناموفق بود: "+(error.message || error.code)
+    );
   }
 });
 
+// بررسی نتیجه بازگشت از گوگل
 try{
   await getRedirectResult(auth);
 }catch(error){
-  status("loginStatus","خطای ورود: "+error.message);
+  status(
+    "loginStatus",
+    "خطای ورود گوگل: "+(error.message || error.code)
+  );
+  $("loginButton").disabled=false;
 }
 
 $("logoutButton").addEventListener("click",async()=>{
-  await signOut(auth);
+  try{
+    await signOut(auth);
+  }catch(error){
+    alert("خطا در خروج از حساب: "+error.message);
+  }
 });
 
 onAuthStateChanged(auth,user=>{
   currentUser=user;
+
   $("loginScreen").classList.toggle("hidden",!!user);
   $("logoutButton").classList.toggle("hidden",!user);
 
   if(user){
+    $("loginButton").disabled=false;
+
     $("welcomeText").textContent=
       "سلام "+(user.displayName || "دانش‌آموز")+" عزیز!";
+
     loadProfile();
     loadFlashCards();
     loadForum();
+
     if(user.email===ADMIN_EMAIL){
       $("admin").classList.remove("hidden");
     }
@@ -564,6 +570,7 @@ function loadProfile(){
   if(!currentUser)return;
 
   let data={};
+
   try{
     data=JSON.parse(localStorage.getItem(profileKey()))||{};
   }catch{}
@@ -591,33 +598,48 @@ $("profileSave").addEventListener("click",()=>{
 // خلاصه ساز ساده
 $("summaryMake").addEventListener("click",()=>{
   const text=$("summaryInput").value.trim();
+
   if(text.length<30){
     status("summaryResult","متن کافی وارد کن.");
     return;
   }
 
-  const sentences=text.split(/[.!؟?\n]+/).filter(s=>s.trim().length>10);
+  const sentences=text.split(/[.!؟?\n]+/)
+    .filter(s=>s.trim().length>10);
+
   let result=sentences;
 
-  if($("summaryMode").value==="خلاصه سریع") result=sentences.slice(0,3);
-  if($("summaryMode").value==="شب امتحان"){
-    result=sentences.filter(s=>/است|یعنی|تعریف|علت|نتیجه|شامل/.test(s)).slice(0,10);
+  if($("summaryMode").value==="خلاصه سریع"){
+    result=sentences.slice(0,3);
   }
 
-  status("summaryResult",result.map(s=>"• "+s.trim()).join("\n\n")||"نکته‌ای پیدا نشد.");
+  if($("summaryMode").value==="شب امتحان"){
+    result=sentences.filter(s=>
+      /است|یعنی|تعریف|علت|نتیجه|شامل/.test(s)
+    ).slice(0,10);
+  }
+
+  status(
+    "summaryResult",
+    result.map(s=>"• "+s.trim()).join("\n\n")||
+    "نکته‌ای پیدا نشد."
+  );
 });
 
 // فلش کارت
 function flashKey(){
   return "hp_flash_"+currentUser.uid;
 }
+
 function loadFlashCards(){
   if(!currentUser)return;
+
   try{
     const cards=JSON.parse(localStorage.getItem(flashKey()))||[];
     renderFlash(cards);
   }catch{}
 }
+
 function renderFlash(cards){
   const area=$("flashList");
   area.replaceChildren();
@@ -641,6 +663,7 @@ function renderFlash(cards){
     area.append(box);
   });
 }
+
 $("flashSave").addEventListener("click",()=>{
   if(!currentUser)return;
 
@@ -650,25 +673,39 @@ $("flashSave").addEventListener("click",()=>{
   if(!q||!a)return alert("سؤال و پاسخ را وارد کن.");
 
   let cards=[];
-  try{cards=JSON.parse(localStorage.getItem(flashKey()))||[];}catch{}
+
+  try{
+    cards=JSON.parse(localStorage.getItem(flashKey()))||[];
+  }catch{}
 
   cards.push({q,a});
+
   localStorage.setItem(flashKey(),JSON.stringify(cards));
 
   $("flashQuestion").value="";
   $("flashAnswer").value="";
+
   renderFlash(cards);
 });
+
 $("flashShow").addEventListener("click",loadFlashCards);
 
 // ذهن نگاشت
 $("mindCreate").addEventListener("click",()=>{
   const title=$("mindTitle").value.trim();
-  const branches=$("mindBranches").value.split("\n").filter(x=>x.trim());
 
-  if(!title)return status("mindResult","موضوع مرکزی را وارد کن.");
+  const branches=$("mindBranches").value
+    .split("\n")
+    .filter(x=>x.trim());
 
-  status("mindResult",title+"\n\n"+branches.map(x=>"↳ "+x).join("\n"));
+  if(!title){
+    return status("mindResult","موضوع مرکزی را وارد کن.");
+  }
+
+  status(
+    "mindResult",
+    title+"\n\n"+branches.map(x=>"↳ "+x).join("\n")
+  );
 });
 
 // پاورپوینت
@@ -682,7 +719,9 @@ $("pptExport").addEventListener("click",async()=>{
   const title=$("pptTitle").value.trim();
   const raw=$("pptContent").value.trim();
 
-  if(!title||!raw)return status("pptStatus","عنوان و متن اسلایدها را وارد کن.");
+  if(!title||!raw){
+    return status("pptStatus","عنوان و متن اسلایدها را وارد کن.");
+  }
 
   status("pptStatus","در حال آماده‌سازی...");
 
@@ -690,14 +729,19 @@ $("pptExport").addEventListener("click",async()=>{
     if(!window.PptxGenJS){
       await new Promise((resolve,reject)=>{
         const script=document.createElement("script");
-        script.src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js";
+
+        script.src=
+          "https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js";
+
         script.onload=resolve;
         script.onerror=reject;
+
         document.head.appendChild(script);
       });
     }
 
     const pptx=new window.PptxGenJS();
+
     pptx.layout="LAYOUT_WIDE";
     pptx.author="Hashtom Plus";
 
@@ -706,39 +750,52 @@ $("pptExport").addEventListener("click",async()=>{
     slides.forEach((part,index)=>{
       const slide=pptx.addSlide();
       const lines=part.split("\n");
+
       slide.addText(lines[0]||"اسلاید "+(index+1),{
         x:.5,y:.5,w:12.3,h:1,
-        fontFace:"Tahoma",fontSize:27,bold:true,
-        color:"126B45",align:"center"
+        fontFace:"Tahoma",
+        fontSize:27,
+        bold:true,
+        color:"126B45",
+        align:"center"
       });
+
       slide.addText(lines.slice(1).join("\n"),{
         x:1,y:2,w:11,h:4.5,
-        fontFace:"Tahoma",fontSize:20,
-        color:"183B2B",align:"right"
+        fontFace:"Tahoma",
+        fontSize:20,
+        color:"183B2B",
+        align:"right"
       });
     });
 
     await pptx.writeFile({fileName:title+".pptx"});
+
     status("pptStatus","فایل پاورپوینت ساخته شد.");
+
   }catch(error){
-    status("pptStatus","خطا در ساخت فایل: "+error.mess
-           status("pptStatus","خطا در ساخت فایل: "+error.message);
+    status("pptStatus","خطا در ساخت فایل: "+error.message);
   }
 });
-
-// بازی پرسش و پاسخ
+  // بازی پرسش و پاسخ
 $("gameStart").addEventListener("click",()=>{
   const q=$("gameQuestion").value.trim();
   const a=$("gameAnswer").value.trim();
 
-  if(!q||!a)return status("gameResult","پرسش و پاسخ را وارد کن.");
+  if(!q||!a){
+    return status("gameResult","پرسش و پاسخ را وارد کن.");
+  }
 
   const answer=prompt(q);
+
   if(answer===null)return;
 
-  status("gameResult",answer.trim().toLowerCase()===a.toLowerCase()
-    ?"آفرین! پاسخ درست بود 🎉"
-    :"پاسخ درست: "+a);
+  status(
+    "gameResult",
+    answer.trim().toLowerCase()===a.toLowerCase()
+      ?"آفرین! پاسخ درست بود 🎉"
+      :"پاسخ درست: "+a
+  );
 });
 
 // گام به گام
@@ -750,28 +807,46 @@ $("stepSearch").addEventListener("click",async()=>{
       collection(db,"books"),
       where("status","==","approved")
     );
+
     const result=await getDocs(q);
     const matches=[];
 
     result.forEach(doc=>{
       const data=doc.data();
+
       if(
-        safeText(data.subject).includes($("stepSubject").value.trim()) ||
-        safeText(data.title).includes($("stepSubject").value.trim())
+        safeText(data.subject).includes(
+          $("stepSubject").value.trim()
+        ) ||
+        safeText(data.title).includes(
+          $("stepSubject").value.trim()
+        )
       ){
-        matches.push(data.title+" - "+(data.subject||""));
+        matches.push(
+          data.title+" - "+(data.subject||"")
+        );
       }
     });
 
-    status("stepResult",matches.join("\n")||"کتاب تأییدشده‌ای برای این جست‌وجو پیدا نشد.");
+    status(
+      "stepResult",
+      matches.join("\n")||
+      "کتاب تأییدشده‌ای برای این جست‌وجو پیدا نشد."
+    );
+
   }catch(error){
-    status("stepResult","خطا در دریافت اطلاعات: "+error.message);
+    status(
+      "stepResult",
+      "خطا در دریافت اطلاعات: "+error.message
+    );
   }
 });
 
 $("stepExplain").addEventListener("click",()=>{
-  status("stepExplainResult",
-    "برای حل مرحله‌ای این سؤال، ابتدا داده‌ها و خواسته سؤال را مشخص کن. سپس قانون یا فرمول مرتبط را بنویس و هر مرحله را جداگانه بررسی کن. این بخش هنوز به حل‌گر هوشمند متصل نیست.");
+  status(
+    "stepExplainResult",
+    "برای حل مرحله‌ای این سؤال، ابتدا داده‌ها و خواسته سؤال را مشخص کن. سپس قانون یا فرمول مرتبط را بنویس و هر مرحله را جداگانه بررسی کن. این بخش هنوز به حل‌گر هوشمند متصل نیست."
+  );
 });
 
 // دستیار متنی راهنمای سایت
@@ -779,20 +854,46 @@ function assistantAnswer(text){
   const t=text.toLowerCase();
 
   const answers=[
-    [["آزمون","امتحان"],"برای ساخت آزمون وارد ابزارها و سپس آزمون‌ساز شو."],
-    [["پاورپوینت","اسلاید"],"از ابزار پاورپوینت‌ساز استفاده کن."],
-    [["خلاصه"],"متن درس را در خلاصه‌ساز وارد کن."],
-    [["فلش","کارت"],"از فلش‌کارت‌ساز برای ساخت کارت پرسش و پاسخ استفاده کن."],
-    [["انجمن","مطلب"],"از بخش انجمن برای ثبت مطلب استفاده کن."],
-    [["پیام","پیام‌رسان"],"بخش پیام‌رسان در منوی پایین قرار دارد."],
-    [["پروفایل","حساب"],"از منوی پایین وارد پروفایل شو."]
+    [
+      ["آزمون","امتحان"],
+      "برای ساخت آزمون وارد ابزارها و سپس آزمون‌ساز شو."
+    ],
+    [
+      ["پاورپوینت","اسلاید"],
+      "از ابزار پاورپوینت‌ساز استفاده کن."
+    ],
+    [
+      ["خلاصه"],
+      "متن درس را در خلاصه‌ساز وارد کن."
+    ],
+    [
+      ["فلش","کارت"],
+      "از فلش‌کارت‌ساز برای ساخت کارت پرسش و پاسخ استفاده کن."
+    ],
+    [
+      ["انجمن","مطلب"],
+      "از بخش انجمن برای ثبت مطلب استفاده کن."
+    ],
+    [
+      ["پیام","پیام‌رسان"],
+      "بخش پیام‌رسان در منوی پایین قرار دارد."
+    ],
+    [
+      ["پروفایل","حساب"],
+      "از منوی پایین وارد پروفایل شو."
+    ]
   ];
 
   for(const [words,answer] of answers){
-    if(words.some(word=>t.includes(word)))return answer;
+    if(words.some(word=>t.includes(word))){
+      return answer;
+    }
   }
 
-  if(t.includes("سلام"))return "سلام! به هشتم‌پلاس خوش آمدی.";
+  if(t.includes("سلام")){
+    return "سلام! به هشتم‌پلاس خوش آمدی.";
+  }
+
   return "من فعلاً راهنمای بخش‌های سایت هستم. نام ابزار موردنظرت را بنویس.";
 }
 
@@ -818,7 +919,10 @@ $("assistantSend").addEventListener("click",()=>{
 // انجمن محلی
 function loadForum(){
   let posts=[];
-  try{posts=JSON.parse(localStorage.getItem("hp_forum"))||[];}catch{}
+
+  try{
+    posts=JSON.parse(localStorage.getItem("hp_forum"))||[];
+  }catch{}
 
   const area=$("forumPosts");
   area.replaceChildren();
@@ -847,19 +951,27 @@ $("forumPublish").addEventListener("click",()=>{
   const title=$("forumTitle").value.trim();
   const text=$("forumText").value.trim();
 
-  if(!title||!text)return alert("عنوان و متن مطلب را وارد کن.");
+  if(!title||!text){
+    return alert("عنوان و متن مطلب را وارد کن.");
+  }
 
   let posts=[];
-  try{posts=JSON.parse(localStorage.getItem("hp_forum"))||[];}catch{}
+
+  try{
+    posts=JSON.parse(localStorage.getItem("hp_forum"))||[];
+  }catch{}
 
   posts.unshift({
-    title,text,
+    title,
+    text,
     author:currentUser.displayName||"دانش‌آموز"
   });
 
   localStorage.setItem("hp_forum",JSON.stringify(posts));
+
   $("forumTitle").value="";
   $("forumText").value="";
+
   loadForum();
 });
 
@@ -867,11 +979,13 @@ $("forumPublish").addEventListener("click",()=>{
 $("chatSend").addEventListener("click",()=>{
   const input=$("chatInput");
   const text=input.value.trim();
+
   if(!text)return;
 
   const box=document.createElement("div");
   box.className="message mine";
   box.textContent="شما: "+text;
+
   $("chatMessages").append(box);
   input.value="";
 });
@@ -879,7 +993,10 @@ $("chatSend").addEventListener("click",()=>{
 // پنل مدیریت نمایشی
 function loadAdmins(){
   let admins=[];
-  try{admins=JSON.parse(localStorage.getItem("hp_admins"))||[];}catch{}
+
+  try{
+    admins=JSON.parse(localStorage.getItem("hp_admins"))||[];
+  }catch{}
 
   const area=$("adminList");
   area.replaceChildren();
@@ -900,12 +1017,18 @@ $("adminAdd").addEventListener("click",()=>{
   const email=$("adminEmail").value.trim().toLowerCase();
   const role=$("adminRole").value;
 
-  if(!email.includes("@"))return alert("ایمیل معتبر وارد کن.");
+  if(!email.includes("@")){
+    return alert("ایمیل معتبر وارد کن.");
+  }
 
   let admins=[];
-  try{admins=JSON.parse(localStorage.getItem("hp_admins"))||[];}catch{}
+
+  try{
+    admins=JSON.parse(localStorage.getItem("hp_admins"))||[];
+  }catch{}
 
   admins.push({email,role});
+
   localStorage.setItem("hp_admins",JSON.stringify(admins));
 
   $("adminEmail").value="";
