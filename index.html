@@ -35,6 +35,9 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
 #statusMessage{color:#b33;line-height:1.8;overflow-wrap:anywhere}
 #userBar{background:var(--soft);padding:12px;border-radius:10px;margin:15px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 #userInfo{font-weight:bold}
+#uidBox{width:100%;background:var(--card);padding:12px;border-radius:10px;border:1px solid var(--border)}
+#uidValue{direction:ltr;text-align:left;font-size:12px;overflow-wrap:anywhere}
+.uid-warning{font-size:12px;color:#b33;line-height:1.8}
 .page{display:none;animation:showPage .2s ease}
 .page.active{display:block}
 @keyframes showPage{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
@@ -86,7 +89,16 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
 <main class="container">
 <section id="userBar">
 <span id="userInfo"></span>
+<button id="showUidBtn" type="button">🆔 نمایش شناسه کاربری</button>
 <button id="logoutBtn">خروج از حساب</button>
+<div id="uidBox" hidden>
+<p><strong>شناسه کاربری Firebase:</strong></p>
+<code id="uidValue"></code>
+<p class="uid-warning">⚠️ این شناسه را عمومی منتشر نکن و فقط برای تنظیمات امن مدیر استفاده کن.</p>
+<button id="copyUidBtn" type="button">📋 کپی شناسه</button>
+<button id="hideUidBtn" type="button">بستن</button>
+<p id="uidStatus" class="color-note" aria-live="polite"></p>
+</div>
 </section>
 
 <section id="homePage" class="page active">
@@ -376,56 +388,31 @@ const loginBtn=document.getElementById("loginBtn");
 const logoutBtn=document.getElementById("logoutBtn");
 const userInfo=document.getElementById("userInfo");
 const statusMessage=document.getElementById("statusMessage");
+const showUidBtn=document.getElementById("showUidBtn");
+const uidBox=document.getElementById("uidBox");
+const uidValue=document.getElementById("uidValue");
+const uidStatus=document.getElementById("uidStatus");
 const provider=new GoogleAuthProvider();
 
 try{
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 
-loginBtn.addEventListener("click",async()=>{
-statusMessage.textContent="در حال ورود با گوگل...";
-loginBtn.disabled=true;
-try{
-await signInWithPopup(auth,provider);
-}catch(error){
-console.error("Google login error:",error);
-statusMessage.textContent="خطا در ورود: "+(error.code||error.message);
-loginBtn.disabled=false;
+showUidBtn.addEventListener("click",()=>{
+const user=auth.currentUser;
+if(!user){
+uidStatus.textContent="ابتدا وارد حساب گوگل شو.";
+return;
 }
+uidValue.textContent=user.uid;
+uidBox.hidden=false;
+uidStatus.textContent="شناسه حساب فعلی نمایش داده شد.";
 });
 
-logoutBtn.addEventListener("click",async()=>{
-try{
-await signOut(auth);
-}catch(error){
-console.error(error);
-statusMessage.textContent="خطا در خروج از حساب.";
-}
+document.getElementById("hideUidBtn").addEventListener("click",()=>{
+uidBox.hidden=true;
+uidStatus.textContent="";
 });
 
-onAuthStateChanged(auth,user=>{
-if(user){
-window.currentHashtomUser=user;
-loginGate.hidden=true;
-appShell.hidden=false;
-userInfo.textContent="سلام، "+(user.displayName||user.email||"کاربر");
-loadColors();
-document.getElementById("assistantLauncher").hidden=false;
-}else{
-window.currentHashtomUser=null;
-loginGate.hidden=false;
-appShell.hidden=true;
-loginBtn.disabled=false;
-statusMessage.textContent="برای استفاده از سایت وارد حساب گوگل شو.";
-document.getElementById("assistantLauncher").hidden=true;
-document.getElementById("assistantPanel").hidden=true;
-}
-});
-}catch(error){
-console.error("Firebase initialization error:",error);
-statusMessage.textContent="خطا در راه‌اندازی ورود گوگل: "+(error.message||error);
-loginBtn.disabled=true;
-}
-</script>
-</body>
-</html>
+document.getElementById("copyUidBtn").addEventListener("click",async()=>{
+const user=aut
