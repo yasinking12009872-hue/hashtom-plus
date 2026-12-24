@@ -145,8 +145,7 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
   </div>
  </section>
  <section class="card"><h3>👀 پیش‌نمایش</h3><p>نمونه دکمه با رنگ انتخابی تو:</p><button type="button">دکمه نمونه هشتم‌پلاس</button>
-  <p class="color-note"
-   >انتخاب‌ها به‌صورت خودکار روی همین دستگاه ذخیره می‌شوند.</p><button id="resetColorsBtn" type="button">🔄 بازگشت به رنگ پیش‌فرض</button><p id="colorStatus" class="color-note" aria-live="polite"></p>
+  <p class="color-note">انتخاب‌ها به‌صورت خودکار روی همین دستگاه ذخیره می‌شوند.</p><button id="resetColorsBtn" type="button">🔄 بازگشت به رنگ پیش‌فرض</button><p id="colorStatus" class="color-note" aria-live="polite"></p>
  </section>
 </section>
 
@@ -221,8 +220,7 @@ function saveColors(){
 }
 window.loadColors=function(){
  currentColors={...defaultColors};const key=getColorStorageKey();
- if(key){try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved){if(typeof saved.background==="string")currentColors.background=saved.background;if(typeof saved.button==="string")currentColors.button=saved.button;}}catch(error){console.log("تنظیمات رنگ خوا
-  نده نشد.");}}
+ if(key){try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved){if(typeof saved.background==="string")currentColors.background=saved.background;if(typeof saved.button==="string")currentColors.button=saved.button;}}catch(error){console.log("تنظیمات رنگ خوانده نشد.");}}
  applyColors();
 };
 document.querySelectorAll("#backgroundColors .color-option").forEach(btn=>btn.addEventListener("click",()=>{currentColors.background=btn.dataset.color;applyColors();saveColors();}));
@@ -313,8 +311,7 @@ try{
   try{await authModule.signOut(auth);}catch(error){setStatus("خطا در خروج: "+error.message);}
  });
  showUidBtn.addEventListener("click",()=>{uidBox.hidden=false;});
- hideUidB
- tn.addEventListener("click",()=>{uidBox.hidden=true;});
+ hideUidBtn.addEventListener("click",()=>{uidBox.hidden=true;});
  copyUidBtn.addEventListener("click",async()=>{
   if(!auth.currentUser)return;
   try{await navigator.clipboard.writeText(auth.currentUser.uid);uidStatus.textContent="شناسه کپی شد.";}
@@ -349,8 +346,7 @@ $('qBank').onclick=e=>{let i=e.target.dataset.qdel;if(i!==undefined){qb.splice(+
 $('qBuild').onclick=()=>{if(!qb.length){$('qStatus').textContent='ابتدا سؤال‌های خودت را به بانک اضافه کن.';return}let count=Math.min(100,Math.max(1,+$('qCount')?.value||qb.length));exam=qb.filter(q=>q.subject===$('qSubject').value);if(!exam.length)exam=qb.slice();exam=exam.slice(0,count);$('qExam').innerHTML=`<h3>آزمون ${safe($('qSubject').value)}</h3>`+exam.map((q,i)=>`<div class="hp2-item"><b>${i+1}. ${safe(q.text)}</b>${q.type==='چهارگزینه‌ای'?q.options.map((o,j)=>`<label class="hp2-option"><input type="radio" name="qe${i}" value="${j}"> ${safe(o)}</label>`).join(''):`<textarea id="qe${i}" placeholder="پاسخت..."></textarea>`}</div>`).join('')+`<button id="qSubmit">ثبت پاسخ‌ها و نمره</button><p id="qResult"></p>`;$('qSubmit').onclick=()=>{let score=0,marked=0;exam.forEach((q,i)=>{if(q.type==='چهارگزینه‌ای'){let v=document.querySelector('input[name="qe'+i+'"]:checked');if(v){marked++;if(+v.value===q.correct)score++}}else{let v=$('qe'+i).value.trim();if(v){marked++;if(q.answer&&v===q.answer)score++}}});$('qResult').textContent=`پاسخ داده‌شده: ${marked} از ${exam.length} | پاسخ‌های دقیقاً مطابق کلید: ${score}. پاسخ تشریحی نیازمند تصحیح انسانی است.`};};
 $('qPrint').onclick=()=>window.print();$('qExport').onclick=()=>download('hashtom-question-bank.json',JSON.stringify(qb,null,2),'application/json');$('qImport').onchange=async e=>{try{const a=JSON.parse(await e.target.files[0].text());if(Array.isArray(a)){qb.push(...a);store('quiz-bank',qb);renderQB();$('qStatus').textContent='بانک وارد شد.'}}catch{$('qStatus').textContent='فایل JSON معتبر نیست.'}};renderQB();
 // PPT slides unlimited editor
-let slides=[{title:'عنوان اسلاید اول',body:'متن خود را اینجا بنویس
- ',notes:''}];const renderSlides=()=>{$('pSlides').innerHTML=slides.map((s,i)=>`<div class="hp2-item hp2-slide"><b>اسلاید ${i+1}</b><label>عنوان</label><input data-pt="${i}" value="${safe(s.title)}"><label>متن</label><textarea data-pb="${i}">${safe(s.body)}</textarea><label>یادداشت ارائه‌دهنده</label><textarea data-pn="${i}" placeholder="یادداشت اختیاری">${safe(s.notes)}</textarea><label>تصویر (اختیاری)</label><input type="file" accept="image/*" data-pi="${i}"><div class="hp2-actions"><button data-pup="${i}">↑ جابه‌جایی</button><button data-pdn="${i}">↓ جابه‌جایی</button><button data-pdel="${i}">حذف</button></div></div>`).join('')};
+let slides=[{title:'عنوان اسلاید اول',body:'متن خود را اینجا بنویس',notes:''}];const renderSlides=()=>{$('pSlides').innerHTML=slides.map((s,i)=>`<div class="hp2-item hp2-slide"><b>اسلاید ${i+1}</b><label>عنوان</label><input data-pt="${i}" value="${safe(s.title)}"><label>متن</label><textarea data-pb="${i}">${safe(s.body)}</textarea><label>یادداشت ارائه‌دهنده</label><textarea data-pn="${i}" placeholder="یادداشت اختیاری">${safe(s.notes)}</textarea><label>تصویر (اختیاری)</label><input type="file" accept="image/*" data-pi="${i}"><div class="hp2-actions"><button data-pup="${i}">↑ جابه‌جایی</button><button data-pdn="${i}">↓ جابه‌جایی</button><button data-pdel="${i}">حذف</button></div></div>`).join('')};
 $('pSlides').oninput=e=>{let i=e.target.dataset.pt??e.target.dataset.pb??e.target.dataset.pn;if(i!==undefined){if(e.target.dataset.pt!==undefined)slides[i].title=e.target.value;if(e.target.dataset.pb!==undefined)slides[i].body=e.target.value;if(e.target.dataset.pn!==undefined)slides[i].notes=e.target.value}};
 $('pSlides').onchange=e=>{if(e.target.dataset.pi!==undefined){let i=+e.target.dataset.pi,f=e.target.files[0];if(f){let r=new FileReader();r.onload=()=>slides[i].image=r.result;r.readAsDataURL(f)}}};$('pSlides').onclick=e=>{let i=+(e.target.dataset.pdel??e.target.dataset.pup??e.target.dataset.pdn);if(e.target.dataset.pdel!==undefined)slides.splice(i,1);else if(e.target.dataset.pup!==undefined&&i>0)[slides[i-1],slides[i]]=[slides[i],slides[i-1]];else if(e.target.dataset.pdn!==undefined&&i<slides.length-1)[slides[i+1],slides[i]]=[slides[i],slides[i+1]];renderSlides()};
 $('pAdd').onclick=()=>{slides.push({title:'اسلاید جدید',body:'متن اسلاید را وارد کن',notes:''});renderSlides()};$('pptManual').onclick=()=>{$('pAutoBox').classList.add('hp2-hidden');$('pManualBox').classList.remove('hp2-hidden')};$('pptAuto').onclick=()=>{$('pAutoBox').classList.remove('hp2-hidden');$('pManualBox').classList.remove('hp2-hidden')};
