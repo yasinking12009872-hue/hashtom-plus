@@ -5,69 +5,311 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>هشتم‌پلاس | آموزش هوشمند پایه هشتم</title>
+
 <style>
 *{box-sizing:border-box}
 :root{
---bg:#f3f8f4;--text:#183b2b;--primary:#168452;
---primary-hover:#0d6039;--header:#126b45;
---card:#fff;--border:#dcece1;--soft:#e4f4e9;--muted:#718579;
+--bg:#f3f8f4;
+--text:#183b2b;
+--primary:#168452;
+--primary-hover:#0d6039;
+--header:#126b45;
+--card:#fff;
+--border:#dcece1;
+--soft:#e4f4e9;
+--muted:#718579;
 }
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);transition:.25s}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+transition:.25s;
+}
 [hidden]{display:none!important}
-header{background:var(--header);color:white;padding:25px 15px;text-align:center}
+header{
+background:var(--header);
+color:white;
+padding:25px 15px;
+text-align:center;
+}
 header h1{margin:0 0 10px;font-size:30px}
 header p{margin:0}
-.container{max-width:1050px;margin:auto;padding:18px;padding-bottom:110px}
-.section-title{color:var(--header);border-right:5px solid var(--primary);padding-right:10px;margin-top:30px}
-.card{background:var(--card);border-radius:15px;padding:18px;margin:12px 0;box-shadow:0 3px 12px #0000000d}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.subject{text-align:center;font-weight:bold;color:var(--header);border:1px solid var(--border)}
+.container{
+max-width:1050px;
+margin:auto;
+padding:18px;
+padding-bottom:110px;
+}
+.section-title{
+color:var(--header);
+border-right:5px solid var(--primary);
+padding-right:10px;
+margin-top:30px;
+}
+.card{
+background:var(--card);
+border-radius:15px;
+padding:18px;
+margin:12px 0;
+box-shadow:0 3px 12px #0000000d;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:12px;
+}
+.subject{
+text-align:center;
+font-weight:bold;
+color:var(--header);
+border:1px solid var(--border);
+}
 .tool{border-right:4px solid var(--primary)}
-button{border:none;border-radius:9px;background:var(--primary);color:white;padding:11px 17px;cursor:pointer;font-size:14px;font-family:inherit}
+button{
+border:none;
+border-radius:9px;
+background:var(--primary);
+color:white;
+padding:11px 17px;
+cursor:pointer;
+font-size:14px;
+font-family:inherit;
+}
 button:hover{background:var(--primary-hover)}
 button:disabled{opacity:.6;cursor:not-allowed}
-input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:9px;font-family:inherit;background:var(--card);color:var(--text)}
-footer{background:var(--header);color:white;text-align:center;padding:20px;margin-top:35px}
-#loginGate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{width:100%;max-width:430px;background:var(--card);border-radius:18px;padding:28px 20px;text-align:center;box-shadow:0 5px 25px #00000012}
+input,textarea,select{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:1px solid var(--border);
+border-radius:9px;
+font-family:inherit;
+background:var(--card);
+color:var(--text);
+}
+footer{
+background:var(--header);
+color:white;
+text-align:center;
+padding:20px;
+margin-top:35px;
+}
+#loginGate{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+.login-box{
+width:100%;
+max-width:430px;
+background:var(--card);
+border-radius:18px;
+padding:28px 20px;
+text-align:center;
+box-shadow:0 5px 25px #00000012;
+}
 .login-box h1{color:var(--header)}
 .login-box p{line-height:2}
-#statusMessage{color:#b33;line-height:1.8;overflow-wrap:anywhere}
-#userBar{background:var(--soft);padding:12px;border-radius:10px;margin:15px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#statusMessage{
+color:#b33;
+line-height:1.8;
+overflow-wrap:anywhere;
+}
+#userBar{
+background:var(--soft);
+padding:12px;
+border-radius:10px;
+margin:15px 0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+}
 #userInfo{font-weight:bold}
-#uidBox{width:100%;background:var(--card);padding:12px;border-radius:10px;border:1px solid var(--border)}
-#uidValue{direction:ltr;text-align:left;font-size:12px;overflow-wrap:anywhere}
+#uidBox{
+width:100%;
+background:var(--card);
+padding:12px;
+border-radius:10px;
+border:1px solid var(--border);
+}
+#uidValue{
+direction:ltr;
+text-align:left;
+font-size:12px;
+overflow-wrap:anywhere;
+}
 .uid-warning{font-size:12px;color:#b33;line-height:1.8}
 .page{display:none;animation:showPage .2s ease}
 .page.active{display:block}
-@keyframes showPage{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.bottom-nav{position:fixed;bottom:0;right:0;left:0;z-index:20;background:var(--card);display:flex;justify-content:space-around;align-items:center;padding:9px 5px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #00000012;border-top:1px solid var(--border)}
-.nav-item{flex:1;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;border-radius:12px;font-size:12px}
-.nav-item:hover,.nav-item.active{background:var(--soft);color:var(--header)}
+@keyframes showPage{
+from{opacity:0;transform:translateY(5px)}
+to{opacity:1;transform:translateY(0)}
+}
+.bottom-nav{
+position:fixed;
+bottom:0;
+right:0;
+left:0;
+z-index:20;
+background:var(--card);
+display:flex;
+justify-content:space-around;
+align-items:center;
+padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+box-shadow:0 -3px 15px #00000012;
+border-top:1px solid var(--border);
+}
+.nav-item{
+flex:1;
+background:transparent;
+color:var(--muted);
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:5px;
+padding:8px 4px;
+border-radius:12px;
+font-size:12px;
+}
+.nav-item:hover,.nav-item.active{
+background:var(--soft);
+color:var(--header);
+}
 .nav-item.active{font-weight:bold}
 .nav-icon{font-size:23px}
 .color-note{font-size:12px;color:var(--muted);line-height:2}
-.color-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.color-option{background:var(--card);color:var(--text);border:2px solid var(--border);padding:10px 5px;display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:12px;font-size:12px}
-.color-option.selected{border:3px solid var(--primary);background:var(--soft);font-weight:bold}
-.color-circle{width:32px;height:32px;border-radius:50%;border:1px solid #999}
-.assistant-launcher{position:fixed;left:16px;bottom:95px;z-index:40;border-radius:30px;padding:14px 18px;box-shadow:0 5px 20px #00000030;font-weight:bold}
-.assistant-panel{position:fixed;left:12px;bottom:155px;width:min(360px,calc(100% - 24px));height:440px;max-height:calc(100dvh - 180px);z-index:41;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:0 8px 30px #00000025;display:flex;flex-direction:column;overflow:hidden}
-.assistant-header{background:var(--header);color:white;padding:15px;display:flex;justify-content:space-between;align-items:center}
+.color-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+.color-option{
+background:var(--card);
+color:var(--text);
+border:2px solid var(--border);
+padding:10px 5px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:8px;
+border-radius:12px;
+font-size:12px;
+}
+.color-option.selected{
+border:3px solid var(--primary);
+background:var(--soft);
+font-weight:bold;
+}
+.color-circle{
+width:32px;
+height:32px;
+border-radius:50%;
+border:1px solid #999;
+}
+.assistant-launcher{
+position:fixed;
+left:16px;
+bottom:95px;
+z-index:40;
+border-radius:30px;
+padding:14px 18px;
+box-shadow:0 5px 20px #00000030;
+font-weight:bold;
+}
+.assistant-panel{
+position:fixed;
+left:12px;
+bottom:155px;
+width:min(360px,calc(100% - 24px));
+height:440px;
+max-height:calc(100dvh - 180px);
+z-index:41;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:18px;
+box-shadow:0 8px 30px #00000025;
+display:flex;
+flex-direction:column;
+overflow:hidden;
+}
+.assistant-header{
+background:var(--header);
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
 .assistant-header h3{margin:0;font-size:16px}
-.assistant-close{background:transparent;color:white;padding:5px 10px;font-size:20px}
-.chat-messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
-.chat-message{max-width:88%;padding:11px 13px;border-radius:13px;line-height:1.9;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.bot-message{background:var(--soft);align-self:flex-start}
-.user-message{background:var(--primary);color:white;align-self:flex-end}
-.chat-form{padding:10px;border-top:1px solid var(--border);display:flex;gap:7px}
+.assistant-close{
+background:transparent;
+color:white;
+padding:5px 10px;
+font-size:20px;
+}
+.chat-messages{
+flex:1;
+overflow-y:auto;
+padding:12px;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+.chat-message{
+max-width:88%;
+padding:11px 13px;
+border-radius:13px;
+line-height:1.9;
+font-size:13px;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+.bot-message{
+background:var(--soft);
+align-self:flex-start;
+}
+.user-message{
+background:var(--primary);
+color:white;
+align-self:flex-end;
+}
+.chat-form{
+padding:10px;
+border-top:1px solid var(--border);
+display:flex;
+gap:7px;
+}
 .chat-form input{margin:0;min-width:0}
 .chat-form button{flex-shrink:0}
-.assistant-hint{font-size:11px;color:var(--muted);padding:0 12px 8px}
-@media(max-width:420px){.color-grid{grid-template-columns:repeat(3,1fr)}.assistant-panel{bottom:145px;height:420px}.assistant-launcher{bottom:88px}}
-@media(min-width:700px){.bottom-nav{max-width:600px;right:50%;left:auto;transform:translateX(50%);bottom:15px;border-radius:18px;border:1px solid var(--border)}}
+.assistant-hint{
+font-size:11px;
+color:var(--muted);
+padding:0 12px 8px;
+}
+@media(max-width:420px){
+.color-grid{grid-template-columns:repeat(3,1fr)}
+.assistant-panel{bottom:145px;height:420px}
+.assistant-launcher{bottom:88px}
+}
+@media(min-width:700px){
+.bottom-nav{
+max-width:600px;
+right:50%;
+left:auto;
+transform:translateX(50%);
+bottom:15px;
+border-radius:18px;
+border:1px solid var(--border);
+}
+}
 </style>
 </head>
+
 <body>
 
 <section id="loginGate">
@@ -75,26 +317,29 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
 <h1>🌱 هشتم‌پلاس</h1>
 <h2>🔐 ورود به حساب کاربری</h2>
 <p>برای استفاده از امکانات هشتم‌پلاس، ابتدا با حساب گوگل خود وارد شو.</p>
-<button id="loginBtn">ورود با حساب گوگل</button>
+<button id="loginBtn" type="button">ورود با حساب گوگل</button>
 <p id="statusMessage" aria-live="polite">در حال بررسی وضعیت ورود...</p>
 </div>
 </section>
 
 <div id="appShell" hidden>
+
 <header>
 <h1>🌱 هشتم‌پلاس</h1>
 <p>همراه هوشمند تو در مسیر یادگیری پایه هشتم</p>
 </header>
 
 <main class="container">
+
 <section id="userBar">
 <span id="userInfo"></span>
 <button id="showUidBtn" type="button">🆔 نمایش شناسه کاربری</button>
-<button id="logoutBtn">خروج از حساب</button>
+<button id="logoutBtn" type="button">خروج از حساب</button>
+
 <div id="uidBox" hidden>
 <p><strong>شناسه کاربری Firebase:</strong></p>
 <code id="uidValue"></code>
-<p class="uid-warning">⚠️ این شناسه را عمومی منتشر نکن و فقط برای تنظیمات امن مدیر استفاده کن.</p>
+<p class="uid-warning">⚠️ این شناسه را عمومی منتشر نکن.</p>
 <button id="copyUidBtn" type="button">📋 کپی شناسه</button>
 <button id="hideUidBtn" type="button">بستن</button>
 <p id="uidStatus" class="color-note" aria-live="polite"></p>
@@ -106,6 +351,7 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
 <h2>به هشتم‌پلاس خوش آمدی! 🎓</h2>
 <p>اینجا می‌توانی درس بخوانی، آزمون تمرینی بسازی، فلش‌کارت درست کنی و برای امتحانات آماده شوی.</p>
 </section>
+
 <h2 class="section-title">📚 درس‌های پایه هشتم</h2>
 <div class="grid">
 <div class="card subject">➗ ریاضی</div>
@@ -117,6 +363,7 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
 <div class="card subject">☀️ پیام‌های آسمان</div>
 <div class="card subject">📗 قرآن</div>
 </div>
+
 <section class="card">
 <h2 class="section-title">🪜 راهنمای گام‌به‌گام</h2>
 <p>برای یادگیری بهتر، مراحل زیر را دنبال کن:</p>
@@ -135,7 +382,7 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
 <h2 class="section-title">📚 کتابخانه هشتم‌پلاس</h2>
 <p>به کتابخانه آموزشی پایه هشتم خوش آمدی.</p>
 <input id="searchBox" placeholder="نام درس یا موضوع را جست‌وجو کن...">
-<button id="searchBtn">جست‌وجو</button>
+<button id="searchBtn" type="button">جست‌وجو</button>
 <p id="searchResult"></p>
 </section>
 <section class="card">
@@ -162,6 +409,7 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
 
 <section id="settingsPage" class="page">
 <h2 class="section-title">🎨 شخصی‌سازی هشتم‌پلاس</h2>
+
 <section class="card">
 <h3>🖼️ انتخاب رنگ پس‌زمینه</h3>
 <p class="color-note">رنگ پس‌زمینه اصلی سایت را انتخاب کن.</p>
@@ -176,6 +424,7 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
 <button class="color-option" data-color="#ecfeff"><span class="color-circle" style="background:#ecfeff"></span>فیروزه‌ای روشن</button>
 </div>
 </section>
+
 <section class="card">
 <h3>🔘 انتخاب رنگ دکمه‌ها</h3>
 <p class="color-note">رنگ دکمه‌ها و بخش‌های اصلی سایت را انتخاب کن.</p>
@@ -190,15 +439,17 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
 <button class="color-option" data-color="#db2777"><span class="color-circle" style="background:#db2777"></span>صورتی</button>
 </div>
 </section>
+
 <section class="card">
 <h3>👀 پیش‌نمایش</h3>
 <p>نمونه دکمه با رنگ انتخابی تو:</p>
-<button>دکمه نمونه هشتم‌پلاس</button>
+<button type="button">دکمه نمونه هشتم‌پلاس</button>
 <p class="color-note">انتخاب‌ها به‌صورت خودکار روی همین دستگاه ذخیره می‌شوند.</p>
-<button id="resetColorsBtn">🔄 بازگشت به رنگ پیش‌فرض</button>
+<button id="resetColorsBtn" type="button">🔄 بازگشت به رنگ پیش‌فرض</button>
 <p id="colorStatus" class="color-note" aria-live="polite"></p>
 </section>
 </section>
+
 </main>
 
 <footer>
@@ -213,12 +464,12 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
 <button class="nav-item" data-page="settingsPage"><span class="nav-icon">🎨</span><span>شخصی‌سازی</span></button>
 </nav>
 
-<button id="assistantLauncher" class="assistant-launcher" hidden>💬 دستیار هوشمند</button>
+<button id="assistantLauncher" class="assistant-launcher" hidden type="button">💬 دستیار هوشمند</button>
 
 <section id="assistantPanel" class="assistant-panel" hidden aria-label="دستیار هوشمند">
 <div class="assistant-header">
 <h3>🤖 دستیار هوشمند هشتم‌پلاس</h3>
-<button id="assistantClose" class="assistant-close" aria-label="بستن">×</button>
+<button id="assistantClose" class="assistant-close" type="button" aria-label="بستن">×</button>
 </div>
 <div id="chatMessages" class="chat-messages" aria-live="polite">
 <div class="chat-message bot-message">سلام! 👋
@@ -232,6 +483,7 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
 <button id="chatSend" type="submit">ارسال</button>
 </form>
 </section>
+
 </div>
 
 <script>
@@ -245,7 +497,10 @@ pages.forEach(item=>item.classList.toggle("active",item.id===target));
 navItems.forEach(item=>item.classList.toggle("active",item.dataset.page===target));
 window.scrollTo({top:0,behavior:"smooth"});
 }
-navItems.forEach(item=>item.addEventListener("click",()=>showPage(item.dataset.page)));
+
+navItems.forEach(item=>{
+item.addEventListener("click",()=>showPage(item.dataset.page));
+});
 
 function searchLibrary(){
 const value=document.getElementById("searchBox").value.trim();
@@ -262,10 +517,16 @@ function getColorStorageKey(){
 const user=window.currentHashtomUser;
 return user?"hashtom-colors-"+user.uid:null;
 }
+
 function updateSelectedColors(){
-document.querySelectorAll("#backgroundColors .color-option").forEach(btn=>btn.classList.toggle("selected",btn.dataset.color===currentColors.background));
-document.querySelectorAll("#buttonColors .color-option").forEach(btn=>btn.classList.toggle("selected",btn.dataset.color===currentColors.button));
+document.querySelectorAll("#backgroundColors .color-option").forEach(btn=>{
+btn.classList.toggle("selected",btn.dataset.color===currentColors.background);
+});
+document.querySelectorAll("#buttonColors .color-option").forEach(btn=>{
+btn.classList.toggle("selected",btn.dataset.color===currentColors.button);
+});
 }
+
 function applyColors(){
 const root=document.documentElement;
 const dark=currentColors.background.toLowerCase()==="#171717";
@@ -279,6 +540,7 @@ root.style.setProperty("--header",currentColors.button);
 root.style.setProperty("--primary-hover",dark?"#444444":currentColors.button);
 updateSelectedColors();
 }
+
 function saveColors(){
 const key=getColorStorageKey();
 if(!key)return;
@@ -289,6 +551,7 @@ document.getElementById("colorStatus").textContent="✅ رنگ‌های انتخ
 document.getElementById("colorStatus").textContent="ذخیره‌سازی در این دستگاه در دسترس نیست.";
 }
 }
+
 function loadColors(){
 currentColors={...defaultColors};
 const key=getColorStorageKey();
@@ -299,20 +562,36 @@ if(saved){
 if(typeof saved.background==="string")currentColors.background=saved.background;
 if(typeof saved.button==="string")currentColors.button=saved.button;
 }
-}catch(error){console.log("تنظیمات رنگ خوانده نشد.");}
+}catch(error){
+console.log("تنظیمات رنگ خوانده نشد.");
+}
 }
 applyColors();
 }
-document.querySelectorAll("#backgroundColors .color-option").forEach(btn=>btn.addEventListener("click",()=>{
-currentColors.background=btn.dataset.color;applyColors();saveColors();
-}));
-document.querySelectorAll("#buttonColors .color-option").forEach(btn=>btn.addEventListener("click",()=>{
-currentColors.button=btn.dataset.color;applyColors();saveColors();
-}));
+
+document.querySelectorAll("#backgroundColors .color-option").forEach(btn=>{
+btn.addEventListener("click",()=>{
+currentColors.background=btn.dataset.color;
+applyColors();
+saveColors();
+});
+});
+
+document.querySelectorAll("#buttonColors .color-option").forEach(btn=>{
+btn.addEventListener("click",()=>{
+currentColors.button=btn.dataset.color;
+applyColors();
+saveColors();
+});
+});
+
 document.getElementById("resetColorsBtn").addEventListener("click",()=>{
-currentColors={...defaultColors};applyColors();saveColors();
+currentColors={...defaultColors};
+applyColors();
+saveColors();
 document.getElementById("colorStatus").textContent="رنگ‌ها به حالت پیش‌فرض برگشتند.";
 });
+
 applyColors();
 
 const assistantLauncher=document.getElementById("assistantLauncher");
@@ -327,29 +606,54 @@ div.textContent=message;
 chatMessages.appendChild(div);
 chatMessages.scrollTop=chatMessages.scrollHeight;
 }
+
 function openAssistant(){
 assistantPanel.hidden=false;
 assistantLauncher.setAttribute("aria-expanded","true");
 chatInput.focus();
 }
+
 function closeAssistant(){
 assistantPanel.hidden=true;
 assistantLauncher.setAttribute("aria-expanded","false");
 }
-assistantLauncher.addEventListener("click",()=>assistantPanel.hidden?openAssistant():closeAssistant());
+
+assistantLauncher.addEventListener("click",()=>{
+assistantPanel.hidden?openAssistant():closeAssistant();
+});
+
 document.getElementById("assistantClose").addEventListener("click",closeAssistant);
 
 function assistantReply(message){
 const t=message.trim().toLowerCase();
-if(t.includes("خانه")||t.includes("صفحه اصلی")){showPage("homePage");return "صفحه خانه باز شد. 🏠";}
-if(t.includes("کتابخانه")){showPage("libraryPage");return "صفحه کتابخانه باز شد. 📚";}
-if(t.includes("ابزار")){showPage("toolsPage");return "صفحه ابزارها باز شد. 🧰";}
-if(t.includes("شخصی")||t.includes("رنگ")){showPage("settingsPage");return "صفحه شخصی‌سازی باز شد. 🎨";}
-if(t.includes("سلام")||t.includes("درود"))return "سلام! 👋 چطور می‌توانم راهنمایی‌ات کنم؟";
-if(t.includes("امکانات")||t.includes("قابلیت"))return "هشتم‌پلاس بخش خانه، کتابخانه، ابزارهای آموزشی و شخصی‌سازی دارد.";
-if(t.includes("راهنما")||t.includes("کمک"))return "برای رفتن به بخش‌ها کافی است نامشان را بنویسی.";
+if(t.includes("خانه")||t.includes("صفحه اصلی")){
+showPage("homePage");
+return "صفحه خانه باز شد. 🏠";
+}
+if(t.includes("کتابخانه")){
+showPage("libraryPage");
+return "صفحه کتابخانه باز شد. 📚";
+}
+if(t.includes("ابزار")){
+showPage("toolsPage");
+return "صفحه ابزارها باز شد. 🧰";
+}
+if(t.includes("شخصی")||t.includes("رنگ")){
+showPage("settingsPage");
+return "صفحه شخصی‌سازی باز شد. 🎨";
+}
+if(t.includes("سلام")||t.includes("درود")){
+return "سلام! 👋 چطور می‌توانم راهنمایی‌ات کنم؟";
+}
+if(t.includes("امکانات")||t.includes("قابلیت")){
+return "هشتم‌پلاس بخش خانه، کتابخانه، ابزارهای آموزشی و شخصی‌سازی دارد.";
+}
+if(t.includes("راهنما")||t.includes("کمک")){
+return "برای رفتن به بخش‌ها کافی است نامشان را بنویسی.";
+}
 return "پیامت را دریافت کردم! 😊 این نسخه آزمایشی است و هنوز به هوش مصنوعی آنلاین متصل نشده است.";
 }
+
 document.getElementById("chatForm").addEventListener("submit",event=>{
 event.preventDefault();
 const message=chatInput.value.trim();
@@ -367,11 +671,18 @@ chatInput.focus();
 </script>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
 import {
-getAuth,GoogleAuthProvider,signInWithPopup,
-onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+getAuth,
+GoogleAuthProvider,
+signInWithRedirect,
+getRedirectResult,
+onAuthStateChanged,
+signOut
+}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyD3Kqnko4kJhauERFDCNGK4HCZ4CBRD-gE",
@@ -392,27 +703,5 @@ const showUidBtn=document.getElementById("showUidBtn");
 const uidBox=document.getElementById("uidBox");
 const uidValue=document.getElementById("uidValue");
 const uidStatus=document.getElementById("uidStatus");
-const provider=new GoogleAuthProvider();
-
-try{
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-
-showUidBtn.addEventListener("click",()=>{
-const user=auth.currentUser;
-if(!user){
-uidStatus.textContent="ابتدا وارد حساب گوگل شو.";
-return;
-}
-uidValue.textContent=user.uid;
-uidBox.hidden=false;
-uidStatus.textContent="شناسه حساب فعلی نمایش داده شد.";
-});
-
-document.getElementById("hideUidBtn").addEventListener("click",()=>{
-uidBox.hidden=true;
-uidStatus.textContent="";
-});
-
-document.getElementById("copyUidBtn").addEventListener("click",async()=>{
-const user=aut
+const assistantLauncher=document.getElementById("assistantLauncher");
+const assistantPanel=document.getElementById("assistantPanel
