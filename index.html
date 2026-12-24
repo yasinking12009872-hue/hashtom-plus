@@ -166,7 +166,31 @@ input,select{
  padding:12px;
  border-radius:12px;
  font-size:13px;
+ line-height:1.9;
 }
+.adminForm{
+ background:#f4f8f5;
+ padding:15px;
+ border-radius:14px;
+ margin-top:12px;
+}
+.adminItem{
+ background:white;
+ border:1px solid #e0eae3;
+ padding:13px;
+ border-radius:13px;
+ margin:10px 0;
+}
+.adminItem p{font-size:13px;overflow-wrap:anywhere}
+.adminActions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+.dangerButton{background:#c83d3d}
+.secondaryButton{background:#647b6c}
+.statusActive{color:#168052;font-weight:bold}
+.statusInactive{color:#c03939;font-weight:bold}
 </style>
 </head>
 
@@ -304,11 +328,14 @@ input,select{
 </section>
 
 <section id="managementPage" class="page">
+
  <div class="card">
   <h2>👑 پنل مدیریت هشتم‌پلاس</h2>
   <p>مدیریت و نظارت بر فعالیت‌های سایت</p>
   <p class="adminNotice">
-   این نسخه فعلاً رابط نمایشی پنل مدیریت است. دسترسی واقعی مدیران و عملیات مدیریتی هنوز باید به‌صورت امن در سمت سرور تنظیم شود.
+   این نسخه برای مدیریت مدیران، اطلاعات را فقط در مرورگر همین دستگاه ذخیره می‌کند.
+   این فهرست به‌تنهایی دسترسی واقعی به سایت نمی‌دهد.
+   برای امنیت واقعی باید نقش‌ها در سمت سرور تأیید شوند.
   </p>
  </div>
 
@@ -337,6 +364,31 @@ input,select{
    <p>مشاهده گزارش‌های سایت</p>
   </div>
  </div>
+
+ <div class="card">
+  <h2>👥 مدیریت مدیران</h2>
+  <p>افزودن مدیر و تعیین سطح دسترسی</p>
+
+  <div class="adminForm">
+   <label for="newAdminEmail">ایمیل مدیر جدید</label>
+   <input id="newAdminEmail" type="email"
+    placeholder="example@gmail.com">
+
+   <label for="newAdminRole">سطح دسترسی</label>
+   <select id="newAdminRole">
+    <option value="content">مدیر محتوا</option>
+    <option value="senior">مدیر ارشد</option>
+    <option value="observer">ناظر</option>
+   </select>
+
+   <button id="addAdminBtn">➕ افزودن مدیر</button>
+   <p id="adminStatus" class="small"></p>
+  </div>
+
+  <h3>📋 فهرست مدیران</h3>
+  <div id="adminList"></div>
+ </div>
+
 </section>
 
 </main>
@@ -384,107 +436,6 @@ let auth;
 let googleProvider;
 let firebaseFunctions;
 
-async function startFirebase(){
- try{
-  const appModule = await import(
-   "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"
-  );
-
-  const authModule = await import(
-   "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"
-  );
-
-  const app = appModule.initializeApp(firebaseConfig);
-  auth = authModule.getAuth(app);
-  googleProvider = new authModule.GoogleAuthProvider();
-  firebaseFunctions = authModule;
-
-  authModule.onAuthStateChanged(auth, user => {
-   if(user){
-    loginGate.style.display = "none";
-    appShell.style.display = "block";
-
-    $("userInfo").textContent =
-     "کاربر: " + (user.displayName || user.email || "دانش‌آموز");
-
-    $("uidValue").textContent = user.uid;
-
-    // نمایش دکمه مدیریت فقط برای ایمیل مدیر اصلی
-    // این بررسی ظاهری است و مجوز امنیتی سمت سرور نیست.
-    const isPrimaryAdmin =
-     (user.email || "").toLowerCase() === PRIMARY_ADMIN_EMAIL;
-
-    $("managementNavBtn").classList.toggle("hidden",!isPrimaryAdmin);
-
-    // اگر کاربر مدیر اصلی نیست، صفحه مدیریت برایش فعال نمی‌ماند.
-    if(!isPrimaryAdmin && $("managementPage").classList.contains("active")){
-     showPage("homePage");
-    }
-
-    loadColors(user.uid);
-   }else{
-    appShell.style.display = "none";
-    loginGate.style.display = "flex";
-   }
-  });
-
-  try{
-   await authModule.getRedirectResult(auth);
-  }catch(error){
-   showLoginError(error);
-  }
-
- }catch(error){
-  statusMessage.textContent =
-   "خطا در اتصال به Firebase: " + error.message;
- }
-}
-
-function showLoginError(error){
- statusMessage.textContent =
-  "ورود انجام نشد: " + (error.message || "خطای نامشخص");
-}
-
-$("loginBtn").addEventListener("click", async ()=>{
- if(!auth || !firebaseFunctions){
-  statusMessage.textContent =
-   "اتصال هنوز آماده نشده است. صفحه را دوباره بارگذاری کن.";
-  return;
- }
-
- try{
-  statusMessage.textContent = "در حال انتقال به صفحه ورود گوگل...";
-  await firebaseFunctions.signInWithRedirect(auth,googleProvider);
- }catch(error){
-  showLoginError(error);
- }
-});
-
-$("logoutBtn").addEventListener("click", async ()=>{
- if(!auth)return;
-
- try{
-  await firebaseFunctions.signOut(auth);
- }catch(error){
-  alert("خروج انجام نشد: " + error.message);
- }
-});
-
-$("showUidBtn").onclick = () =>
- $("uidBox").classList.remove("hidden");
-
-$("hideUidBtn").onclick = () =>
- $("uidBox").classList.add("hidden");
-
-$("copyUidBtn").onclick = async ()=>{
- try{
-  await navigator.clipboard.writeText($("uidValue").textContent);
-  alert("شناسه کپی شد.");
- }catch(error){
-  alert("کپی خودکار ممکن نیست. شناسه را انتخاب و کپی کن.");
- }
-};
-
 function showPage(pageId){
  const target = $(pageId);
  if(!target)return;
@@ -502,32 +453,305 @@ function showPage(pageId){
  const activeButton =
   document.querySelector('.bottom button[data-page="'+pageId+'"]');
 
- if(activeButton){
-  activeButton.classList.add("selected");
+ if(activeButton)activeButton.classList.add("selected");
+}
+
+// ---------- مدیریت مدیران: ذخیره محلی نمایشی ----------
+
+function getAdminStorageKey(){
+ const uid = auth?.currentUser?.uid || "unknown";
+ return "hp_admins_demo_" + uid;
+}
+
+function getAdmins(){
+ try{
+  const saved = JSON.parse(
+   localStorage.getItem(getAdminStorageKey()) || "null"
+  );
+
+  if(Array.isArray(saved))return saved;
+ }catch(error){}
+
+ return [{
+  email:PRIMARY_ADMIN_EMAIL,
+  role:"super",
+  active:true,
+  protected:true
+ }];
+}
+
+function saveAdmins(admins){
+ localStorage.setItem(
+  getAdminStorageKey(),
+  JSON.stringify(admins)
+ );
+}
+
+function roleName(role){
+ const names = {
+  super:"مدیر اصلی",
+  senior:"مدیر ارشد",
+  content:"مدیر محتوا",
+  observer:"ناظر"
+ };
+ return names[role] || "نامشخص";
+}
+
+function renderAdmins(){
+ const list = $("adminList");
+ if(!list)return;
+
+ list.replaceChildren();
+
+ const admins = getAdmins();
+
+ if(admins.length===0){
+  const empty = document.createElement("p");
+  empty.className="small";
+  empty.textContent="هنوز مدیری ثبت نشده است.";
+  list.appendChild(empty);
+  return;
+ }
+
+ admins.forEach((admin,index)=>{
+  const item=document.createElement("div");
+  item.className="adminItem";
+
+  const email=document.createElement("strong");
+  email.textContent=admin.email;
+
+  const role=document.createElement("p");
+  role.textContent="سطح دسترسی: "+roleName(admin.role);
+
+  const status=document.createElement("p");
+  status.textContent=admin.active ? "وضعیت: فعال" : "وضعیت: غیرفعال";
+  status.className=admin.active ? "statusActive" : "statusInactive";
+
+  item.append(email,role,status);
+
+  const actions=document.createElement("div");
+  actions.className="adminActions";
+
+  if(!admin.protected){
+   const toggle=document.createElement("button");
+   toggle.className="secondaryButton";
+   toggle.textContent=admin.active ? "غیرفعال کردن" : "فعال کردن";
+
+   toggle.addEventListener("click",()=>{
+    const current=getAdmins();
+    current[index].active=!current[index].active;
+    saveAdmins(current);
+    renderAdmins();
+   });
+
+   const remove=document.createElement("button");
+   remove.className="dangerButton";
+   remove.textContent="حذف مدیر";
+
+   remove.addEventListener("click",()=>{
+    if(!confirm("از حذف این مدیر مطمئنی؟"))return;
+
+    const current=getAdmins();
+    current.splice(index,1);
+    saveAdmins(current);
+    renderAdmins();
+   });
+
+   const changeRole=document.createElement("select");
+   changeRole.style.width="auto";
+   changeRole.innerHTML=`
+    <option value="senior">مدیر ارشد</option>
+    <option value="content">مدیر محتوا</option>
+    <option value="observer">ناظر</option>
+   `;
+   changeRole.value=admin.role;
+
+   changeRole.addEventListener("change",()=>{
+    const current=getAdmins();
+    current[index].role=changeRole.value;
+    saveAdmins(current);
+    renderAdmins();
+   });
+
+   actions.append(toggle,remove,changeRole);
+  }else{
+   const protectedLabel=document.createElement("span");
+   protectedLabel.className="small";
+   protectedLabel.textContent="مدیر اصلی؛ حذف و تغییر سطح دسترسی ندارد.";
+   actions.appendChild(protectedLabel);
+  }
+
+  item.appendChild(actions);
+  list.appendChild(item);
+ });
+}
+
+$("addAdminBtn").addEventListener("click",()=>{
+ const user=auth?.currentUser;
+
+ if(!user || (user.email||"").toLowerCase()!==PRIMARY_ADMIN_EMAIL){
+  $("adminStatus").textContent="فقط مدیر اصلی می‌تواند مدیر اضافه کند.";
+  return;
+ }
+
+ const email=$("newAdminEmail").value.trim().toLowerCase();
+ const role=$("newAdminRole").value;
+
+ if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  $("adminStatus").textContent="یک ایمیل معتبر وارد کن.";
+  return;
+ }
+
+ const admins=getAdmins();
+
+ if(admins.some(admin=>admin.email.toLowerCase()===email)){
+  $("adminStatus").textContent="این ایمیل قبلاً ثبت شده است.";
+  return;
+ }
+
+ admins.push({
+  email,
+  role,
+  active:true,
+  protected:false
+ });
+
+ saveAdmins(admins);
+ $("newAdminEmail").value="";
+ $("adminStatus").textContent="مدیر به فهرست نمایشی اضافه شد.";
+ renderAdmins();
+});
+
+// ---------- Firebase و ورود گوگل ----------
+
+async function startFirebase(){
+ try{
+  const appModule = await import(
+   "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"
+  );
+
+  const authModule = await import(
+   "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"
+  );
+
+  const app = appModule.initializeApp(firebaseConfig);
+  auth = authModule.getAuth(app);
+  googleProvider = new authModule.GoogleAuthProvider();
+  firebaseFunctions = authModule;
+
+  authModule.onAuthStateChanged(auth,user=>{
+   if(user){
+    loginGate.style.display="none";
+    appShell.style.display="block";
+
+    $("userInfo").textContent=
+     "کاربر: "+(user.displayName || user.email || "دانش‌آموز");
+
+    $("uidValue").textContent=user.uid;
+
+    const isPrimaryAdmin=
+     (user.email||"").toLowerCase()===PRIMARY_ADMIN_EMAIL;
+
+    $("managementNavBtn").classList.toggle("hidden",!isPrimaryAdmin);
+
+    if(!isPrimaryAdmin && $("managementPage").classList.contains("active")){
+     showPage("homePage");
+    }
+
+    loadColors(user.uid);
+
+    if(isPrimaryAdmin)renderAdmins();
+
+   }else{
+    appShell.style.display="none";
+    loginGate.style.display="flex";
+   }
+  });
+
+  try{
+   await authModule.getRedirectResult(auth);
+  }catch(error){
+   showLoginError(error);
+  }
+
+ }catch(error){
+  statusMessage.textContent=
+   "خطا در اتصال به Firebase: "+error.message;
  }
 }
 
+function showLoginError(error){
+ statusMessage.textContent=
+  "ورود انجام نشد: "+(error.message || "خطای نامشخص");
+}
+
+$("loginBtn").addEventListener("click",async()=>{
+ if(!auth || !firebaseFunctions){
+  statusMessage.textContent=
+   "اتصال هنوز آماده نشده است. صفحه را دوباره بارگذاری کن.";
+  return;
+ }
+
+ try{
+  statusMessage.textContent="در حال انتقال به صفحه ورود گوگل...";
+  await firebaseFunctions.signInWithRedirect(auth,googleProvider);
+ }catch(error){
+  showLoginError(error);
+ }
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+ if(!auth)return;
+
+ try{
+  await firebaseFunctions.signOut(auth);
+ }catch(error){
+  alert("خروج انجام نشد: "+error.message);
+ }
+});
+
+$("showUidBtn").onclick=()=>
+ $("uidBox").classList.remove("hidden");
+
+$("hideUidBtn").onclick=()=>
+ $("uidBox").classList.add("hidden");
+
+$("copyUidBtn").onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText($("uidValue").textContent);
+  alert("شناسه کپی شد.");
+ }catch(error){
+  alert("کپی خودکار ممکن نیست. شناسه را انتخاب و کپی کن.");
+ }
+};
+
+// ---------- منوی سایت ----------
+
 document.querySelectorAll(".bottom button[data-page]").forEach(button=>{
  button.addEventListener("click",()=>{
-  if(button.dataset.page === "managementPage"){
-   const user = auth?.currentUser;
-   const isPrimaryAdmin =
-    (user?.email || "").toLowerCase() === PRIMARY_ADMIN_EMAIL;
+  if(button.dataset.page==="managementPage"){
+   const user=auth?.currentUser;
+   const isPrimaryAdmin=
+    (user?.email||"").toLowerCase()===PRIMARY_ADMIN_EMAIL;
 
    if(!isPrimaryAdmin){
     alert("دسترسی به این بخش مجاز نیست.");
     return;
    }
+
+   renderAdmins();
   }
 
   showPage(button.dataset.page);
  });
 });
 
+// ---------- رنگ‌ها ----------
+
 function loadColors(uid){
  try{
-  const saved = JSON.parse(
-   localStorage.getItem("hp_colors_"+uid) || "{}"
+  const saved=JSON.parse(
+   localStorage.getItem("hp_colors_"+uid)||"{}"
   );
 
   if(saved.bg){
@@ -543,7 +767,7 @@ function loadColors(uid){
 }
 
 $("saveColorsBtn").onclick=()=>{
- const user = auth.currentUser;
+ const user=auth.currentUser;
  if(!user)return;
 
  const bg=$("bgColor").value;
@@ -560,6 +784,8 @@ $("saveColorsBtn").onclick=()=>{
  $("colorStatus").textContent="تنظیمات ذخیره شد. 🌱";
 };
 
+// ---------- جست‌وجوی کتابخانه ----------
+
 $("searchBtn").onclick=()=>{
  const value=$("librarySearch").value.trim();
 
@@ -567,6 +793,8 @@ $("searchBtn").onclick=()=>{
   ? "برای «"+value+"» هنوز منبعی در کتابخانه ثبت نشده است."
   : "ابتدا نام درس یا کتاب را بنویس.";
 };
+
+// ---------- دستیار ----------
 
 $("assistantLauncher").onclick=()=>{
  $("assistantPanel").style.display="block";
@@ -600,9 +828,7 @@ $("sendChatBtn").onclick=()=>{
 };
 
 $("chatInput").addEventListener("keydown",event=>{
- if(event.key==="Enter"){
-  $("sendChatBtn").click();
- }
+ if(event.key==="Enter")$("sendChatBtn").click();
 });
 
 startFirebase();
