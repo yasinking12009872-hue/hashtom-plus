@@ -1,1 +1,482 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هشتم‌پلاس | آموزش هوشمند پایه هشتم</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#f3f8f4;
+ --text:#183b2b;
+ --primary:#126b45;
+ --card:#fff;
+ --button:#168052;
+}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ transition:.2s;
+}
+header{
+ background:var(--primary);
+ color:white;
+ padding:25px 18px;
+ text-align:center;
+ border-radius:0 0 25px 25px;
+}
+header h1{margin:0 0 10px;font-size:28px}
+header p{margin:0;font-size:14px}
+main{
+ max-width:1050px;
+ margin:auto;
+ padding:18px;
+ padding-bottom:100px;
+}
+.page{display:none}
+.page.active{display:block}
+.card{
+ background:var(--card);
+ padding:18px;
+ margin:13px 0;
+ border-radius:17px;
+ box-shadow:0 3px 12px #0000000c;
+}
+h2{font-size:21px}
+h3{margin-top:5px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+ gap:12px;
+}
+.subject{
+ background:var(--card);
+ padding:18px 10px;
+ text-align:center;
+ border-radius:15px;
+ border:1px solid #e4eee7;
+}
+button{
+ border:0;
+ background:var(--button);
+ color:white;
+ padding:12px 17px;
+ border-radius:11px;
+ font-family:inherit;
+ cursor:pointer;
+}
+button:active{opacity:.8}
+input,select{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccd9d0;
+ border-radius:10px;
+ font-family:inherit;
+ margin:8px 0;
+ background:white;
+ color:#183b2b;
+}
+.bottom{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:space-around;
+ background:white;
+ padding:10px 4px;
+ box-shadow:0 -3px 15px #00000012;
+ z-index:5;
+}
+.bottom button{
+ background:transparent;
+ color:#24533b;
+ padding:9px 7px;
+ font-size:12px;
+}
+.bottom button.selected{
+ background:#e4f4e9;
+ color:#08713f;
+}
+.small{font-size:13px;color:#668071}
+#loginGate{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.loginbox{
+ max-width:420px;
+ width:100%;
+ background:white;
+ padding:28px;
+ border-radius:22px;
+ text-align:center;
+ box-shadow:0 5px 25px #00000012;
+}
+#appShell{display:none}
+#assistantPanel{
+ display:none;
+ position:fixed;
+ bottom:85px;
+ left:15px;
+ width:min(340px,90vw);
+ background:white;
+ padding:15px;
+ border-radius:18px;
+ box-shadow:0 5px 25px #0003;
+ z-index:10;
+}
+#chatMessages{
+ height:220px;
+ overflow:auto;
+ background:#f4f8f5;
+ padding:10px;
+ border-radius:12px;
+ margin-bottom:10px;
+}
+.message{
+ padding:9px;
+ margin:7px 0;
+ border-radius:10px;
+ background:white;
+ font-size:13px;
+}
+.userMessage{background:#e2f4e8}
+#assistantLauncher{
+ position:fixed;
+ bottom:78px;
+ left:15px;
+ border-radius:50%;
+ width:54px;
+ height:54px;
+ font-size:22px;
+ z-index:8;
+}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
 
+<section id="loginGate">
+ <div class="loginbox">
+  <h1>🌱 هشتم‌پلاس</h1>
+  <p>همراه هوشمند تو در مسیر یادگیری پایه هشتم</p>
+  <p class="small">برای ورود به امکانات سایت، با حساب گوگل وارد شو.</p>
+  <button id="loginBtn">ورود با حساب گوگل</button>
+  <p id="statusMessage" class="small"></p>
+ </div>
+</section>
+
+<div id="appShell">
+<header>
+ <h1>🌱 هشتم‌پلاس</h1>
+ <p>همراه هوشمند تو در مسیر یادگیری پایه هشتم</p>
+ <div id="userBar" class="small" style="color:white;margin-top:12px">
+  <span id="userInfo"></span>
+  <button id="showUidBtn" style="padding:6px 9px">شناسه من</button>
+  <button id="logoutBtn" style="padding:6px 9px">خروج</button>
+  <div id="uidBox" class="hidden">
+   <p id="uidValue"></p>
+   <button id="copyUidBtn">کپی شناسه</button>
+   <button id="hideUidBtn">بستن</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section id="homePage" class="page active">
+ <div class="card">
+  <h2>سلام! به هشتم‌پلاس خوش آمدی 👋</h2>
+  <p>اینجا می‌توانی درس بخوانی، تمرین کنی و پیشرفتت را دنبال کنی.</p>
+ </div>
+ <h2>📚 درس‌های پایه هشتم</h2>
+ <div class="grid">
+  <div class="subject">➗ ریاضی</div>
+  <div class="subject">🔬 علوم</div>
+  <div class="subject">📖 فارسی</div>
+  <div class="subject">🕌 عربی</div>
+  <div class="subject">🌍 انگلیسی</div>
+  <div class="subject">🗺️ مطالعات اجتماعی</div>
+  <div class="subject">🌙 پیام‌های آسمان</div>
+  <div class="subject">📗 قرآن</div>
+ </div>
+ <div class="card">
+  <h2>🪜 راهنمای گام‌به‌گام</h2>
+  <p>برای یادگیری هر درس، ابتدا موضوع را انتخاب کن و سپس قدم‌به‌قدم پیش برو.</p>
+ </div>
+ <div class="card">
+  <h2>📈 پیشرفت تحصیلی</h2>
+  <p>بخش ثبت و مشاهده کارنامه و پیشرفت تحصیلی به‌زودی تکمیل می‌شود.</p>
+ </div>
+</section>
+
+<section id="libraryPage" class="page">
+ <div class="card">
+  <h2>📚 کتابخانه هوشمند</h2>
+  <p>جست‌وجو در منابع و کتاب‌های هشتم</p>
+  <input id="librarySearch" placeholder="نام کتاب یا درس را بنویس...">
+  <button id="searchBtn">جست‌وجو</button>
+  <p id="searchResult" class="small">منابع و کتاب‌های درسی به‌زودی...</p>
+ </div>
+ <div class="card">
+  <h3>📘 منابع آموزشی</h3>
+  <p>منابع تأییدشده پس از راه‌اندازی بخش مدیریت نمایش داده می‌شوند.</p>
+ </div>
+</section>
+
+<section id="toolsPage" class="page">
+ <h2>🧰 ابزارهای هشتم‌پلاس</h2>
+ <div class="grid">
+  <div class="subject">📊 پاورپوینت‌ساز</div>
+  <div class="subject">🧠 ذهن‌نگاشت</div>
+  <div class="subject">📝 آزمون‌ساز</div>
+  <div class="subject">🗂️ فلش‌کارت</div>
+  <div class="subject">📈 گزارش‌ها</div>
+  <div class="subject">🎨 اینفوگرافیک</div>
+  <div class="subject">📕 داستان مصور</div>
+  <div class="subject">🤖 دستیار هوشمند</div>
+  <div class="subject">📄 نمونه سؤالات امتحانی</div>
+ </div>
+ <p class="small">برخی ابزارها هنوز در حال توسعه هستند.</p>
+</section>
+
+<section id="settingsPage" class="page">
+ <div class="card">
+  <h2>🎨 شخصی‌سازی هشتم‌پلاس</h2>
+  <h3>رنگ پس‌زمینه</h3>
+  <select id="bgColor">
+   <option value="#f3f8f4">سبز روشن</option>
+   <option value="#eaf3ff">آبی روشن</option>
+   <option value="#ffffff">سفید</option>
+   <option value="#222222">مشکی</option>
+   <option value="#f1eaff">بنفش</option>
+   <option value="#fff0df">نارنجی</option>
+   <option value="#ffeaf2">صورتی</option>
+   <option value="#e4ffff">فیروزه‌ای</option>
+  </select>
+  <h3>رنگ دکمه‌ها</h3>
+  <select id="buttonColor">
+   <option value="#168052">سبز</option>
+   <option value="#1673cc">آبی</option>
+   <option value="#7847c7">بنفش</option>
+   <option value="#d43b3b">قرمز</option>
+   <option value="#e58a16">نارنجی</option>
+   <option value="#129e9e">فیروزه‌ای</option>
+   <option value="#222222">مشکی</option>
+   <option value="#d84c91">صورتی</option>
+  </select>
+  <button id="saveColorsBtn">ذخیره تنظیمات</button>
+  <p id="colorStatus" class="small"></p>
+ </div>
+</section>
+
+<section id="notificationsPage" class="page">
+ <div class="card">
+  <h2>🔔 مرکز اعلان‌ها</h2>
+  <p>هنوز اعلان جدیدی وجود ندارد.</p>
+ </div>
+</section>
+
+<section id="managementPage" class="page">
+ <div class="card">
+  <h2>⚙️ پنل مدیریت</h2>
+  <p>بخش مدیریت در حال آماده‌سازی است.</p>
+ </div>
+</section>
+</main>
+
+<nav class="bottom">
+ <button class="selected" data-page="homePage">🏠 خانه</button>
+ <button data-page="libraryPage">📚 کتابخانه</button>
+ <button data-page="toolsPage">🧰 ابزارها</button>
+ <button data-page="settingsPage">🎨 شخصی‌سازی</button>
+</nav>
+
+<button id="assistantLauncher">🤖</button>
+<div id="assistantPanel">
+ <h3>🤖 دستیار هشتم‌پلاس</h3>
+ <div id="chatMessages">
+  <div class="message">سلام! چطور می‌توانم در درس‌ها کمکت کنم؟</div>
+ </div>
+ <input id="chatInput" placeholder="پیامت را بنویس...">
+ <button id="sendChatBtn">ارسال</button>
+ <button id="closeAssistantBtn">بستن</button>
+</div>
+</div>
+
+<script type="module">
+const firebaseConfig = {
+ apiKey: "AIzaSyD3Kqnko4kJhauERFDCNGK4HCZ4CBRD-gE",
+ authDomain: "hashtom-plus-c8d4a.firebaseapp.com",
+ projectId: "hashtom-plus-c8d4a",
+ storageBucket: "hashtom-plus-c8d4a.firebasestorage.app",
+ messagingSenderId: "525332481197",
+ appId: "1:525332481197:web:0ae2de0eade5bbf4453224"
+};
+
+const $ = id => document.getElementById(id);
+const loginGate = $("loginGate");
+const appShell = $("appShell");
+const statusMessage = $("statusMessage");
+
+let auth;
+let googleProvider;
+let firebaseFunctions;
+
+async function startFirebase(){
+ try{
+  const appModule = await import(
+   "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"
+  );
+  const authModule = await import(
+   "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"
+  );
+
+  const app = appModule.initializeApp(firebaseConfig);
+  auth = authModule.getAuth(app);
+  googleProvider = new authModule.GoogleAuthProvider();
+  firebaseFunctions = authModule;
+
+  authModule.onAuthStateChanged(auth, user => {
+   if(user){
+    loginGate.style.display = "none";
+    appShell.style.display = "block";
+    $("userInfo").textContent =
+     "کاربر: " + (user.displayName || user.email || "دانش‌آموز");
+    $("uidValue").textContent = user.uid;
+    loadColors(user.uid);
+   }else{
+    appShell.style.display = "none";
+    loginGate.style.display = "flex";
+   }
+  });
+
+  try{
+   await authModule.getRedirectResult(auth);
+  }catch(error){
+   showLoginError(error);
+  }
+
+ }catch(error){
+  statusMessage.textContent =
+   "خطا در اتصال به Firebase: " + error.message;
+ }
+}
+
+function showLoginError(error){
+ statusMessage.textContent =
+  "ورود انجام نشد: " + (error.message || "خطای نامشخص");
+}
+
+$("loginBtn").addEventListener("click", async ()=>{
+ if(!auth || !firebaseFunctions){
+  statusMessage.textContent = "اتصال هنوز آماده نشده است. صفحه را دوباره بارگذاری کن.";
+  return;
+ }
+ try{
+  statusMessage.textContent = "در حال انتقال به صفحه ورود گوگل...";
+  await firebaseFunctions.signInWithRedirect(auth, googleProvider);
+ }catch(error){
+  showLoginError(error);
+ }
+});
+
+$("logoutBtn").addEventListener("click", async ()=>{
+ if(!auth)return;
+ try{
+  await firebaseFunctions.signOut(auth);
+ }catch(error){
+  alert("خروج انجام نشد: " + error.message);
+ }
+});
+
+$("showUidBtn").onclick = () => $("uidBox").classList.remove("hidden");
+$("hideUidBtn").onclick = () => $("uidBox").classList.add("hidden");
+$("copyUidBtn").onclick = async ()=>{
+ try{
+  await navigator.clipboard.writeText($("uidValue").textContent);
+  $("uidStatus")?.remove();
+  alert("شناسه کپی شد.");
+ }catch(error){
+  alert("کپی خودکار ممکن نیست. شناسه را انتخاب و کپی کن.");
+ }
+};
+
+document.querySelectorAll(".bottom button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("selected"));
+  $(button.dataset.page).classList.add("active");
+  button.classList.add("selected");
+ });
+});
+
+function loadColors(uid){
+ try{
+  const saved = JSON.parse(localStorage.getItem("hp_colors_"+uid) || "{}");
+  if(saved.bg){
+   document.documentElement.style.setProperty("--bg",saved.bg);
+   $("bgColor").value=saved.bg;
+  }
+  if(saved.button){
+   document.documentElement.style.setProperty("--button",saved.button);
+   $("buttonColor").value=saved.button;
+  }
+ }catch(e){}
+}
+
+$("saveColorsBtn").onclick=()=>{
+ const user = auth.currentUser;
+ if(!user)return;
+ const bg=$("bgColor").value;
+ const button=$("buttonColor").value;
+ document.documentElement.style.setProperty("--bg",bg);
+ document.documentElement.style.setProperty("--button",button);
+ localStorage.setItem("hp_colors_"+user.uid,JSON.stringify({bg,button}));
+ $("colorStatus").textContent="تنظیمات ذخیره شد. 🌱";
+};
+
+$("searchBtn").onclick=()=>{
+ const value=$("librarySearch").value.trim();
+ $("searchResult").textContent=value
+  ? "برای «"+value+"» هنوز منبعی در کتابخانه ثبت نشده است."
+  : "ابتدا نام درس یا کتاب را بنویس.";
+};
+
+$("assistantLauncher").onclick=()=>{
+ $("assistantPanel").style.display="block";
+};
+$("closeAssistantBtn").onclick=()=>{
+ $("assistantPanel").style.display="none";
+};
+
+$("sendChatBtn").onclick=()=>{
+ const input=$("chatInput");
+ const value=input.value.trim();
+ if(!value)return;
+ const area=$("chatMessages");
+ const userMessage=document.createElement("div");
+ userMessage.className="message userMessage";
+ userMessage.textContent=value;
+ area.appendChild(userMessage);
+
+ const answer=document.createElement("div");
+ answer.className="message";
+ answer.textContent="پیامت دریافت شد! دستیار فعلاً در حالت آزمایشی است و هنوز به هوش مصنوعی آنلاین وصل نشده است.";
+ area.appendChild(answer);
+ input.value="";
+ area.scrollTop=area.scrollHeight;
+};
+
+$("chatInput").addEventListener("keydown",event=>{
+ if(event.key==="Enter")$("sendChatBtn").click();
+});
+
+startFirebase();
+</script>
+</body>
+</html>
