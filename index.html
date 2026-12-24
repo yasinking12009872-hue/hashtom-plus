@@ -70,6 +70,7 @@ button{
  cursor:pointer;
 }
 button:active{opacity:.8}
+button:disabled{opacity:.6;cursor:not-allowed}
 input,select{
  width:100%;
  padding:13px;
@@ -622,7 +623,7 @@ $("addAdminBtn").addEventListener("click",()=>{
  renderAdmins();
 });
 
-// ---------- Firebase و ورود گوگل ----------
+// ---------- Firebase و ورود گوگل با Popup ----------
 
 async function startFirebase(){
  try{
@@ -636,8 +637,19 @@ async function startFirebase(){
 
   const app = appModule.initializeApp(firebaseConfig);
   auth = authModule.getAuth(app);
-  googleProvider = new authModule.GoogleAuthProvider();
+
   firebaseFunctions = authModule;
+  googleProvider = new authModule.GoogleAuthProvider();
+
+  googleProvider.setCustomParameters({
+   prompt:"select_account"
+  });
+
+  // نگهداری وضعیت ورود در مرورگر
+  await authModule.setPersistence(
+   auth,
+   authModule.browserLocalPersistence
+  );
 
   authModule.onAuthStateChanged(auth,user=>{
    if(user){
@@ -668,21 +680,17 @@ async function startFirebase(){
    }
   });
 
-  try{
-   await authModule.getRedirectResult(auth);
-  }catch(error){
-   showLoginError(error);
-  }
-
  }catch(error){
   statusMessage.textContent=
-   "خطا در اتصال به Firebase: "+error.message;
+   "خطا در اتصال به Firebase: "+(error.message || "خطای نامشخص");
  }
 }
 
 function showLoginError(error){
  statusMessage.textContent=
-  "ورود انجام نشد: "+(error.message || "خطای نامشخص");
+  "ورود انجام نشد: "+
+  (error.code ? error.code+" - " : "")+
+  (error.message || "خطای نامشخص");
 }
 
 $("loginBtn").addEventListener("click",async()=>{
@@ -692,11 +700,20 @@ $("loginBtn").addEventListener("click",async()=>{
   return;
  }
 
+ const loginButton=$("loginBtn");
+
  try{
-  statusMessage.textContent="در حال انتقال به صفحه ورود گوگل...";
-  await firebaseFunctions.signInWithRedirect(auth,googleProvider);
+  loginButton.disabled=true;
+  statusMessage.textContent="در حال باز کردن پنجره ورود گوگل...";
+
+  await firebaseFunctions.signInWithPopup(auth,googleProvider);
+
+  statusMessage.textContent="ورود با موفقیت انجام شد.";
+
  }catch(error){
   showLoginError(error);
+ }finally{
+  loginButton.disabled=false;
  }
 });
 
