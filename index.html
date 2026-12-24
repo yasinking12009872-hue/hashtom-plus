@@ -290,6 +290,8 @@ input,select{
 </main>
 
 <nav class="bottom">
+ <button data-page="managementPage">👑 مدیریت</button>
+</section>
  <button class="selected" data-page="homePage">🏠 خانه</button>
  <button data-page="libraryPage">📚 کتابخانه</button>
  <button data-page="toolsPage">🧰 ابزارها</button>
@@ -478,5 +480,38 @@ $("chatInput").addEventListener("keydown",event=>{
 
 startFirebase();
 </script>
+<!-- پنل مدیریت هشتم‌پلاس -->
+<section id="managementPage" class="page">
+  <div class="card">
+    <h2>👑 پنل مدیریت هشتم‌پلاس</h2>
+    <p>مدیریت و نظارت بر فعالیت‌های سایت</p>
+  </div>
+
+  <div class="grid">
+    <div class="subject">
+      👥
+      <h3>مدیریت کاربران</h3>
+      <p>مشاهده و بررسی کاربران</p>
+    </div>
+
+    <div class="subject">
+      🛡️
+      <h3>مدیریت مدیران</h3>
+      <p>تعیین سطح دسترسی مدیران</p>
+    </div>
+
+    <div class="subject">
+      📚
+      <h3>تأیید منابع</h3>
+      <p>بررسی و انتشار منابع آموزشی</p>
+    </div>
+
+    <div class="subject">
+      📊
+      <h3>گزارش فعالیت‌ها</h3>
+      <p>مشاهده گزارش‌های سایت</p>
+    </div>
+  </div>
+</section>
 </body>
 </html>
