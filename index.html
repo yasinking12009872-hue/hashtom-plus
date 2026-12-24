@@ -5,196 +5,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>هشتم‌پلاس | آموزش هوشمند پایه هشتم</title>
-
 <style>
 *{box-sizing:border-box}
-:root{
- --bg:#f3f8f4;
- --text:#183b2b;
- --primary:#126b45;
- --card:#fff;
- --button:#168052;
-}
-body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:var(--bg);
- color:var(--text);
- transition:.2s;
-}
-header{
- background:var(--primary);
- color:white;
- padding:25px 18px;
- text-align:center;
- border-radius:0 0 25px 25px;
-}
+:root{--bg:#f3f8f4;--text:#183b2b;--primary:#126b45;--card:#fff;--button:#168052}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);transition:.2s}
+header{background:var(--primary);color:white;padding:25px 18px;text-align:center;border-radius:0 0 25px 25px}
 header h1{margin:0 0 10px;font-size:28px}
 header p{margin:0;font-size:14px}
-main{
- max-width:1050px;
- margin:auto;
- padding:18px;
- padding-bottom:110px;
-}
-.page{display:none}
-.page.active{display:block}
-.card{
- background:var(--card);
- padding:18px;
- margin:13px 0;
- border-radius:17px;
- box-shadow:0 3px 12px #0000000c;
-}
-h2{font-size:21px}
-h3{margin-top:5px}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
- gap:12px;
-}
-.subject{
- background:var(--card);
- padding:18px 10px;
- text-align:center;
- border-radius:15px;
- border:1px solid #e4eee7;
-}
-button{
- border:0;
- background:var(--button);
- color:white;
- padding:12px 17px;
- border-radius:11px;
- font-family:inherit;
- cursor:pointer;
-}
-button:active{opacity:.8}
-button:disabled{opacity:.6;cursor:not-allowed}
-input,select{
- width:100%;
- padding:13px;
- border:1px solid #ccd9d0;
- border-radius:10px;
- font-family:inherit;
- margin:8px 0;
- background:white;
- color:#183b2b;
-}
-.bottom{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- display:flex;
- justify-content:space-around;
- flex-wrap:wrap;
- background:white;
- padding:8px 4px;
- box-shadow:0 -3px 15px #00000012;
- z-index:5;
-}
-.bottom button{
- background:transparent;
- color:#24533b;
- padding:9px 7px;
- font-size:12px;
-}
-.bottom button.selected{
- background:#e4f4e9;
- color:#08713f;
-}
+main{max-width:1050px;margin:auto;padding:18px;padding-bottom:110px}
+.page{display:none}.page.active{display:block}
+.card{background:var(--card);padding:18px;margin:13px 0;border-radius:17px;box-shadow:0 3px 12px #0000000c}
+h2{font-size:21px}h3{margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+.subject{background:var(--card);padding:18px 10px;text-align:center;border-radius:15px;border:1px solid #e4eee7}
+button{border:0;background:var(--button);color:white;padding:12px 17px;border-radius:11px;font-family:inherit;cursor:pointer}
+button:active{opacity:.8}button:disabled{opacity:.6;cursor:not-allowed}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccd9d0;border-radius:10px;font-family:inherit;margin:8px 0;background:white;color:#183b2b}
+textarea{min-height:90px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;flex-wrap:wrap;background:white;padding:8px 4px;box-shadow:0 -3px 15px #00000012;z-index:5}
+.bottom button{background:transparent;color:#24533b;padding:9px 7px;font-size:12px}
+.bottom button.selected{background:#e4f4e9;color:#08713f}
 .small{font-size:13px;color:#668071}
-#loginGate{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
-}
-.loginbox{
- max-width:420px;
- width:100%;
- background:white;
- padding:28px;
- border-radius:22px;
- text-align:center;
- box-shadow:0 5px 25px #00000012;
-}
+#loginGate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.loginbox{max-width:420px;width:100%;background:white;padding:28px;border-radius:22px;text-align:center;box-shadow:0 5px 25px #00000012}
 #appShell{display:none}
-#assistantPanel{
- display:none;
- position:fixed;
- bottom:85px;
- left:15px;
- width:min(340px,90vw);
- background:white;
- padding:15px;
- border-radius:18px;
- box-shadow:0 5px 25px #0003;
- z-index:10;
-}
-#chatMessages{
- height:220px;
- overflow:auto;
- background:#f4f8f5;
- padding:10px;
- border-radius:12px;
- margin-bottom:10px;
-}
-.message{
- padding:9px;
- margin:7px 0;
- border-radius:10px;
- background:white;
- font-size:13px;
-}
+#assistantPanel{display:none;position:fixed;bottom:85px;left:15px;width:min(340px,90vw);background:white;padding:15px;border-radius:18px;box-shadow:0 5px 25px #0003;z-index:10}
+#chatMessages{height:220px;overflow:auto;background:#f4f8f5;padding:10px;border-radius:12px;margin-bottom:10px}
+.message{padding:9px;margin:7px 0;border-radius:10px;background:white;font-size:13px}
 .userMessage{background:#e2f4e8}
-#assistantLauncher{
- position:fixed;
- bottom:78px;
- left:15px;
- border-radius:50%;
- width:54px;
- height:54px;
- font-size:22px;
- z-index:8;
-}
+#assistantLauncher{position:fixed;bottom:78px;left:15px;border-radius:50%;width:54px;height:54px;font-size:22px;z-index:8}
 .hidden{display:none!important}
-.adminNotice{
- background:#fff8e6;
- border:1px solid #f0d99a;
- padding:12px;
- border-radius:12px;
- font-size:13px;
- line-height:1.9;
-}
-.adminForm{
- background:#f4f8f5;
- padding:15px;
- border-radius:14px;
- margin-top:12px;
-}
-.adminItem{
- background:white;
- border:1px solid #e0eae3;
- padding:13px;
- border-radius:13px;
- margin:10px 0;
-}
+.adminNotice{background:#fff8e6;border:1px solid #f0d99a;padding:12px;border-radius:12px;font-size:13px;line-height:1.9}
+.adminForm{background:#f4f8f5;padding:15px;border-radius:14px;margin-top:12px}
+.adminItem{background:white;border:1px solid #e0eae3;padding:13px;border-radius:13px;margin:10px 0}
 .adminItem p{font-size:13px;overflow-wrap:anywhere}
-.adminActions{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
+.adminActions{display:flex;gap:8px;flex-wrap:wrap}
+.dangerButton{background:#c83d3d}.secondaryButton{background:#647b6c}
+.statusActive{color:#168052;font-weight:bold}.statusInactive{color:#c03939;font-weight:bold}
+.toolCard{cursor:pointer;transition:.15s}
+.toolCard:active{transform:scale(.98)}
+.questionBox{background:#f4f8f5;padding:16px;border-radius:14px;margin:15px 0}
+.answerOption{display:block;background:white;border:1px solid #dce8df;padding:13px;border-radius:10px;margin:9px 0;cursor:pointer}
+.answerOption input{width:auto;margin-left:8px}
+.answerOption:has(input:checked){border-color:#168052;background:#e8f6ec}
+.timer{font-size:22px;font-weight:bold;color:#126b45;text-align:center}
+.resultGood{color:#168052;font-weight:bold}.resultBad{color:#c03939;font-weight:bold}
+.explanation{background:#f4f8f5;padding:12px;border-radius:10px;margin:10px 0;line-height:2}
+@media print{
+ body{background:white!important;color:black!important}
+ header,.bottom,#assistantLauncher,#assistantPanel,.noPrint,#loginGate{display:none!important}
+ #appShell{display:block!important}
+ main{padding:0!important}
+ .page{display:none!important}
+ #quizResultPage{display:block!important}
+ .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
 }
-.dangerButton{background:#c83d3d}
-.secondaryButton{background:#647b6c}
-.statusActive{color:#168052;font-weight:bold}
-.statusInactive{color:#c03939;font-weight:bold}
 </style>
 </head>
-
 <body>
 
 <section id="loginGate">
@@ -208,16 +75,13 @@ input,select{
 </section>
 
 <div id="appShell">
-
 <header>
  <h1>🌱 هشتم‌پلاس</h1>
  <p>همراه هوشمند تو در مسیر یادگیری پایه هشتم</p>
-
  <div id="userBar" class="small" style="color:white;margin-top:12px">
   <span id="userInfo"></span>
   <button id="showUidBtn" style="padding:6px 9px">شناسه من</button>
   <button id="logoutBtn" style="padding:6px 9px">خروج</button>
-
   <div id="uidBox" class="hidden">
    <p id="uidValue"></p>
    <button id="copyUidBtn">کپی شناسه</button>
@@ -227,34 +91,20 @@ input,select{
 </header>
 
 <main>
-
 <section id="homePage" class="page active">
  <div class="card">
   <h2>سلام! به هشتم‌پلاس خوش آمدی 👋</h2>
   <p>اینجا می‌توانی درس بخوانی، تمرین کنی و پیشرفتت را دنبال کنی.</p>
  </div>
-
  <h2>📚 درس‌های پایه هشتم</h2>
  <div class="grid">
-  <div class="subject">➗ ریاضی</div>
-  <div class="subject">🔬 علوم</div>
-  <div class="subject">📖 فارسی</div>
-  <div class="subject">🕌 عربی</div>
-  <div class="subject">🌍 انگلیسی</div>
-  <div class="subject">🗺️ مطالعات اجتماعی</div>
-  <div class="subject">🌙 پیام‌های آسمان</div>
-  <div class="subject">📗 قرآن</div>
+  <div class="subject">➗ ریاضی</div><div class="subject">🔬 علوم</div>
+  <div class="subject">📖 فارسی</div><div class="subject">🕌 عربی</div>
+  <div class="subject">🌍 انگلیسی</div><div class="subject">🗺️ مطالعات اجتماعی</div>
+  <div class="subject">🌙 پیام‌های آسمان</div><div class="subject">📗 قرآن</div>
  </div>
-
- <div class="card">
-  <h2>🪜 راهنمای گام‌به‌گام</h2>
-  <p>برای یادگیری هر درس، ابتدا موضوع را انتخاب کن و سپس قدم‌به‌قدم پیش برو.</p>
- </div>
-
- <div class="card">
-  <h2>📈 پیشرفت تحصیلی</h2>
-  <p>بخش ثبت و مشاهده کارنامه و پیشرفت تحصیلی به‌زودی تکمیل می‌شود.</p>
- </div>
+ <div class="card"><h2>🪜 راهنمای گام‌به‌گام</h2><p>برای یادگیری هر درس، ابتدا موضوع را انتخاب کن و سپس قدم‌به‌قدم پیش برو.</p></div>
+ <div class="card"><h2>📈 پیشرفت تحصیلی</h2><p>بخش ثبت و مشاهده کارنامه و پیشرفت تحصیلی به‌زودی تکمیل می‌شود.</p></div>
 </section>
 
 <section id="libraryPage" class="page">
@@ -265,11 +115,7 @@ input,select{
   <button id="searchBtn">جست‌وجو</button>
   <p id="searchResult" class="small">منابع و کتاب‌های درسی به‌زودی...</p>
  </div>
-
- <div class="card">
-  <h3>📘 منابع آموزشی</h3>
-  <p>منابع تأییدشده پس از راه‌اندازی بخش مدیریت نمایش داده می‌شوند.</p>
- </div>
+ <div class="card"><h3>📘 منابع آموزشی</h3><p>منابع تأییدشده پس از راه‌اندازی بخش مدیریت نمایش داده می‌شوند.</p></div>
 </section>
 
 <section id="toolsPage" class="page">
@@ -277,7 +123,7 @@ input,select{
  <div class="grid">
   <div class="subject">📊 پاورپوینت‌ساز</div>
   <div class="subject">🧠 ذهن‌نگاشت</div>
-  <div class="subject">📝 آزمون‌ساز</div>
+  <div class="subject toolCard" id="openQuizTool">📝<h3>آزمون‌ساز هوشمند</h3><p class="small">ساخت و شرکت در آزمون</p></div>
   <div class="subject">🗂️ فلش‌کارت</div>
   <div class="subject">📈 گزارش‌ها</div>
   <div class="subject">🎨 اینفوگرافیک</div>
@@ -285,113 +131,126 @@ input,select{
   <div class="subject">🤖 دستیار هوشمند</div>
   <div class="subject">📄 نمونه سؤالات امتحانی</div>
  </div>
- <p class="small">برخی ابزارها هنوز در حال توسعه هستند.</p>
+ <p class="small">ابزار آزمون‌ساز در نسخه آزمایشی فعال است.</p>
+</section>
+
+<section id="quizPage" class="page">
+ <div class="card">
+  <button class="secondaryButton noPrint" id="backToolsBtn">⬅ بازگشت به ابزارها</button>
+  <h2>📝 آزمون‌ساز هوشمند هشتم‌پلاس</h2>
+  <p>درس و تنظیمات آزمون را انتخاب کن و شروع کن.</p>
+  <label>درس</label>
+  <select id="quizSubject">
+   <option value="ریاضی">ریاضی</option>
+   <option value="علوم">علوم</option>
+   <option value="فارسی">فارسی</option>
+   <option value="عربی">عربی</option>
+   <option value="انگلیسی">انگلیسی</option>
+   <option value="مطالعات اجتماعی">مطالعات اجتماعی</option>
+   <option value="پیام‌های آسمان">پیام‌های آسمان</option>
+   <option value="قرآن">قرآن</option>
+  </select>
+  <label>تعداد سؤال</label>
+  <select id="quizCount">
+   <option value="5">۵ سؤال</option>
+   <option value="10">۱۰ سؤال</option>
+   <option value="15">۱۵ سؤال</option>
+  </select>
+  <label>سطح دشواری</label>
+  <select id="quizDifficulty">
+   <option value="همه">ترکیبی</option>
+   <option value="آسان">آسان</option>
+   <option value="متوسط">متوسط</option>
+   <option value="سخت">سخت</option>
+  </select>
+  <label>زمان آزمون</label>
+  <select id="quizTime">
+   <option value="0">بدون محدودیت زمانی</option>
+   <option value="5">۵ دقیقه</option>
+   <option value="10">۱۰ دقیقه</option>
+   <option value="15">۱۵ دقیقه</option>
+   <option value="20">۲۰ دقیقه</option>
+  </select>
+  <button id="startQuizBtn">🚀 شروع آزمون</button>
+  <p class="small" id="quizSetupMessage"></p>
+ </div>
+ <div id="quizArea" class="card hidden">
+  <div class="timer" id="quizTimer"></div>
+  <p id="quizProgress" class="small"></p>
+  <div id="questionContainer"></div>
+  <button id="nextQuestionBtn">سؤال بعدی</button>
+  <button id="finishQuizBtn" class="secondaryButton">پایان آزمون</button>
+ </div>
+</section>
+
+<section id="quizResultPage" class="page">
+ <div class="card">
+  <h2>🏆 نتیجه آزمون</h2>
+  <div id="quizScore"></div>
+  <div id="quizReview"></div>
+  <div class="noPrint">
+   <button onclick="window.print()">🖨️ چاپ / ذخیره PDF</button>
+   <button id="newQuizBtn">آزمون جدید</button>
+   <button id="resultToolsBtn" class="secondaryButton">بازگشت به ابزارها</button>
+  </div>
+ </div>
 </section>
 
 <section id="settingsPage" class="page">
  <div class="card">
   <h2>🎨 شخصی‌سازی هشتم‌پلاس</h2>
-
   <h3>رنگ پس‌زمینه</h3>
   <select id="bgColor">
-   <option value="#f3f8f4">سبز روشن</option>
-   <option value="#eaf3ff">آبی روشن</option>
-   <option value="#ffffff">سفید</option>
-   <option value="#222222">مشکی</option>
-   <option value="#f1eaff">بنفش</option>
-   <option value="#fff0df">نارنجی</option>
-   <option value="#ffeaf2">صورتی</option>
-   <option value="#e4ffff">فیروزه‌ای</option>
+   <option value="#f3f8f4">سبز روشن</option><option value="#eaf3ff">آبی روشن</option>
+   <option value="#ffffff">سفید</option><option value="#222222">مشکی</option>
+   <option value="#f1eaff">بنفش</option><option value="#fff0df">نارنجی</option>
+   <option value="#ffeaf2">صورتی</option><option value="#e4ffff">فیروزه‌ای</option>
   </select>
-
   <h3>رنگ دکمه‌ها</h3>
   <select id="buttonColor">
-   <option value="#168052">سبز</option>
-   <option value="#1673cc">آبی</option>
-   <option value="#7847c7">بنفش</option>
-   <option value="#d43b3b">قرمز</option>
-   <option value="#e58a16">نارنجی</option>
-   <option value="#129e9e">فیروزه‌ای</option>
-   <option value="#222222">مشکی</option>
-   <option value="#d84c91">صورتی</option>
+   <option value="#168052">سبز</option><option value="#1673cc">آبی</option>
+   <option value="#7847c7">بنفش</option><option value="#d43b3b">قرمز</option>
+   <option value="#e58a16">نارنجی</option><option value="#129e9e">فیروزه‌ای</option>
+   <option value="#222222">مشکی</option><option value="#d84c91">صورتی</option>
   </select>
-
   <button id="saveColorsBtn">ذخیره تنظیمات</button>
   <p id="colorStatus" class="small"></p>
  </div>
 </section>
 
 <section id="notificationsPage" class="page">
- <div class="card">
-  <h2>🔔 مرکز اعلان‌ها</h2>
-  <p>هنوز اعلان جدیدی وجود ندارد.</p>
- </div>
+ <div class="card"><h2>🔔 مرکز اعلان‌ها</h2><p>هنوز اعلان جدیدی وجود ندارد.</p></div>
 </section>
 
 <section id="managementPage" class="page">
-
  <div class="card">
   <h2>👑 پنل مدیریت هشتم‌پلاس</h2>
   <p>مدیریت و نظارت بر فعالیت‌های سایت</p>
-  <p class="adminNotice">
-   این نسخه برای مدیریت مدیران، اطلاعات را فقط در مرورگر همین دستگاه ذخیره می‌کند.
-   این فهرست به‌تنهایی دسترسی واقعی به سایت نمی‌دهد.
-   برای امنیت واقعی باید نقش‌ها در سمت سرور تأیید شوند.
-  </p>
+  <p class="adminNotice">این نسخه برای مدیریت مدیران، اطلاعات را فقط در مرورگر همین دستگاه ذخیره می‌کند. این فهرست به‌تنهایی دسترسی واقعی به سایت نمی‌دهد. برای امنیت واقعی باید نقش‌ها در سمت سرور تأیید شوند.</p>
  </div>
-
  <div class="grid">
-  <div class="subject">
-   👥
-   <h3>مدیریت کاربران</h3>
-   <p>مشاهده و بررسی کاربران</p>
-  </div>
-
-  <div class="subject">
-   🛡️
-   <h3>مدیریت مدیران</h3>
-   <p>تعیین سطح دسترسی مدیران</p>
-  </div>
-
-  <div class="subject">
-   📚
-   <h3>تأیید منابع</h3>
-   <p>بررسی و انتشار منابع آموزشی</p>
-  </div>
-
-  <div class="subject">
-   📊
-   <h3>گزارش فعالیت‌ها</h3>
-   <p>مشاهده گزارش‌های سایت</p>
-  </div>
+  <div class="subject">👥<h3>مدیریت کاربران</h3><p>مشاهده و بررسی کاربران</p></div>
+  <div class="subject">🛡️<h3>مدیریت مدیران</h3><p>تعیین سطح دسترسی مدیران</p></div>
+  <div class="subject">📚<h3>تأیید منابع</h3><p>بررسی و انتشار منابع آموزشی</p></div>
+  <div class="subject">📊<h3>گزارش فعالیت‌ها</h3><p>مشاهده گزارش‌های سایت</p></div>
  </div>
-
  <div class="card">
   <h2>👥 مدیریت مدیران</h2>
   <p>افزودن مدیر و تعیین سطح دسترسی</p>
-
   <div class="adminForm">
    <label for="newAdminEmail">ایمیل مدیر جدید</label>
-   <input id="newAdminEmail" type="email"
-    placeholder="example@gmail.com">
-
+   <input id="newAdminEmail" type="email" placeholder="example@gmail.com">
    <label for="newAdminRole">سطح دسترسی</label>
    <select id="newAdminRole">
-    <option value="content">مدیر محتوا</option>
-    <option value="senior">مدیر ارشد</option>
-    <option value="observer">ناظر</option>
+    <option value="content">مدیر محتوا</option><option value="senior">مدیر ارشد</option><option value="observer">ناظر</option>
    </select>
-
    <button id="addAdminBtn">➕ افزودن مدیر</button>
    <p id="adminStatus" class="small"></p>
   </div>
-
   <h3>📋 فهرست مدیران</h3>
   <div id="adminList"></div>
  </div>
-
 </section>
-
 </main>
 
 <nav class="bottom">
@@ -403,453 +262,154 @@ input,select{
 </nav>
 
 <button id="assistantLauncher">🤖</button>
-
 <div id="assistantPanel">
  <h3>🤖 دستیار هشتم‌پلاس</h3>
- <div id="chatMessages">
-  <div class="message">سلام! چطور می‌توانم در درس‌ها کمکت کنم؟</div>
- </div>
+ <div id="chatMessages"><div class="message">سلام! چطور می‌توانم در درس‌ها کمکت کنم؟</div></div>
  <input id="chatInput" placeholder="پیامت را بنویس...">
  <button id="sendChatBtn">ارسال</button>
  <button id="closeAssistantBtn">بستن</button>
 </div>
-
 </div>
 
 <script type="module">
-const firebaseConfig = {
- apiKey: "AIzaSyD3Kqnko4kJhauERFDCNGK4HCZ4CBRD-gE",
- authDomain: "hashtom-plus-c8d4a.firebaseapp.com",
- projectId: "hashtom-plus-c8d4a",
- storageBucket: "hashtom-plus-c8d4a.firebasestorage.app",
- messagingSenderId: "525332481197",
- appId: "1:525332481197:web:0ae2de0eade5bbf4453224"
+const firebaseConfig={
+ apiKey:"AIzaSyD3Kqnko4kJhauERFDCNGK4HCZ4CBRD-gE",
+ authDomain:"hashtom-plus-c8d4a.firebaseapp.com",
+ projectId:"hashtom-plus-c8d4a",
+ storageBucket:"hashtom-plus-c8d4a.firebasestorage.app",
+ messagingSenderId:"525332481197",
+ appId:"1:525332481197:web:0ae2de0eade5bbf4453224"
 };
 
-const $ = id => document.getElementById(id);
-const loginGate = $("loginGate");
-const appShell = $("appShell");
-const statusMessage = $("statusMessage");
+const $=id=>document.getElementById(id);
+const loginGate=$("loginGate"),appShell=$("appShell"),statusMessage=$("statusMessage");
+const PRIMARY_ADMIN_EMAIL="yasin.king12009872@gmail.com";
+let auth,googleProvider,firebaseFunctions;
 
-const PRIMARY_ADMIN_EMAIL = "yasin.king12009872@gmail.com";
-
-let auth;
-let googleProvider;
-let firebaseFunctions;
-
+/* مدیریت صفحه‌ها */
 function showPage(pageId){
- const target = $(pageId);
+ const target=$(pageId);
  if(!target)return;
-
- document.querySelectorAll(".page").forEach(page=>{
-  page.classList.remove("active");
- });
-
- document.querySelectorAll(".bottom button").forEach(button=>{
-  button.classList.remove("selected");
- });
-
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("selected"));
  target.classList.add("active");
-
- const activeButton =
-  document.querySelector('.bottom button[data-page="'+pageId+'"]');
-
- if(activeButton)activeButton.classList.add("selected");
+ const btn=document.querySelector('.bottom button[data-page="'+pageId+'"]');
+ if(btn)btn.classList.add("selected");
 }
 
-// ---------- مدیریت مدیران: ذخیره محلی نمایشی ----------
-
-function getAdminStorageKey(){
- const uid = auth?.currentUser?.uid || "unknown";
- return "hp_admins_demo_" + uid;
-}
-
+/* مدیریت مدیران نمایشی */
+function getAdminStorageKey(){return "hp_admins_demo_"+(auth?.currentUser?.uid||"unknown")}
 function getAdmins(){
  try{
-  const saved = JSON.parse(
-   localStorage.getItem(getAdminStorageKey()) || "null"
-  );
-
+  const saved=JSON.parse(localStorage.getItem(getAdminStorageKey())||"null");
   if(Array.isArray(saved))return saved;
- }catch(error){}
-
- return [{
-  email:PRIMARY_ADMIN_EMAIL,
-  role:"super",
-  active:true,
-  protected:true
- }];
+ }catch(e){}
+ return [{email:PRIMARY_ADMIN_EMAIL,role:"super",active:true,protected:true}];
 }
-
-function saveAdmins(admins){
- localStorage.setItem(
-  getAdminStorageKey(),
-  JSON.stringify(admins)
- );
-}
-
-function roleName(role){
- const names = {
-  super:"مدیر اصلی",
-  senior:"مدیر ارشد",
-  content:"مدیر محتوا",
-  observer:"ناظر"
- };
- return names[role] || "نامشخص";
-}
-
+function saveAdmins(a){localStorage.setItem(getAdminStorageKey(),JSON.stringify(a))}
+function roleName(r){return ({super:"مدیر اصلی",senior:"مدیر ارشد",content:"مدیر محتوا",observer:"ناظر"})[r]||"نامشخص"}
 function renderAdmins(){
- const list = $("adminList");
- if(!list)return;
-
+ const list=$("adminList");if(!list)return;
  list.replaceChildren();
-
- const admins = getAdmins();
-
- if(admins.length===0){
-  const empty = document.createElement("p");
-  empty.className="small";
-  empty.textContent="هنوز مدیری ثبت نشده است.";
-  list.appendChild(empty);
-  return;
- }
-
- admins.forEach((admin,index)=>{
-  const item=document.createElement("div");
-  item.className="adminItem";
-
-  const email=document.createElement("strong");
-  email.textContent=admin.email;
-
-  const role=document.createElement("p");
-  role.textContent="سطح دسترسی: "+roleName(admin.role);
-
-  const status=document.createElement("p");
-  status.textContent=admin.active ? "وضعیت: فعال" : "وضعیت: غیرفعال";
-  status.className=admin.active ? "statusActive" : "statusInactive";
-
+ getAdmins().forEach((a,i)=>{
+  const item=document.createElement("div");item.className="adminItem";
+  const email=document.createElement("strong");email.textContent=a.email;
+  const role=document.createElement("p");role.textContent="سطح دسترسی: "+roleName(a.role);
+  const status=document.createElement("p");status.textContent=a.active?"وضعیت: فعال":"وضعیت: غیرفعال";status.className=a.active?"statusActive":"statusInactive";
   item.append(email,role,status);
-
-  const actions=document.createElement("div");
-  actions.className="adminActions";
-
-  if(!admin.protected){
-   const toggle=document.createElement("button");
-   toggle.className="secondaryButton";
-   toggle.textContent=admin.active ? "غیرفعال کردن" : "فعال کردن";
-
-   toggle.addEventListener("click",()=>{
-    const current=getAdmins();
-    current[index].active=!current[index].active;
-    saveAdmins(current);
-    renderAdmins();
-   });
-
-   const remove=document.createElement("button");
-   remove.className="dangerButton";
-   remove.textContent="حذف مدیر";
-
-   remove.addEventListener("click",()=>{
-    if(!confirm("از حذف این مدیر مطمئنی؟"))return;
-
-    const current=getAdmins();
-    current.splice(index,1);
-    saveAdmins(current);
-    renderAdmins();
-   });
-
-   const changeRole=document.createElement("select");
-   changeRole.style.width="auto";
-   changeRole.innerHTML=`
-    <option value="senior">مدیر ارشد</option>
-    <option value="content">مدیر محتوا</option>
-    <option value="observer">ناظر</option>
-   `;
-   changeRole.value=admin.role;
-
-   changeRole.addEventListener("change",()=>{
-    const current=getAdmins();
-    current[index].role=changeRole.value;
-    saveAdmins(current);
-    renderAdmins();
-   });
-
-   actions.append(toggle,remove,changeRole);
+  const actions=document.createElement("div");actions.className="adminActions";
+  if(!a.protected){
+   const toggle=document.createElement("button");toggle.className="secondaryButton";toggle.textContent=a.active?"غیرفعال کردن":"فعال کردن";
+   toggle.onclick=()=>{const arr=getAdmins();arr[i].active=!arr[i].active;saveAdmins(arr);renderAdmins()};
+   const remove=document.createElement("button");remove.className="dangerButton";remove.textContent="حذف مدیر";
+   remove.onclick=()=>{if(confirm("از حذف این مدیر مطمئنی؟")){const arr=getAdmins();arr.splice(i,1);saveAdmins(arr);renderAdmins()}};
+   const change=document.createElement("select");change.style.width="auto";
+   change.innerHTML='<option value="senior">مدیر ارشد</option><option value="content">مدیر محتوا</option><option value="observer">ناظر</option>';
+   change.value=a.role;change.onchange=()=>{const arr=getAdmins();arr[i].role=change.value;saveAdmins(arr);renderAdmins()};
+   actions.append(toggle,remove,change);
   }else{
-   const protectedLabel=document.createElement("span");
-   protectedLabel.className="small";
-   protectedLabel.textContent="مدیر اصلی؛ حذف و تغییر سطح دسترسی ندارد.";
-   actions.appendChild(protectedLabel);
+   const label=document.createElement("span");label.className="small";label.textContent="مدیر اصلی؛ قابل حذف یا تغییر نیست.";actions.append(label);
   }
-
-  item.appendChild(actions);
-  list.appendChild(item);
+  item.append(actions);list.append(item);
  });
 }
-
-$("addAdminBtn").addEventListener("click",()=>{
+$("addAdminBtn").onclick=()=>{
  const user=auth?.currentUser;
-
- if(!user || (user.email||"").toLowerCase()!==PRIMARY_ADMIN_EMAIL){
-  $("adminStatus").textContent="فقط مدیر اصلی می‌تواند مدیر اضافه کند.";
-  return;
- }
-
- const email=$("newAdminEmail").value.trim().toLowerCase();
- const role=$("newAdminRole").value;
-
- if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  $("adminStatus").textContent="یک ایمیل معتبر وارد کن.";
-  return;
- }
-
+ if(!user||(user.email||"").toLowerCase()!==PRIMARY_ADMIN_EMAIL){$("adminStatus").textContent="فقط مدیر اصلی می‌تواند مدیر اضافه کند.";return}
+ const email=$("newAdminEmail").value.trim().toLowerCase(),role=$("newAdminRole").value;
+ if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("adminStatus").textContent="یک ایمیل معتبر وارد کن.";return}
  const admins=getAdmins();
-
- if(admins.some(admin=>admin.email.toLowerCase()===email)){
-  $("adminStatus").textContent="این ایمیل قبلاً ثبت شده است.";
-  return;
- }
-
- admins.push({
-  email,
-  role,
-  active:true,
-  protected:false
- });
-
- saveAdmins(admins);
- $("newAdminEmail").value="";
- $("adminStatus").textContent="مدیر به فهرست نمایشی اضافه شد.";
- renderAdmins();
-});
-
-// ---------- Firebase و ورود گوگل با Popup ----------
-
-async function startFirebase(){
- try{
-  const appModule = await import(
-   "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"
-  );
-
-  const authModule = await import(
-   "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"
-  );
-
-  const app = appModule.initializeApp(firebaseConfig);
-  auth = authModule.getAuth(app);
-
-  firebaseFunctions = authModule;
-  googleProvider = new authModule.GoogleAuthProvider();
-
-  googleProvider.setCustomParameters({
-   prompt:"select_account"
-  });
-
-  // نگهداری وضعیت ورود در مرورگر
-  await authModule.setPersistence(
-   auth,
-   authModule.browserLocalPersistence
-  );
-
-  authModule.onAuthStateChanged(auth,user=>{
-   if(user){
-    loginGate.style.display="none";
-    appShell.style.display="block";
-
-    $("userInfo").textContent=
-     "کاربر: "+(user.displayName || user.email || "دانش‌آموز");
-
-    $("uidValue").textContent=user.uid;
-
-    const isPrimaryAdmin=
-     (user.email||"").toLowerCase()===PRIMARY_ADMIN_EMAIL;
-
-    $("managementNavBtn").classList.toggle("hidden",!isPrimaryAdmin);
-
-    if(!isPrimaryAdmin && $("managementPage").classList.contains("active")){
-     showPage("homePage");
-    }
-
-    loadColors(user.uid);
-
-    if(isPrimaryAdmin)renderAdmins();
-
-   }else{
-    appShell.style.display="none";
-    loginGate.style.display="flex";
-   }
-  });
-
- }catch(error){
-  statusMessage.textContent=
-   "خطا در اتصال به Firebase: "+(error.message || "خطای نامشخص");
- }
-}
-
-function showLoginError(error){
- statusMessage.textContent=
-  "ورود انجام نشد: "+
-  (error.code ? error.code+" - " : "")+
-  (error.message || "خطای نامشخص");
-}
-
-$("loginBtn").addEventListener("click",async()=>{
- if(!auth || !firebaseFunctions){
-  statusMessage.textContent=
-   "اتصال هنوز آماده نشده است. صفحه را دوباره بارگذاری کن.";
-  return;
- }
-
- const loginButton=$("loginBtn");
-
- try{
-  loginButton.disabled=true;
-  statusMessage.textContent="در حال باز کردن پنجره ورود گوگل...";
-
-  await firebaseFunctions.signInWithPopup(auth,googleProvider);
-
-  statusMessage.textContent="ورود با موفقیت انجام شد.";
-
- }catch(error){
-  showLoginError(error);
- }finally{
-  loginButton.disabled=false;
- }
-});
-
-$("logoutBtn").addEventListener("click",async()=>{
- if(!auth)return;
-
- try{
-  await firebaseFunctions.signOut(auth);
- }catch(error){
-  alert("خروج انجام نشد: "+error.message);
- }
-});
-
-$("showUidBtn").onclick=()=>
- $("uidBox").classList.remove("hidden");
-
-$("hideUidBtn").onclick=()=>
- $("uidBox").classList.add("hidden");
-
-$("copyUidBtn").onclick=async()=>{
- try{
-  await navigator.clipboard.writeText($("uidValue").textContent);
-  alert("شناسه کپی شد.");
- }catch(error){
-  alert("کپی خودکار ممکن نیست. شناسه را انتخاب و کپی کن.");
- }
+ if(admins.some(a=>a.email.toLowerCase()===email)){$("adminStatus").textContent="این ایمیل قبلاً ثبت شده است.";return}
+ admins.push({email,role,active:true,protected:false});saveAdmins(admins);
+ $("newAdminEmail").value="";$("adminStatus").textContent="مدیر به فهرست نمایشی اضافه شد.";renderAdmins();
 };
 
-// ---------- منوی سایت ----------
+/* ورود گوگل */
+async function startFirebase(){
+ try{
+  const appModule=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js");
+  const authModule=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js");
+  const app=appModule.initializeApp(firebaseConfig);
+  auth=authModule.getAuth(app);firebaseFunctions=authModule;
+  googleProvider=new authModule.GoogleAuthProvider();
+  googleProvider.setCustomParameters({prompt:"select_account"});
+  await authModule.setPersistence(auth,authModule.browserLocalPersistence);
+  authModule.onAuthStateChanged(auth,user=>{
+   if(user){
+    loginGate.style.display="none";appShell.style.display="block";
+    $("userInfo").textContent="کاربر: "+(user.displayName||user.email||"دانش‌آموز");
+    $("uidValue").textContent=user.uid;
+    const isAdmin=(user.email||"").toLowerCase()===PRIMARY_ADMIN_EMAIL;
+    $("managementNavBtn").classList.toggle("hidden",!isAdmin);
+    if(!isAdmin&&$("managementPage").classList.contains("active"))showPage("homePage");
+    loadColors(user.uid);if(isAdmin)renderAdmins();
+   }else{appShell.style.display="none";loginGate.style.display="flex"}
+  });
+ }catch(error){statusMessage.textContent="خطا در اتصال به Firebase: "+(error.message||"خطای نامشخص")}
+}
+function showLoginError(error){statusMessage.textContent="ورود انجام نشد: "+(error.code?error.code+" - ":"")+(error.message||"خطای نامشخص")}
+$("loginBtn").onclick=async()=>{
+ if(!auth||!firebaseFunctions){statusMessage.textContent="اتصال هنوز آماده نشده است. صفحه را دوباره بارگذاری کن.";return}
+ const btn=$("loginBtn");
+ try{btn.disabled=true;statusMessage.textContent="در حال باز کردن پنجره ورود گوگل...";await firebaseFunctions.signInWithPopup(auth,googleProvider);statusMessage.textContent="ورود با موفقیت انجام شد."}
+ catch(error){showLoginError(error)}
+ finally{btn.disabled=false}
+};
+$("logoutBtn").onclick=async()=>{if(!auth)return;try{await firebaseFunctions.signOut(auth)}catch(e){alert("خروج انجام نشد: "+e.message)}};
+$("showUidBtn").onclick=()=>$("uidBox").classList.remove("hidden");
+$("hideUidBtn").onclick=()=>$("uidBox").classList.add("hidden");
+$("copyUidBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("uidValue").textContent);alert("شناسه کپی شد.")}catch(e){alert("کپی خودکار ممکن نیست. شناسه را انتخاب و کپی کن.")}};
 
+/* منوی سایت */
 document.querySelectorAll(".bottom button[data-page]").forEach(button=>{
- button.addEventListener("click",()=>{
+ button.onclick=()=>{
   if(button.dataset.page==="managementPage"){
-   const user=auth?.currentUser;
-   const isPrimaryAdmin=
-    (user?.email||"").toLowerCase()===PRIMARY_ADMIN_EMAIL;
-
-   if(!isPrimaryAdmin){
-    alert("دسترسی به این بخش مجاز نیست.");
-    return;
-   }
-
+   const isAdmin=(auth?.currentUser?.email||"").toLowerCase()===PRIMARY_ADMIN_EMAIL;
+   if(!isAdmin){alert("دسترسی به این بخش مجاز نیست.");return}
    renderAdmins();
   }
-
   showPage(button.dataset.page);
- });
+ };
 });
 
-// ---------- رنگ‌ها ----------
-
+/* شخصی‌سازی */
 function loadColors(uid){
  try{
-  const saved=JSON.parse(
-   localStorage.getItem("hp_colors_"+uid)||"{}"
-  );
-
-  if(saved.bg){
-   document.documentElement.style.setProperty("--bg",saved.bg);
-   $("bgColor").value=saved.bg;
-  }
-
-  if(saved.button){
-   document.documentElement.style.setProperty("--button",saved.button);
-   $("buttonColor").value=saved.button;
-  }
- }catch(error){}
+  const saved=JSON.parse(localStorage.getItem("hp_colors_"+uid)||"{}");
+  if(saved.bg){document.documentElement.style.setProperty("--bg",saved.bg);$("bgColor").value=saved.bg}
+  if(saved.button){document.documentElement.style.setProperty("--button",saved.button);$("buttonColor").value=saved.button}
+ }catch(e){}
 }
-
 $("saveColorsBtn").onclick=()=>{
- const user=auth.currentUser;
- if(!user)return;
-
- const bg=$("bgColor").value;
- const button=$("buttonColor").value;
-
+ const user=auth?.currentUser;if(!user)return;
+ const bg=$("bgColor").value,button=$("buttonColor").value;
  document.documentElement.style.setProperty("--bg",bg);
  document.documentElement.style.setProperty("--button",button);
-
- localStorage.setItem(
-  "hp_colors_"+user.uid,
-  JSON.stringify({bg,button})
- );
-
+ localStorage.setItem("hp_colors_"+user.uid,JSON.stringify({bg,button}));
  $("colorStatus").textContent="تنظیمات ذخیره شد. 🌱";
 };
 
-// ---------- جست‌وجوی کتابخانه ----------
-
+/* جست‌وجوی کتابخانه */
 $("searchBtn").onclick=()=>{
  const value=$("librarySearch").value.trim();
-
- $("searchResult").textContent=value
-  ? "برای «"+value+"» هنوز منبعی در کتابخانه ثبت نشده است."
-  : "ابتدا نام درس یا کتاب را بنویس.";
-};
-
-// ---------- دستیار ----------
-
-$("assistantLauncher").onclick=()=>{
- $("assistantPanel").style.display="block";
-};
-
-$("closeAssistantBtn").onclick=()=>{
- $("assistantPanel").style.display="none";
-};
-
-$("sendChatBtn").onclick=()=>{
- const input=$("chatInput");
- const value=input.value.trim();
-
- if(!value)return;
-
- const area=$("chatMessages");
-
- const userMessage=document.createElement("div");
- userMessage.className="message userMessage";
- userMessage.textContent=value;
- area.appendChild(userMessage);
-
- const answer=document.createElement("div");
- answer.className="message";
- answer.textContent=
-  "پیامت دریافت شد! دستیار فعلاً در حالت آزمایشی است و هنوز به هوش مصنوعی آنلاین وصل نشده است.";
-
- area.appendChild(answer);
- input.value="";
- area.scrollTop=area.scrollHeight;
-};
-
-$("chatInput").addEventListener("keydown",event=>{
- if(event.key==="Enter")$("sendChatBtn").click();
-});
-
-startFirebase();
-</script>
-
-</body>
-</html>
+ $("searchResult").textContent=value?"برای «"+value+"» هنوز منبعی در کتابخانه ثبت نشده است.":"ابت
