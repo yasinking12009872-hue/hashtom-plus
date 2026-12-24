@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>هشتم‌پلاس | آموزش هوشمند پایه هشتم</title>
+
 <style>
 *{box-sizing:border-box}
 :root{
@@ -33,7 +35,7 @@ main{
  max-width:1050px;
  margin:auto;
  padding:18px;
- padding-bottom:100px;
+ padding-bottom:110px;
 }
 .page{display:none}
 .page.active{display:block}
@@ -85,8 +87,9 @@ input,select{
  right:0;
  display:flex;
  justify-content:space-around;
+ flex-wrap:wrap;
  background:white;
- padding:10px 4px;
+ padding:8px 4px;
  box-shadow:0 -3px 15px #00000012;
  z-index:5;
 }
@@ -157,8 +160,16 @@ input,select{
  z-index:8;
 }
 .hidden{display:none!important}
+.adminNotice{
+ background:#fff8e6;
+ border:1px solid #f0d99a;
+ padding:12px;
+ border-radius:12px;
+ font-size:13px;
+}
 </style>
 </head>
+
 <body>
 
 <section id="loginGate">
@@ -172,13 +183,16 @@ input,select{
 </section>
 
 <div id="appShell">
+
 <header>
  <h1>🌱 هشتم‌پلاس</h1>
  <p>همراه هوشمند تو در مسیر یادگیری پایه هشتم</p>
+
  <div id="userBar" class="small" style="color:white;margin-top:12px">
   <span id="userInfo"></span>
   <button id="showUidBtn" style="padding:6px 9px">شناسه من</button>
   <button id="logoutBtn" style="padding:6px 9px">خروج</button>
+
   <div id="uidBox" class="hidden">
    <p id="uidValue"></p>
    <button id="copyUidBtn">کپی شناسه</button>
@@ -188,11 +202,13 @@ input,select{
 </header>
 
 <main>
+
 <section id="homePage" class="page active">
  <div class="card">
   <h2>سلام! به هشتم‌پلاس خوش آمدی 👋</h2>
   <p>اینجا می‌توانی درس بخوانی، تمرین کنی و پیشرفتت را دنبال کنی.</p>
  </div>
+
  <h2>📚 درس‌های پایه هشتم</h2>
  <div class="grid">
   <div class="subject">➗ ریاضی</div>
@@ -204,10 +220,12 @@ input,select{
   <div class="subject">🌙 پیام‌های آسمان</div>
   <div class="subject">📗 قرآن</div>
  </div>
+
  <div class="card">
   <h2>🪜 راهنمای گام‌به‌گام</h2>
   <p>برای یادگیری هر درس، ابتدا موضوع را انتخاب کن و سپس قدم‌به‌قدم پیش برو.</p>
  </div>
+
  <div class="card">
   <h2>📈 پیشرفت تحصیلی</h2>
   <p>بخش ثبت و مشاهده کارنامه و پیشرفت تحصیلی به‌زودی تکمیل می‌شود.</p>
@@ -222,6 +240,7 @@ input,select{
   <button id="searchBtn">جست‌وجو</button>
   <p id="searchResult" class="small">منابع و کتاب‌های درسی به‌زودی...</p>
  </div>
+
  <div class="card">
   <h3>📘 منابع آموزشی</h3>
   <p>منابع تأییدشده پس از راه‌اندازی بخش مدیریت نمایش داده می‌شوند.</p>
@@ -247,6 +266,7 @@ input,select{
 <section id="settingsPage" class="page">
  <div class="card">
   <h2>🎨 شخصی‌سازی هشتم‌پلاس</h2>
+
   <h3>رنگ پس‌زمینه</h3>
   <select id="bgColor">
    <option value="#f3f8f4">سبز روشن</option>
@@ -258,6 +278,7 @@ input,select{
    <option value="#ffeaf2">صورتی</option>
    <option value="#e4ffff">فیروزه‌ای</option>
   </select>
+
   <h3>رنگ دکمه‌ها</h3>
   <select id="buttonColor">
    <option value="#168052">سبز</option>
@@ -269,6 +290,7 @@ input,select{
    <option value="#222222">مشکی</option>
    <option value="#d84c91">صورتی</option>
   </select>
+
   <button id="saveColorsBtn">ذخیره تنظیمات</button>
   <p id="colorStatus" class="small"></p>
  </div>
@@ -283,22 +305,52 @@ input,select{
 
 <section id="managementPage" class="page">
  <div class="card">
-  <h2>⚙️ پنل مدیریت</h2>
-  <p>بخش مدیریت در حال آماده‌سازی است.</p>
+  <h2>👑 پنل مدیریت هشتم‌پلاس</h2>
+  <p>مدیریت و نظارت بر فعالیت‌های سایت</p>
+  <p class="adminNotice">
+   این نسخه فعلاً رابط نمایشی پنل مدیریت است. دسترسی واقعی مدیران و عملیات مدیریتی هنوز باید به‌صورت امن در سمت سرور تنظیم شود.
+  </p>
+ </div>
+
+ <div class="grid">
+  <div class="subject">
+   👥
+   <h3>مدیریت کاربران</h3>
+   <p>مشاهده و بررسی کاربران</p>
+  </div>
+
+  <div class="subject">
+   🛡️
+   <h3>مدیریت مدیران</h3>
+   <p>تعیین سطح دسترسی مدیران</p>
+  </div>
+
+  <div class="subject">
+   📚
+   <h3>تأیید منابع</h3>
+   <p>بررسی و انتشار منابع آموزشی</p>
+  </div>
+
+  <div class="subject">
+   📊
+   <h3>گزارش فعالیت‌ها</h3>
+   <p>مشاهده گزارش‌های سایت</p>
+  </div>
  </div>
 </section>
+
 </main>
 
 <nav class="bottom">
- <button data-page="managementPage">👑 مدیریت</button>
-</section>
  <button class="selected" data-page="homePage">🏠 خانه</button>
  <button data-page="libraryPage">📚 کتابخانه</button>
  <button data-page="toolsPage">🧰 ابزارها</button>
  <button data-page="settingsPage">🎨 شخصی‌سازی</button>
+ <button id="managementNavBtn" data-page="managementPage" class="hidden">👑 مدیریت</button>
 </nav>
 
 <button id="assistantLauncher">🤖</button>
+
 <div id="assistantPanel">
  <h3>🤖 دستیار هشتم‌پلاس</h3>
  <div id="chatMessages">
@@ -308,6 +360,7 @@ input,select{
  <button id="sendChatBtn">ارسال</button>
  <button id="closeAssistantBtn">بستن</button>
 </div>
+
 </div>
 
 <script type="module">
@@ -325,6 +378,8 @@ const loginGate = $("loginGate");
 const appShell = $("appShell");
 const statusMessage = $("statusMessage");
 
+const PRIMARY_ADMIN_EMAIL = "yasin.king12009872@gmail.com";
+
 let auth;
 let googleProvider;
 let firebaseFunctions;
@@ -334,6 +389,7 @@ async function startFirebase(){
   const appModule = await import(
    "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"
   );
+
   const authModule = await import(
    "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"
   );
@@ -347,9 +403,24 @@ async function startFirebase(){
    if(user){
     loginGate.style.display = "none";
     appShell.style.display = "block";
+
     $("userInfo").textContent =
      "کاربر: " + (user.displayName || user.email || "دانش‌آموز");
+
     $("uidValue").textContent = user.uid;
+
+    // نمایش دکمه مدیریت فقط برای ایمیل مدیر اصلی
+    // این بررسی ظاهری است و مجوز امنیتی سمت سرور نیست.
+    const isPrimaryAdmin =
+     (user.email || "").toLowerCase() === PRIMARY_ADMIN_EMAIL;
+
+    $("managementNavBtn").classList.toggle("hidden",!isPrimaryAdmin);
+
+    // اگر کاربر مدیر اصلی نیست، صفحه مدیریت برایش فعال نمی‌ماند.
+    if(!isPrimaryAdmin && $("managementPage").classList.contains("active")){
+     showPage("homePage");
+    }
+
     loadColors(user.uid);
    }else{
     appShell.style.display = "none";
@@ -376,12 +447,14 @@ function showLoginError(error){
 
 $("loginBtn").addEventListener("click", async ()=>{
  if(!auth || !firebaseFunctions){
-  statusMessage.textContent = "اتصال هنوز آماده نشده است. صفحه را دوباره بارگذاری کن.";
+  statusMessage.textContent =
+   "اتصال هنوز آماده نشده است. صفحه را دوباره بارگذاری کن.";
   return;
  }
+
  try{
   statusMessage.textContent = "در حال انتقال به صفحه ورود گوگل...";
-  await firebaseFunctions.signInWithRedirect(auth, googleProvider);
+  await firebaseFunctions.signInWithRedirect(auth,googleProvider);
  }catch(error){
   showLoginError(error);
  }
@@ -389,6 +462,7 @@ $("loginBtn").addEventListener("click", async ()=>{
 
 $("logoutBtn").addEventListener("click", async ()=>{
  if(!auth)return;
+
  try{
   await firebaseFunctions.signOut(auth);
  }catch(error){
@@ -396,54 +470,99 @@ $("logoutBtn").addEventListener("click", async ()=>{
  }
 });
 
-$("showUidBtn").onclick = () => $("uidBox").classList.remove("hidden");
-$("hideUidBtn").onclick = () => $("uidBox").classList.add("hidden");
+$("showUidBtn").onclick = () =>
+ $("uidBox").classList.remove("hidden");
+
+$("hideUidBtn").onclick = () =>
+ $("uidBox").classList.add("hidden");
+
 $("copyUidBtn").onclick = async ()=>{
  try{
   await navigator.clipboard.writeText($("uidValue").textContent);
-  $("uidStatus")?.remove();
   alert("شناسه کپی شد.");
  }catch(error){
   alert("کپی خودکار ممکن نیست. شناسه را انتخاب و کپی کن.");
  }
 };
 
-document.querySelectorAll(".bottom button").forEach(button=>{
+function showPage(pageId){
+ const target = $(pageId);
+ if(!target)return;
+
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+
+ document.querySelectorAll(".bottom button").forEach(button=>{
+  button.classList.remove("selected");
+ });
+
+ target.classList.add("active");
+
+ const activeButton =
+  document.querySelector('.bottom button[data-page="'+pageId+'"]');
+
+ if(activeButton){
+  activeButton.classList.add("selected");
+ }
+}
+
+document.querySelectorAll(".bottom button[data-page]").forEach(button=>{
  button.addEventListener("click",()=>{
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("selected"));
-  $(button.dataset.page).classList.add("active");
-  button.classList.add("selected");
+  if(button.dataset.page === "managementPage"){
+   const user = auth?.currentUser;
+   const isPrimaryAdmin =
+    (user?.email || "").toLowerCase() === PRIMARY_ADMIN_EMAIL;
+
+   if(!isPrimaryAdmin){
+    alert("دسترسی به این بخش مجاز نیست.");
+    return;
+   }
+  }
+
+  showPage(button.dataset.page);
  });
 });
 
 function loadColors(uid){
  try{
-  const saved = JSON.parse(localStorage.getItem("hp_colors_"+uid) || "{}");
+  const saved = JSON.parse(
+   localStorage.getItem("hp_colors_"+uid) || "{}"
+  );
+
   if(saved.bg){
    document.documentElement.style.setProperty("--bg",saved.bg);
    $("bgColor").value=saved.bg;
   }
+
   if(saved.button){
    document.documentElement.style.setProperty("--button",saved.button);
    $("buttonColor").value=saved.button;
   }
- }catch(e){}
+ }catch(error){}
 }
 
 $("saveColorsBtn").onclick=()=>{
  const user = auth.currentUser;
  if(!user)return;
+
  const bg=$("bgColor").value;
  const button=$("buttonColor").value;
+
  document.documentElement.style.setProperty("--bg",bg);
  document.documentElement.style.setProperty("--button",button);
- localStorage.setItem("hp_colors_"+user.uid,JSON.stringify({bg,button}));
+
+ localStorage.setItem(
+  "hp_colors_"+user.uid,
+  JSON.stringify({bg,button})
+ );
+
  $("colorStatus").textContent="تنظیمات ذخیره شد. 🌱";
 };
 
 $("searchBtn").onclick=()=>{
  const value=$("librarySearch").value.trim();
+
  $("searchResult").textContent=value
   ? "برای «"+value+"» هنوز منبعی در کتابخانه ثبت نشده است."
   : "ابتدا نام درس یا کتاب را بنویس.";
@@ -452,6 +571,7 @@ $("searchBtn").onclick=()=>{
 $("assistantLauncher").onclick=()=>{
  $("assistantPanel").style.display="block";
 };
+
 $("closeAssistantBtn").onclick=()=>{
  $("assistantPanel").style.display="none";
 };
@@ -459,8 +579,11 @@ $("closeAssistantBtn").onclick=()=>{
 $("sendChatBtn").onclick=()=>{
  const input=$("chatInput");
  const value=input.value.trim();
+
  if(!value)return;
+
  const area=$("chatMessages");
+
  const userMessage=document.createElement("div");
  userMessage.className="message userMessage";
  userMessage.textContent=value;
@@ -468,50 +591,22 @@ $("sendChatBtn").onclick=()=>{
 
  const answer=document.createElement("div");
  answer.className="message";
- answer.textContent="پیامت دریافت شد! دستیار فعلاً در حالت آزمایشی است و هنوز به هوش مصنوعی آنلاین وصل نشده است.";
+ answer.textContent=
+  "پیامت دریافت شد! دستیار فعلاً در حالت آزمایشی است و هنوز به هوش مصنوعی آنلاین وصل نشده است.";
+
  area.appendChild(answer);
  input.value="";
  area.scrollTop=area.scrollHeight;
 };
 
 $("chatInput").addEventListener("keydown",event=>{
- if(event.key==="Enter")$("sendChatBtn").click();
+ if(event.key==="Enter"){
+  $("sendChatBtn").click();
+ }
 });
 
 startFirebase();
 </script>
-<!-- پنل مدیریت هشتم‌پلاس -->
-<section id="managementPage" class="page">
-  <div class="card">
-    <h2>👑 پنل مدیریت هشتم‌پلاس</h2>
-    <p>مدیریت و نظارت بر فعالیت‌های سایت</p>
-  </div>
 
-  <div class="grid">
-    <div class="subject">
-      👥
-      <h3>مدیریت کاربران</h3>
-      <p>مشاهده و بررسی کاربران</p>
-    </div>
-
-    <div class="subject">
-      🛡️
-      <h3>مدیریت مدیران</h3>
-      <p>تعیین سطح دسترسی مدیران</p>
-    </div>
-
-    <div class="subject">
-      📚
-      <h3>تأیید منابع</h3>
-      <p>بررسی و انتشار منابع آموزشی</p>
-    </div>
-
-    <div class="subject">
-      📊
-      <h3>گزارش فعالیت‌ها</h3>
-      <p>مشاهده گزارش‌های سایت</p>
-    </div>
-  </div>
-</section>
 </body>
 </html>
