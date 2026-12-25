@@ -108,6 +108,7 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
   <input id="searchBox" placeholder="نام درس یا موضوع را جست‌وجو کن..."><button id="searchBtn" type="button">جست‌وجو</button><p id="searchResult"></p>
  </section>
  <section class="card"><h3>📖 منابع آموزشی</h3><p>منابع و کتاب‌های درسی به‌زودی در این قسمت قرار می‌گیرند.</p></section>
+ <section class="card"><h3>🪜 فایل‌های گام‌به‌گام</h3><p>PDFهای آموزشی که مدیر منتشر می‌کند اینجا نمایش داده می‌شوند.</p><div id="stepPdfList">برای دریافت فایل‌ها، وارد کتابخانه شو.</div></section>
 </section>
 
 <section id="toolsPage" class="page">
@@ -318,26 +319,11 @@ function download(name,data,type){let a=document.createElement('a'),u=URL.create
 })();
 
 </script>
-<script type="module">
-// مخزن PDF گام‌به‌گام؛ از همان Firebase App و ورود گوگل سایت استفاده می‌کند.
-import {getApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import {getStorage,ref,uploadBytes,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
-const STEP_ADMIN_EMAIL="yasin.king12009872@gmail.com";
-const stepApp=getApp(),stepAuth=getAuth(stepApp),stepDb=getFirestore(stepApp),stepStorage=getStorage(stepApp);
-let stepUser=null;
-const step$=id=>document.getElementById(id);
-const stepSafe=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const stepIsAdmin=()=>!!(stepUser&&stepUser.email&&stepUser.email.toLowerCase()===STEP_ADMIN_EMAIL&&stepUser.emailVerified);
-function stepStatus(m){const el=step$("stepAdminStatus");if(el)el.textContent=m;}
-function stepPanel(){const el=step$("stepAdminPanel");if(el)el.hidden=!stepIsAdmin();}
-async function stepLoad(){const box=step$("stepFilesList");if(!box)return;box.textContent="در حال دریافت فایل‌ها...";try{const snap=await getDocs(collection(stepDb,"stepFiles"));const subj=step$("stepFilterSubject")?.value||"",chapter=(step$("stepFilterChapter")?.value||"").trim().toLowerCase();const rows=[];snap.forEach(d=>{const x=d.data();if(subj&&x.subject!==subj)return;if(chapter&&!String(x.chapter||"").toLowerCase().includes(chapter))return;rows.push({id:d.id,...x});});rows.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));if(!rows.length){box.textContent="هنوز فایلی برای این درس ثبت نشده است.";return;}box.innerHTML=rows.map(x=>`<article class="step-file-card"><h4>${stepSafe(x.title)}</h4><p>درس: ${stepSafe(x.subject)} | فصل: ${stepSafe(x.chapter)}</p><p>${stepSafe(x.page||"")}</p><a href="${stepSafe(x.downloadURL)}" target="_blank" rel="noopener">مشاهده و دریافت PDF</a>${stepIsAdmin()?` <button type="button" data-step-delete="${stepSafe(x.id)}">حذف</button>`:""}</article>`).join("");box.querySelectorAll("[data-step-delete]").forEach(b=>b.addEventListener("click",()=>stepDelete(b.dataset.stepDelete)));}catch(e){console.error(e);box.textContent="دریافت فایل‌ها ناموفق بود: "+e.message;}}
-async function stepUpload(){if(!stepIsAdmin()){stepStatus("این حساب مدیر مجاز نیست.");return;}const title=step$("stepAdminTitle").value.trim(),subject=step$("stepAdminSubject").value,chapter=step$("stepAdminChapter").value.trim(),page=step$("stepAdminPage").value.trim(),file=step$("stepAdminFile").files[0];if(!title||!chapter||!file){stepStatus("عنوان، فصل و فایل PDF را وارد کن.");return;}if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){stepStatus("فقط فایل PDF مجاز است.");return;}if(file.size>20*1024*1024){stepStatus("حجم فایل باید کمتر از ۲۰ مگابایت باشد.");return;}const btn=step$("stepAdminUpload");btn.disabled=true;stepStatus("در حال بارگذاری...");let storagePath="";try{const safeName=file.name.replace(/[^\w.\-آ-ی]/g,"_");storagePath=`step-files/${stepUser.uid}/${Date.now()}_${safeName}`;const fileRef=ref(stepStorage,storagePath);await uploadBytes(fileRef,file,{contentType:"application/pdf"});const downloadURL=await getDownloadURL(fileRef);await addDoc(collection(stepDb,"stepFiles"),{title,subject,chapter,page,fileName:file.name,storagePath,downloadURL,createdBy:stepUser.uid,createdByEmail:stepUser.email,createdAt:serverTimestamp()});stepStatus("PDF با موفقیت منتشر شد.");step$("stepAdminTitle").value="";step$("stepAdminChapter").value="";step$("stepAdminPage").value="";step$("stepAdminFile").value="";await stepLoad();}catch(e){console.error(e);stepStatus("بارگذاری ناموفق بود: "+e.message);if(storagePath){try{await deleteObject(ref(stepStorage,storagePath));}catch(_){}}}finally{btn.disabled=false;}}
-async function stepDelete(id){if(!stepIsAdmin()||!confirm("این PDF برای همه حذف شود؟"))return;try{const snap=await getDocs(collection(stepDb,"stepFiles"));const found=snap.docs.find(d=>d.id===id);if(!found)return;const data=found.data();if(data.storagePath)await deleteObject(ref(stepStorage,data.storagePath));await deleteDoc(doc(stepDb,"stepFiles",id));stepStatus("فایل حذف شد.");await stepLoad();}catch(e){console.error(e);stepStatus("حذف ناموفق بود: "+e.message);}}
-step$("stepAdminUpload")?.addEventListener("click",stepUpload);step$("stepFilterSubject")?.addEventListener("change",stepLoad);let stepTimer;step$("stepFilterChapter")?.addEventListener("input",()=>{clearTimeout(stepTimer);stepTimer=setTimeout(stepLoad,250);});
-onAuthStateChanged(stepAuth,user=>{stepUser=user;stepPanel();stepLoad();});
-</script>
 
+
+
+<script>
+(async function(){const box=document.getElementById('stepPdfList');if(!box)return;async function load(){try{const r=await fetch('api.php?action=steps',{credentials:'same-origin'});const j=await r.json();if(!j.ok)throw Error();if(!j.files.length){box.textContent='هنوز PDFای منتشر نشده است.';return;}box.innerHTML=j.files.map(f=>`<article class="step-file-card"><h4>${esc(f.title)}</h4><p>درس: ${esc(f.subject)} | فصل: ${esc(f.chapter)}${f.page_info?' | '+esc(f.page_info):''}</p><a href="step-download.php?id=${encodeURIComponent(f.id)}" target="_blank" rel="noopener">مشاهده / دریافت PDF</a></article>`).join('');}catch(e){box.textContent='دریافت فهرست PDFها ممکن نشد.'}}function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}load();})();
+</script>
 </body>
 </html>

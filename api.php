@@ -12,11 +12,13 @@ function db(): PDO {
  if(!$host||!$name||!$user) out(503,['ok'=>false,'message'=>'اتصال پایگاه داده هنوز از طرف میزبان تنظیم نشده است.']);
  $pdo=new PDO("mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",$user,$pass,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
  $pdo->exec("CREATE TABLE IF NOT EXISTS users (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, first_name VARCHAR(60) NOT NULL, last_name VARCHAR(60) NOT NULL, username VARCHAR(30) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+ $pdo->exec("CREATE TABLE IF NOT EXISTS step_files (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, title VARCHAR(180) NOT NULL, subject VARCHAR(80) NOT NULL, chapter VARCHAR(180) NOT NULL, page_info VARCHAR(180) NULL, file_name VARCHAR(255) NOT NULL, stored_name VARCHAR(255) NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
  return $pdo;
 }
 function public_user(array $u): array { return ['id'=>(int)$u['id'],'first_name'=>$u['first_name'],'last_name'=>$u['last_name'],'username'=>$u['username']]; }
 $action=$_GET['action'] ?? ''; $data=input();
 try {
+ if($action==='steps') { $rows=db()->query('SELECT id,title,subject,chapter,page_info,created_at FROM step_files ORDER BY created_at DESC')->fetchAll(); out(200,['ok'=>true,'files'=>$rows]); }
  if($action==='me') { if(empty($_SESSION['uid'])) out(200,['ok'=>true,'user'=>null]); $q=db()->prepare('SELECT id,first_name,last_name,username FROM users WHERE id=?');$q->execute([$_SESSION['uid']]);$u=$q->fetch(); if(!$u){session_destroy();out(200,['ok'=>true,'user'=>null]);} out(200,['ok'=>true,'user'=>public_user($u)]); }
  if($action==='register') {
   $first=trim((string)($data['first_name']??''));$last=trim((string)($data['last_name']??''));$username=trim((string)($data['username']??''));$password=(string)($data['password']??'');
