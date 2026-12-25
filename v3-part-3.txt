@@ -1,0 +1,75 @@
+e.message);}});
+ const show=document.getElementById("showUidBtn"),hide=document.getElementById("hideUidBtn"),box=document.getElementById("uidBox"),copy=document.getElementById("copyUidBtn");
+ if(show)show.addEventListener("click",()=>{if(box)box.hidden=false;});if(hide)hide.addEventListener("click",()=>{if(box)box.hidden=true;});
+ if(copy)copy.addEventListener("click",async()=>{if(!authInstance.currentUser)return;try{await navigator.clipboard.writeText(authInstance.currentUser.uid);document.getElementById("uidStatus").textContent="شناسه کپی شد.";}catch(e){document.getElementById("uidStatus").textContent="امکان کپی شناسه وجود ندارد.";}});
+ ready=true;say("اتصال برقرار شد. برای ورود، دکمه را بزن.");
+}catch(e){console.error("Firebase auth setup failed",e);say("راه‌اندازی ورود گوگل ناموفق بود: "+(e.code||e.message||"اتصال اینترنت یا تنظیمات Firebase را بررسی کن."));}
+</script>
+<script type="module">
+const navItems=document.querySelectorAll(".nav-item");
+const pages=document.querySelectorAll(".page");
+function showPage(target){
+ const page=document.getElementById(target);if(!page)return;
+ pages.forEach(item=>item.classList.toggle("active",item.id===target));
+ navItems.forEach(item=>item.classList.toggle("active",item.dataset.page===target));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+navItems.forEach(item=>item.addEventListener("click",()=>showPage(item.dataset.page)));
+function searchLibrary(){
+ const value=document.getElementById("searchBox").value.trim();
+ document.getElementById("searchResult").textContent=value?
+ "موضوع «"+value+"» جست‌وجو شد. منابع این بخش به‌زودی اضافه می‌شوند.":"لطفاً نام درس یا موضوع را بنویس.";
+}
+document.getElementById("searchBtn").addEventListener("click",searchLibrary);
+
+const defaultColors={background:"#f3f8f4",button:"#168452"};
+let currentColors={...defaultColors};
+function getColorStorageKey(){const user=window.currentHashtomUser;return user?"hashtom-colors-"+user.uid:null;}
+function updateSelectedColors(){
+ document.querySelectorAll("#backgroundColors .color-option").forEach(btn=>btn.classList.toggle("selected",btn.dataset.color===currentColors.background));
+ document.querySelectorAll("#buttonColors .color-option").forEach(btn=>btn.classList.toggle("selected",btn.dataset.color===currentColors.button));
+}
+function applyColors(){
+ const root=document.documentElement;const dark=currentColors.background.toLowerCase()==="#171717";
+ root.style.setProperty("--bg",currentColors.background);root.style.setProperty("--primary",currentColors.button);
+ root.style.setProperty("--text",dark?"#f5f5f5":"#183b2b");root.style.setProperty("--card",dark?"#262626":"#ffffff");
+ root.style.setProperty("--border",dark?"#444444":"#dcece1");root.style.setProperty("--soft",dark?"#383838":currentColors.background);
+ root.style.setProperty("--header",currentColors.button);root.style.setProperty("--primary-hover",dark?"#444444":currentColors.button);
+ updateSelectedColors();
+}
+function saveColors(){
+ const key=getColorStorageKey();if(!key)return;
+ try{localStorage.setItem(key,JSON.stringify(currentColors));document.getElementById("colorStatus").textContent="✅ رنگ‌های انتخابی ذخیره شدند.";}
+ catch(error){document.getElementById("colorStatus").textContent="ذخیره‌سازی در این دستگاه در دسترس نیست.";}
+}
+window.loadColors=function(){
+ currentColors={...defaultColors};const key=getColorStorageKey();
+ if(key){try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved){if(typeof saved.background==="string")currentColors.background=saved.background;if(typeof saved.button==="string")currentColors.button=saved.button;}}catch(error){console.log("تنظیمات رنگ خوانده نشد.");}}
+ applyColors();
+};
+document.querySelectorAll("#backgroundColors .color-option").forEach(btn=>btn.addEventListener("click",()=>{currentColors.background=btn.dataset.color;applyColors();saveColors();}));
+document.querySelectorAll("#buttonColors .color-option").forEach(btn=>btn.addEventListener("click",()=>{currentColors.button=btn.dataset.color;applyColors();saveColors();}));
+document.getElementById("resetColorsBtn").addEventListener("click",()=>{currentColors={...defaultColors};applyColors();saveColors();document.getElementById("colorStatus").textContent="رنگ‌ها به حالت پیش‌فرض برگشتند.";});
+applyColors();
+
+// دستیار متنی آزمایشی و راهبری بخش‌ها
+const chatInput=document.getElementById("chatInput"),chatMessages=document.getElementById("chatMessages");
+function addMessage(message,type){const div=document.createElement("div");div.className="chat-message "+(type==="user"?"user-message":"bot-message");div.textContent=message;chatMessages.appendChild(div);chatMessages.scrollTop=chatMessages.scrollHeight;}
+function assistantReply(message){const t=message.trim().toLowerCase();const routes=[["خانه","homePage","خانه"],["کتابخانه","libraryPage","کتابخانه"],["ابزار","toolsPage","ابزارها"],["پیام","messengerPage","پیام‌رسان"],["انجمن","forumPage","انجمن"],["پروفایل","profilePage","پروفایل"],["شخصی","settingsPage","شخصی‌سازی"],["آزمون","quizPage","آزمون‌ساز"],["پاورپوینت","pptPage","پاورپوینت‌ساز"],["فلش","flashPage","فلش‌کارت‌ساز"],["خلاصه","summaryPage","خلاصه‌ساز"],["گام","stepPage","گام‌به‌گام"]];for(const [key,id,label] of routes){if(t.includes(key)){showPage(id);return "صفحه «"+label+"» باز شد.";}}if(t.includes("سلام"))return "سلام! چه چیزی می‌خواهی در هشتم‌پلاس پیدا کنی؟";return "در نسخه فعلی می‌توانم مسیر بخش‌های سایت را پیدا کنم. برای پاسخ دقیق درسی، باید محتوای معتبر یا دستیار هوش مصنوعی پشتیبان به سایت متصل شود.";}
+document.getElementById("chatForm").addEventListener("submit",e=>{e.preventDefault();const m=chatInput.value.trim();if(!m)return;addMessage(m,"user");chatInput.value="";addMessage(assistantReply(m),"bot");});
+// ورود به صفحه‌های اختصاصی ابزارها
+ document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.open)));
+ document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.back)));
+ document.getElementById("openSettings").addEventListener("click",()=>showPage("settingsPage"));
+ document.getElementById("quizCreate").addEventListener("click",()=>{const types=[...document.querySelectorAll(".qtype:checked")].map(x=>x.value);document.getElementById("quizStatus").textContent=types.length?"تنظیمات ذخیره شد: "+document.getElementById("quizSubject").value+"، "+document.getElementById("quizRange").value+"، "+document.getElementById("quizCount").value+" سؤال، "+types.join("، ")+". برای تولید سؤال باید بانک معتبر اضافه شود.":"حداقل یک نوع سؤال انتخاب کن.";});
+ document.getElementById("pptAdd").addEventListener("click",()=>{const el=document.getElementById("pptContent");el.value+=(el.value.trim()?"\n---\n":"")+"عنوان اسلاید جدید\nمتن اسلاید را اینجا بنویس";document.getElementById("pptStatus").textContent="اسلاید جدید اضافه شد؛ هر تعداد اسلاید می‌توانی اضافه کنی.";});
+ document.getElementById("pptExport").addEventListener("click",async()=>{const title=document.getElementById("pptTitle").value.trim()||"ارائه هشتم‌پلاس";const chunks=document.getElementById("pptContent").value.split(/\n---+\n/).filter(x=>x.trim());if(!chunks.length){document.getElementById("pptStatus").textContent="ابتدا متن اسلایدها را وارد کن.";return;}try{if(!window.PptxGenJS){await new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}const PptxCtor=window.PptxGenJS||window.pptxgen;if(!PptxCtor)throw new Error("PptxGenJS global not found");const pptx=new PptxCtor();pptx.layout="LAYOUT_WIDE";pptx.author="Hashtom Plus";pptx.subject="پایه هشتم";pptx.title=title;const bg=document.getElementById("pptColor").value.includes("سبز")?"EAF5EE":"EAF2FF";chunks.forEach((c,i)=>{const lines=c.trim().split("\n");const slide=pptx.addSlide();slide.background={color:bg};slide.addText(lines[0]||title,{x:.7,y:.5,w:12,h:1,fontFace:"Arial",fontSize:28,bold:true,color:"126B45",align:"center",rtlMode:true});slide.addText(lines.slice(1).join("\n")||" ",{x:1,y:2,w:11.3,h:4.5,fontFace:"Arial",fontSize:20,color:"183B2B",breakLine:false,rtlMode:true, valign:"mid"});slide.addText(String(i+1),{x:12.1,y:6.8,w:.5,h:.3,fontSize:10,color:"718579"});});await pptx.writeFile({fileName:title.replace(/[\\/:*?"<>|]/g,"-")+".pptx"});document.getElementById("pptStatus").textContent="فایل PowerPoint ساخته شد.";}catch(e){document.getElementById("pptStatus").textContent="ساخت فایل انجام نشد؛ اتصال اینترنت برای بارگذاری کتابخانه PPTX لازم است.";}});
+ function drawMind(){const title=document.getElementById("mindTitle").value.trim()||"موضوع مرکزی";const branches=document.getElementById("mindBranches").value.split("\n").map(x=>x.trim()).filter(Boolean);const box=document.getElementById("mindCanvas");box.innerHTML="";const h=document.createElement("h3");h.textContent=title;h.className="mind-center";box.appendChild(h);const ul=document.createElement("div");ul.className="mind-branches";branches.forEach(x=>{const d=document.createElement("div");d.className="mind-branch";d.textContent=x;ul.appendChild(d);});box.appendChild(ul);}document.getElementById("mindPreview").addEventListener("click",drawMind);document.getElementById("mindDownload").addEventListener("click",()=>{drawMind();const title=document.getElementById("mindTitle").value||"ذهن‌نگاشت";const nodes=[...document.querySelectorAll(".mind-branch")].map((x,i)=>`<rect x="${40+(i%3)*260}" y="${150+Math.floor(i/3)*110}" width="220" height="65" rx="15" fill="#e4f4e9" stroke="#168452"/><text x="${150+(i%3)*260}" y="${190+Math.floor(i/3)*110}" text-anchor="middle" font-size="20" fill="#183b2b">${x.textContent.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</text>`).join("");const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><rect width="100%" height="100%" fill="#f3f8f4"/><text x="450" y="75" text-anchor="middle" font-size="30" font-weight="bold" fill="#126b45">${title}</text>${nodes}</svg>`;const img=new Image();const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));img.onload=()=>{const canvas=document.createElement("canvas");canvas.width=900;canvas.height=600;const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0);URL.revokeObjectURL(url);const a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download="hashtom-mindmap.png";a.click();};img.onerror=()=>{URL.revokeObjectURL(url);alert("ساخت تصویر ممکن نشد.");};img.src=url;});
+ let flashcards=JSON.parse(localStorage.getItem("hp-flashcards")||"[]"),flashIndex=0,flashAnswer=false;function renderFlash(){const f=flashcards[flashIndex];document.getElementById("flashDisplay").textContent=f?(flashAnswer?"پاسخ: "+f.a:"سؤال: "+f.q):"هنوز کارتی نساخته‌ای.";document.getElementById("flashStats").textContent=`تعداد کارت‌ها: ${flashcards.length}`;}document.getElementById("flashSave").addEventListener("click",()=>{const q=document.getElementById("flashQ").value.trim(),a=document.getElementById("flashA").value.trim();if(!q||!a)return;flashcards.push({q,a,category:document.getElementById("flashCategory").value});localStorage.setItem("hp-flashcards",JSON.stringify(flashcards));flashIndex=flashcards.length-1;flashAnswer=false;renderFlash();});document.getElementById("flashShow").addEventListener("click",()=>{flashAnswer=!flashAnswer;renderFlash();});document.getElementById("flashNext").addEventListener("click",()=>{if(flashcards.length)flashIndex=(flashIndex+1)%flashcards.length;flashAnswer=false;renderFlash();});renderFlash();
+ document.getElementById("summaryMake").addEventListener("click",()=>{const text=document.getElementById("summaryInput").value.trim();if(!text){alert("متن درس را وارد کن.");return;}const sentences=text.split(/[.!؟\n]+/).map(x=>x.trim()).filter(x=>x.length>15);const count=document.getElementById("summaryMode").value==="خلاصه سریع"?Math.max(2,Math.ceil(sentences.length*.25)):Math.max(4,Math.ceil(sentences.length*.55));const out=sentences.slice(0,count).map(x=>"• "+x).join("\n");const box=document.getElementById("summaryOutput");box.hidden=false;box.textContent=out||text.slice(0,500);});
+ document.getElementById("gameStart").addEventListener("click",()=>{document.getElementById("gameStatus").textContent="موضوع «"+document.getElementById("gameTopic").value+"» ثبت شد. برای اجرای بازی سؤال‌های معتبر این درس باید به بانک محتوا افزوده شوند.";});
+ document.getElementById("stepSend").addEventListener("click",()=>{document.getElementById("stepStatus").textContent=document.getElementById("stepQuestion").value.trim()?"سؤال ثبت شد؛ برای حل مرحله‌به‌مرحله باید موتور حل معتبر به سایت متصل شود.":"ابتدا سؤال را بنویس.";});
+ document.getElementById("helperAsk").addEventListener("click",()=>{const q=document.getElementById("helperSearch").value.trim();document.getElementById("helperResult").textContent=q?assistantReply(q):"عبارت موردنظر را بنویس.";});
+ let localMessages=JSON.parse(localStorage.getItem("hp-local-messages")||"[]");function renderMessages(){document.getElementById("messageList").innerHTML="";localMessages.forEach(m=>{const d=document.createElement("div");d.className="chat-message user-message";d.textContent=m.to+" | "+m.text;document.getElementById("messageList").appendChild(d);});}document.getElementById("messageForm").addEventListener("submit",e=>{e.preventDefault();const text=document.getElementById("messageText").value.trim(),to=document.getElementById("messageTo").value.trim();if(!text||!to)return;localMessages.push({to,text,date:Date.now()});localStorage.setItem("hp-local-messages",JSON.stringify(localMessages));document.getElementById("messageText").value="";renderMessages();});renderMessages();
+ let posts=JSON.parse(localStorage.getItem("hp-forum-posts")||"[]");function renderPosts(){const box=document.getElementById("forumList");box.innerHTML="";posts.forEach(p=>{const d=document.createElement("div");d.className="card";d.textContent=p;box.appendChild(d);});}document.getElementById("forumSend").addEventListener("click",()=>{const p=document.getElementById("forumPost").value.trim();if(!p)return;posts.unshift(p);localStorage.setItem("hp-forum-posts",JSON.stringify(posts));document.getElementById("forumPost").value="";renderPosts();});renderPosts();
+ const profileKey=()=>"hp-profile-"+(window.currentHashtomUser?.uid||"guest");function loadProfile(){try{const p=JSON.parse(localStorage.getItem(profileKey())||"{}");for(const [id,key] of [["profileName","name"],["profileUsername
