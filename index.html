@@ -4,926 +4,160 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>هشتم‌پلاس | آموزش هوشمند پایه هشتم</title>
-
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box}
+:root{--bg:#f3f8f4;--text:#183b2b;--primary:#168452;--primary-hover:#0d6039;--header:#126b45;--card:#fff;--border:#dcece1;--soft:#e4f4e9;--muted:#718579}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);transition:.25s}
+[hidden]{display:none!important}
+header{background:var(--header);color:white;padding:25px 15px;text-align:center}
+header h1{margin:0 0 10px;font-size:30px}header p{margin:0}
+.container{max-width:1050px;margin:auto;padding:18px;padding-bottom:110px}
+.section-title{color:var(--header);border-right:5px solid var(--primary);padding-right:10px;margin-top:30px}
+.card{background:var(--card);border-radius:15px;padding:18px;margin:12px 0;box-shadow:0 3px 12px #0000000d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.subject{text-align:center;font-weight:bold;color:var(--header);border:1px solid var(--border)}
+.tool{border-right:4px solid var(--primary)}
+button{border:none;border-radius:9px;background:var(--primary);color:white;padding:11px 17px;cursor:pointer;font-size:14px;font-family:inherit}
+button:hover{background:var(--primary-hover)}button:disabled{opacity:.6;cursor:not-allowed}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:9px;font-family:inherit;background:var(--card);color:var(--text)}
+footer{background:var(--header);color:white;text-align:center;padding:20px;margin-top:35px}
+#loginGate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{width:100%;max-width:430px;background:var(--card);border-radius:18px;padding:28px 20px;text-align:center;box-shadow:0 5px 25px #00000012}
+.login-box h1{color:var(--header)}.login-box p{line-height:2}
+#statusMessage{color:#b33;line-height:1.8;overflow-wrap:anywhere}
+#userBar{background:var(--soft);padding:12px;border-radius:10px;margin:15px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#userInfo{font-weight:bold}
+#uidBox{width:100%;background:var(--card);padding:12px;border-radius:10px;border:1px solid var(--border)}
+#uidValue{direction:ltr;text-align:left;font-size:12px;overflow-wrap:anywhere}
+.uid-warning{font-size:12px;color:#b33;line-height:1.8}
+.page{display:none;animation:showPage .2s ease}.page.active{display:block}
+@keyframes showPage{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.bottom-nav{position:fixed;bottom:0;right:0;left:0;z-index:20;background:var(--card);display:flex;justify-content:space-around;align-items:center;padding:9px 5px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #00000012;border-top:1px solid var(--border)}
+.nav-item{flex:1;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;border-radius:12px;font-size:12px}
+.nav-item:hover,.nav-item.active{background:var(--soft);color:var(--header)}.nav-item.active{font-weight:bold}.nav-icon{font-size:23px}
+.color-note{font-size:12px;color:var(--muted);line-height:2}
+.color-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.color-option{background:var(--card);color:var(--text);border:2px solid var(--border);padding:10px 5px;display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:12px;font-size:12px}
+.color-option.selected{border:3px solid var(--primary);background:var(--soft);font-weight:bold}
+.color-circle{width:32px;height:32px;border-radius:50%;border:1px solid #999}
+.assistant-launcher{position:fixed;left:16px;bottom:95px;z-index:40;border-radius:30px;padding:14px 18px;box-shadow:0 5px 20px #00000030;font-weight:bold}
+.assistant-panel{position:fixed;left:12px;bottom:155px;width:min(360px,calc(100% - 24px));height:440px;max-height:calc(100dvh - 180px);z-index:41;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:0 8px 30px #00000025;display:flex;flex-direction:column;overflow:hidden}
+.assistant-header{background:var(--header);color:white;padding:15px;display:flex;justify-content:space-between;align-items:center}
+.assistant-header h3{margin:0;font-size:16px}.assistant-close{background:transparent;color:white;padding:5px 10px;font-size:20px}
+.chat-messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.chat-message{max-width:88%;padding:11px 13px;border-radius:13px;line-height:1.9;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot-message{background:var(--soft);align-self:flex-start}.user-message{background:var(--primary);color:white;align-self:flex-end}
+.chat-form{padding:10px;border-top:1px solid var(--border);display:flex;gap:7px}.chat-form input{margin:0;min-width:0}.chat-form button{flex-shrink:0}
+.assistant-hint{font-size:11px;color:var(--muted);padding:0 12px 8px}
+@media(max-width:420px){.color-grid{grid-template-columns:repeat(3,1fr)}.assistant-panel{bottom:145px;height:420px}.assistant-launcher{bottom:88px}}
+@media(min-width:700px){.bottom-nav{max-width:600px;right:50%;left:auto;transform:translateX(50%);bottom:15px;border-radius:18px;border:1px solid var(--border)}}
 
-:root{
-  --green:#167447;
-  --dark:#105638;
-  --light:#eaf6ef;
-  --white:#ffffff;
-  --bg:#f3f8f4;
-  --text:#20352a;
-  --border:#dce9df;
-}
+.tool-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:right;min-height:112px;color:var(--text);width:100%;font-size:23px}.tool-card b{font-size:15px;color:var(--header)}.tool-card small{font-size:12px;color:var(--muted);font-weight:normal}.back-btn{margin:8px 0 15px;background:#e4f4e9;color:#126b45}.check-row{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.check-row label{display:flex;align-items:center;gap:5px;font-size:13px}.check-row input{width:auto;margin:0}.notice{font-size:12px;line-height:2;color:var(--muted);background:var(--soft);padding:10px;border-radius:10px;margin-top:12px}.bottom-nav{gap:2px;max-width:100%;}.nav-item{min-width:0;padding:7px 2px;font-size:10px}.nav-icon{font-size:19px}.assistant-nav{flex:1.25;transform:translateY(-13px);color:var(--header);font-weight:bold}.assistant-nav-mark{display:grid;place-items:center;width:52px;height:52px;border-radius:19px;background:linear-gradient(145deg,#168452,#35b879);color:white;font-size:32px;box-shadow:0 5px 16px #16845255;border:3px solid white}.assistant-card{padding:12px}.assistant-mark{margin:4px auto;width:58px;height:58px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#168452,#35b879);color:white;font-size:37px}.assistant-card h3{text-align:center}.assistant-card .chat-messages{height:310px;max-height:45vh}.chat-form{display:flex;gap:7px}.chat-form input{min-width:0}.mind-canvas{margin-top:15px;padding:20px;border-radius:14px;background:#f3f8f4;min-height:150px}.mind-center{margin:0 auto 15px;width:max-content;max-width:100%;padding:12px 25px;border-radius:16px;background:#168452;color:white;text-align:center}.mind-branches{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.mind-branch{padding:12px 16px;border:1px solid #168452;border-radius:12px;background:#e4f4e9;color:#183b2b}.flash-card{min-height:130px;display:grid;place-items:center;text-align:center;background:var(--soft);border:1px solid var(--border);border-radius:16px;padding:20px;margin:14px 0;font-size:18px;line-height:2}.message-list{max-height:240px;overflow:auto}.result-box{white-space:pre-wrap;line-height:2}.page .card label{display:block;font-size:13px;font-weight:bold;margin-top:8px}.page .card input[type=checkbox]{width:auto}.page hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+@media(max-width:520px){.bottom-nav{padding-left:1px;padding-right:1px}.nav-item{font-size:9px}.assistant-nav-mark{width:47px;height:47px}.container{padding:12px;padding-bottom:110px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-body{
-  font-family:Tahoma,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.9;
-}
-
-button,input,textarea,select{
-  font:inherit;
-}
-
-button{
-  cursor:pointer;
-  border:0;
-}
-
-header{
-  background:var(--green);
-  color:white;
-  padding:16px;
-  position:sticky;
-  top:0;
-  z-index:100;
-  box-shadow:0 3px 12px #0002;
-}
-
-.header-inner{
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-.logo{
-  font-size:23px;
-  font-weight:bold;
-}
-
-.logo span{
-  color:#d5ffe2;
-}
-
-nav{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-nav button{
-  background:#ffffff20;
-  color:white;
-  padding:8px 13px;
-  border-radius:10px;
-}
-
-nav button:hover{
-  background:#ffffff40;
-}
-
-.container{
-  max-width:1100px;
-  margin:25px auto;
-  padding:0 15px;
-}
-
-.page{
-  display:none;
-}
-
-.page.active{
-  display:block;
-}
-
-.hero{
-  background:linear-gradient(135deg,#167447,#279b65);
-  color:white;
-  border-radius:22px;
-  padding:35px 22px;
-  text-align:center;
-  margin-bottom:25px;
-}
-
-.hero h1{
-  font-size:30px;
-  margin-bottom:10px;
-}
-
-.hero p{
-  opacity:.95;
-}
-
-.section-title{
-  font-size:22px;
-  color:var(--dark);
-  margin:25px 0 15px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:15px;
-}
-
-.card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:20px;
-  box-shadow:0 4px 14px #00000008;
-}
-
-.card h3{
-  color:var(--green);
-  margin-bottom:8px;
-}
-
-.card p{
-  color:#65756a;
-  font-size:14px;
-}
-
-.primary{
-  background:var(--green);
-  color:white;
-  padding:11px 18px;
-  border-radius:10px;
-}
-
-.secondary{
-  background:var(--light);
-  color:var(--dark);
-  padding:11px 18px;
-  border-radius:10px;
-}
-
-input,textarea,select{
-  width:100%;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:white;
-  margin:8px 0;
-}
-
-button:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-}
-
-.login-box{
-  max-width:430px;
-  margin:35px auto;
-  padding:25px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:20px;
-  text-align:center;
-}
-
-#enterSiteBtn[hidden]{
-  display:none;
-}
-
-#loginStatus{
-  margin-top:12px;
-  font-size:14px;
-}
-
-footer{
-  background:var(--dark);
-  color:white;
-  text-align:center;
-  padding:20px;
-  margin-top:40px;
-}
-
-@media(max-width:600px){
-  .hero h1{font-size:24px}
-  .header-inner{justify-content:center}
-  nav{justify-content:center}
-}
 </style>
 </head>
-
 <body>
 
-<header>
-<div class="header-inner">
+<section id="loginGate">
+ <div class="login-box">
+  <h1>🌱 هشتم‌پلاس</h1>
+  <h2>🔐 ورود به حساب کاربری</h2>
+  <p>برای استفاده از امکانات هشتم‌پلاس، ابتدا با حساب گوگل خود وارد شو.</p>
+  <button id="loginBtn" type="button">ورود با حساب گوگل</button>
+  <p id="statusMessage" aria-live="polite">در حال بررسی وضعیت ورود...</p>
+ </div>
+</section>
 
-<div class="logo">
-هشتم<span>‌پلاس</span>
-</div>
-
-<nav>
-<button onclick="showPage('homePage')">خانه</button>
-<button onclick="showPage('toolsPage')">ابزارها</button>
-<button onclick="showPage('stepPage')">گام‌به‌گام</button>
-<button onclick="showPage('libraryPage')">کتابخانه</button>
-<button onclick="showPage('profilePage')">حساب من</button>
-</nav>
-
-</div>
-</header>
-
+<div id="appShell" hidden>
+<header><h1>🌱 هشتم‌پلاس</h1><p>همراه هوشمند تو در مسیر یادگیری پایه هشتم</p></header>
 <main class="container">
-
-<section id="loginPage" class="page active">
-
-<div class="login-box">
-<h2>ورود به هشتم‌پلاس</h2>
-<p>برای استفاده از امکانات آموزشی وارد حساب خود شو.</p>
-
-<button id="googleLoginBtn" class="primary">
-ورود با حساب گوگل
-</button>
-
-<button id="enterSiteBtn" class="primary" hidden>
-ورود به سایت هشتم‌پلاس
-</button>
-
-<p id="loginStatus">در انتظار ورود...</p>
-</div>
-
+<section id="userBar">
+ <span id="userInfo"></span>
+ <button id="showUidBtn" type="button">🆔 نمایش شناسه کاربری</button>
+ <button id="logoutBtn" type="button">خروج از حساب</button>
+ <div id="uidBox" hidden>
+  <p><strong>شناسه کاربری Firebase:</strong></p><code id="uidValue"></code>
+  <p class="uid-warning">⚠️ این شناسه را عمومی منتشر نکن.</p>
+  <button id="copyUidBtn" type="button">📋 کپی شناسه</button>
+  <button id="hideUidBtn" type="button">بستن</button>
+  <p id="uidStatus" class="color-note" aria-live="polite"></p>
+ </div>
 </section>
 
-<section id="homePage" class="page">
-
-<div class="hero">
-<h1>به هشتم‌پلاس خوش آمدی!</h1>
-<p>همه ابزارهای یادگیری پایه هشتم در یک جا</p>
-<button class="secondary" onclick="showPage('toolsPage')">
-شروع یادگیری
-</button>
-</div>
-
-<h2 class="section-title">دسترسی سریع</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>📚 گام‌به‌گام</h3>
-<p>پاسخ تمرین‌ها و درس‌های پایه هشتم</p>
-<button class="primary" onclick="showPage('stepPage')">ورود</button>
-</div>
-
-<div class="card">
-<h3>📝 نمونه سوالات</h3>
-<p>تمرین و آمادگی برای امتحانات</p>
-<button class="primary" onclick="showPage('quizPage')">ورود</button>
-</div>
-
-<div class="card">
-<h3>🧠 ابزارهای هوشمند</h3>
-<p>خلاصه‌ساز، فلش‌کارت و نقشه ذهنی</p>
-<button class="primary" onclick="showPage('toolsPage')">ورود</button>
-</div>
-
-<div class="card">
-<h3>📖 کتابخانه</h3>
-<p>دسترسی به منابع آموزشی</p>
-<button class="primary" onclick="showPage('libraryPage')">ورود</button>
-</div>
-
-</div>
-
-</section>
-
-<section id="toolsPage" class="page">
-<h2 class="section-title">ابزارهای هشتم‌پلاس</h2>
-<div class="grid">
-
-<div class="card">
-<h3>🎞️ پاورپوینت‌ساز</h3>
-<p>ساخت ارائه‌های درسی</p>
-</div>
-
-<div class="card">
-<h3>🧠 نقشه ذهنی</h3>
-<p>مرتب‌سازی مطالب درسی</p>
-</div>
-
-<div class="card">
-<h3>🗂️ فلش‌کارت</h3>
-<p>مرور نکات مهم</p>
-</div>
-
-<div class="card">
-<h3>📄 خلاصه‌ساز</h3>
-<p>خلاصه‌کردن متن درس</p>
-</div>
-
-<div class="card">
-<h3>🎬 ویدئوساز</h3>
-<p>آماده‌سازی محتوای ویدئویی آموزشی</p>
-</div>
-
-</div><section id="stepPage" class="page">
-<h2 class="section-title">📚 گام‌به‌گام هشتم</h2>
-
-<div class="card">
-<p>درس و تمرین موردنظرت را انتخاب کن.</p>
-
-<select id="stepSubject">
-<option value="">انتخاب درس</option>
-<option>ریاضی</option>
-<option>علوم</option>
-<option>فارسی</option>
-<option>عربی</option>
-<option>مطالعات اجتماعی</option>
-<option>زبان انگلیسی</option>
-<option>پیام‌های آسمان</option>
-<option>قرآن</option>
-<option>کار و فناوری</option>
-</select>
-
-<select id="stepLesson">
-<option value="">انتخاب فصل یا درس</option>
-</select>
-
-<input id="stepPageNumber" type="number" placeholder="شماره صفحه">
-<input id="stepExercise" placeholder="شماره تمرین">
-
-<button class="primary" id="stepSearchBtn">
-جست‌وجوی پاسخ
-</button>
-
-<div id="stepResults"></div>
-</div>
-
-<div class="card" id="stepAdminPanel" hidden>
-<h3>پنل مدیریت گام‌به‌گام</h3>
-
-<input id="stepAdminSubject" placeholder="نام درس">
-<input id="stepAdminLesson" placeholder="نام فصل یا درس">
-<input id="stepAdminPage" type="number" placeholder="شماره صفحه">
-<input id="stepAdminExercise" placeholder="شماره تمرین">
-
-<input id="stepPdfFile" type="file" accept=".pdf">
-
-<button class="primary" id="stepUploadBtn">
-بارگذاری فایل PDF
-</button>
-
-<p id="stepUploadStatus"></p>
-</div>
-</section>
-
-<section id="quizPage" class="page">
-<h2 class="section-title">📝 نمونه سوالات امتحانی</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>ریاضی هشتم</h3>
-<p>نمونه سوالات فصل‌های ریاضی</p>
-<button class="primary" onclick="selectQuiz('ریاضی')">انتخاب</button>
-</div>
-
-<div class="card">
-<h3>علوم هشتم</h3>
-<p>نمونه سوالات علوم تجربی</p>
-<button class="primary" onclick="selectQuiz('علوم')">انتخاب</button>
-</div>
-
-<div class="card">
-<h3>فارسی هشتم</h3>
-<p>سوالات درس‌های فارسی</p>
-<button class="primary" onclick="selectQuiz('فارسی')">انتخاب</button>
-</div>
-
-<div class="card">
-<h3>عربی هشتم</h3>
-<p>تمرین ترجمه و قواعد</p>
-<button class="primary" onclick="selectQuiz('عربی')">انتخاب</button>
-</div>
-
-</div>
-
-<div id="quizArea" class="card" style="margin-top:20px">
-<p>برای شروع، یکی از درس‌ها را انتخاب کن.</p>
-</div>
+<section id="homePage" class="page active">
+ <section class="card"><h2>به هشتم‌پلاس خوش آمدی! 🎓</h2><p>اینجا می‌توانی درس بخوانی، آزمون تمرینی بسازی، فلش‌کارت درست کنی و برای امتحانات آماده شوی.</p></section>
+ <h2 class="section-title">📚 درس‌های پایه هشتم</h2>
+ <div class="grid">
+  <div class="card subject">➗ ریاضی</div><div class="card subject">🔬 علوم تجربی</div><div class="card subject">📖 فارسی</div><div class="card subject">🕌 عربی</div>
+  <div class="card subject">🇬🇧 زبان انگلیسی</div><div class="card subject">🌍 مطالعات اجتماعی</div><div class="card subject">☀️ پیام‌های آسمان</div><div class="card subject">📗 قرآن</div>
+ </div>
+ <section class="card"><h2 class="section-title">🪜 راهنمای گام‌به‌گام</h2><p>برای یادگیری بهتر، مراحل زیر را دنبال کن:</p>
+  <ol><li>درس موردنظرت را انتخاب کن.</li><li>موضوعی را که می‌خواهی یاد بگیری مشخص کن.</li><li>مطالب را مطالعه کن.</li><li>با آزمون و فلش‌کارت تمرین کن.</li><li>نتیجه یادگیری خودت را بررسی کن.</li></ol>
+ </section>
 </section>
 
 <section id="libraryPage" class="page">
-<h2 class="section-title">📖 کتابخانه هشتم‌پلاس</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>کتاب‌های درسی</h3>
-<p>منابع پایه هشتم</p>
-</div>
-
-<div class="card">
-<h3>جزوه‌ها</h3>
-<p>جزوه‌های آموزشی و خلاصه درس‌ها</p>
-</div>
-
-<div class="card">
-<h3>نمونه امتحانات</h3>
-<p>سوالات تمرینی و امتحانی</p>
-</div>
-
-</div>
+ <section class="card"><h2 class="section-title">📚 کتابخانه هشتم‌پلاس</h2><p>به کتابخانه آموزشی پایه هشتم خوش آمدی.</p>
+  <input id="searchBox" placeholder="نام درس یا موضوع را جست‌وجو کن..."><button id="searchBtn" type="button">جست‌وجو</button><p id="searchResult"></p>
+ </section>
+ <section class="card"><h3>📖 منابع آموزشی</h3><p>منابع و کتاب‌های درسی به‌زودی در این قسمت قرار می‌گیرند.</p></section>
 </section>
 
-<section id="helperPage" class="page">
-<h2 class="section-title">🤖 دستیار آموزشی</h2>
-
-<div class="card">
-<p>سوال درسی خودت را بنویس.</p>
-
-<select id="helperSubject">
-<option>ریاضی</option>
-<option>علوم</option>
-<option>فارسی</option>
-<option>عربی</option>
-<option>مطالعات اجتماعی</option>
-<option>زبان انگلیسی</option>
-</select>
-
-<textarea id="helperQuestion"
-placeholder="سوالت را اینجا بنویس..."></textarea>
-
-<button class="primary" id="helperSendBtn">
-ارسال سوال
-</button>
-
-<div id="helperOutput"></div>
-</div>
+<section id="toolsPage" class="page">
+ <h2 class="section-title">🚀 ابزارهای آموزشی هشتم‌پلاس</h2>
+ <p class="color-note">هر ابزار صفحه اختصاصی خودش را دارد. برای ورود روی کارت آن بزن.</p>
+ <div class="grid tool-grid">
+  <button class="card tool tool-card" data-open="quizPage">📝<b>آزمون‌ساز هوشمند</b><small>ساخت آزمون از محدوده دلخواه</small></button>
+  <button class="card tool tool-card" data-open="pptPage">📊<b>پاورپوینت‌ساز</b><small>ساخت و دریافت فایل PPTX</small></button>
+  <button class="card tool tool-card" data-open="mindPage">🧠<b>ذهن‌نگاشت‌ساز</b><small>ساخت و ویرایش نقشه ذهنی</small></button>
+  <button class="card tool tool-card" data-open="flashPage">🃏<b>فلش‌کارت‌ساز</b><small>کارت سؤال و جواب و مرور</small></button>
+  <button class="card tool tool-card" data-open="summaryPage">📚<b>خلاصه‌ساز</b><small>خلاصه متن واردشده</small></button>
+  <button class="card tool tool-card" data-open="gamePage">🎮<b>بازی‌ساز آموزشی</b><small>تمرین و بازی انفرادی</small></button>
+  <button class="card tool tool-card" data-open="stepPage">🪜<b>گام‌به‌گام هوشمند</b><small>کتاب و دفتر</small></button>
+  <button class="card tool tool-card" data-open="helperPage">💡<b>دستیار آموزشی</b><small>راهنما و جست‌وجوی محتوای سایت</small></button>
+ </div>
 </section>
-
-<section id="summaryPage" class="page">
-<h2 class="section-title">📄 خلاصه‌ساز درس</h2>
-
-<div class="card">
-<textarea id="summaryInput"
-placeholder="متن درس را وارد کن..."></textarea>
-
-<button class="primary" id="summaryBtn">
-خلاصه‌سازی
-</button>
-
-<div id="summaryOutput"></div>
-</div>
-</section>
-
-<section id="flashPage" class="page">
-<h2 class="section-title">🗂️ فلش‌کارت</h2>
-
-<div class="card">
-<input id="flashQuestion" placeholder="سوال">
-<input id="flashAnswer" placeholder="پاسخ">
-
-<button class="primary" id="addFlashBtn">
-ساخت فلش‌کارت
-</button>
-
-<div id="flashCards"></div>
-</div>
-</section>
-
-<section id="mindPage" class="page">
-<h2 class="section-title">🧠 نقشه ذهنی</h2>
-
-<div class="card">
-<input id="mindTitle" placeholder="موضوع اصلی">
-
-<textarea id="mindItems"
-placeholder="هر شاخه را در یک خط بنویس..."></textarea>
-
-<button class="primary" id="mindCreateBtn">
-ساخت نقشه ذهنی
-</button>
-
-<div id="mindOutput"></div>
-</div>
-</section>
-
-<section id="pptPage" class="page">
-<h2 class="section-title">🎞️ پاورپوینت‌ساز</h2>
-
-<div class="card">
-<input id="pptTitle" placeholder="عنوان ارائه">
-
-<textarea id="pptContent"
-placeholder="متن اسلایدها را وارد کن؛ هر اسلاید در یک خط"></textarea>
-
-<button class="primary" id="pptCreateBtn">
-ساخت پیش‌نمایش
-</button>
-
-<div id="pptOutput"></div>
-</div>
-</section>
-
-<section id="profilePage" class="page">
-<h2 class="section-title">👤 حساب کاربری</h2>
-
-<div class="card">
-<div id="profileInfo">اطلاعات حساب نمایش داده می‌شود.</div>
-
-<button class="primary" id="logoutBtn">
-خروج از حساب
-</button>
-</div>
-</section>
-
 <section id="settingsPage" class="page">
-<h2 class="section-title">⚙️ تنظیمات</h2>
-
-<div class="card">
-<label>رنگ سایت</label>
-<select id="themeSelect">
-<option value="green">سبز</option>
-<option value="blue">آبی</option>
-<option value="purple">بنفش</option>
-</select>
-
-<button class="primary" id="saveSettingsBtn">
-ذخیره تنظیمات
-</button>
-</div>
+ <h2 class="section-title">🎨 شخصی‌سازی هشتم‌پلاس</h2>
+ <section class="card"><h3>🖼️ انتخاب رنگ پس‌زمینه</h3><p class="color-note">رنگ پس‌زمینه اصلی سایت را انتخاب کن.</p>
+  <div class="color-grid" id="backgroundColors">
+   <button class="color-option" data-color="#f3f8f4"><span class="color-circle" style="background:#f3f8f4"></span>سبز روشن</button>
+   <button class="color-option" data-color="#eaf2ff"><span class="color-circle" style="background:#eaf2ff"></span>آبی روشن</button>
+   <button class="color-option" data-color="#ffffff"><span class="color-circle" style="background:#ffffff"></span>سفید</button>
+   <button class="color-option" data-color="#171717"><span class="color-circle" style="background:#171717"></span>مشکی</button>
+   <button class="color-option" data-color="#f3e8ff"><span class="color-circle" style="background:#f3e8ff"></span>بنفش روشن</button>
+   <button class="color-option" data-color="#fff1e6"><span class="color-circle" style="background:#fff1e6"></span>نارنجی روشن</button>
+   <button class="color-option" data-color="#ffe4e6"><span class="color-circle" style="background:#ffe4e6"></span>صورتی روشن</button>
+   <button class="color-option" data-color="#ecfeff"><span class="color-circle" style="background:#ecfeff"></span>فیروزه‌ای روشن</button>
+  </div>
+ </section>
+ <section class="card"><h3>🔘 انتخاب رنگ دکمه‌ها</h3><p class="color-note">رنگ دکمه‌ها و بخش‌های اصلی سایت را انتخاب کن.</p>
+  <div class="color-grid" id="buttonColors">
+   <button class="color-option" data-color="#168452"><span class="color-circle" style="background:#168452"></span>سبز</button>
+   <button class="color-option" data-color="#2563eb"><span class="color-circle" style="background:#2563eb"></span>آبی</button>
+   <button class="color-option" data-color="#9333ea"><span class="color-circle" style="background:#9333ea"></span>بنفش</button>
+   <button class="color-option" data-color="#dc2626"><span class="color-circle" style="background:#dc2626"></span>قرمز</button>
+   <button class="color-option" data-color="#ea580c"><span class="color-circle" style="background:#ea580c"></span>نارنجی</button>
+   <button class="color-option" data-color="#0891b2"><span class="color-circle" style="background:#0891b2"></span>فیروزه‌ای</button>
+   <button class="color-option" data-color="#171717"><span class="color-circle" style="background:#171717"></span>مشکی</button>
+   <button class="color-option" data-color="#db2777"><span class="color-circle" style="background:#db2777"></span>صورتی</button>
+  </div>
+ </section>
+ <section class="card"><h3>👀 پیش‌نمایش</h3><p>نمونه دکمه با رنگ انتخابی تو:</p><button type="button">دکمه نمونه هشتم‌پلاس</button>
+  <p class="color-note">انتخاب‌ها به‌صورت خودکار روی همین دستگاه ذخیره می‌شوند.</p><button id="resetColorsBtn" type="button">🔄 بازگشت به رنگ پیش‌فرض</button><p id="colorStatus" class="color-note" aria-live="polite"></p>
+ </section>
 </section>
 
-<section id="aboutPage" class="page">
-<h2 class="section-title">درباره هشتم‌پلاس</h2>
-
-<div class="card">
-<p>
-هشتم‌پلاس یک فضای آموزشی برای دانش‌آموزان پایه هشتم است.
-هدف آن کمک به یادگیری بهتر، تمرین و دسترسی آسان به منابع آموزشی است.
-</p>
-</div>
-</section>
-</section>
-<script>
-"use strict";
-
-function showPage(pageId) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  const page = document.getElementById(pageId);
-
-  if (page) {
-    page.classList.add("active");
-    window.scrollTo({top: 0, behavior: "smooth"});
-  }
-}
-
-function getElement(id) {
-  return document.getElementById(id);
-}
-
-function showMessage(id, message) {
-  const element = getElement(id);
-  if (element) element.textContent = message;
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-}
-
-/* انتخاب درس امتحان */
-function selectQuiz(subject) {
-  showMessage("quizArea",
-    "درس انتخاب‌شده: " + subject +
-    " | بانک سوالات این درس هنوز باید اضافه شود."
-  );
-}
-
-/* خلاصه‌ساز ساده */
-getElement("summaryBtn")?.addEventListener("click", () => {
-  const text = getElement("summaryInput").value.trim();
-
-  if (!text) {
-    showMessage("summaryOutput", "ابتدا متن درس را وارد کن.");
-    return;
-  }
-
-  const sentences = text.split(/[.!؟?\n]+/)
-    .map(item => item.trim())
-    .filter(Boolean);
-
-  const summary = sentences.slice(0, 5).join("، ");
-
-  getElement("summaryOutput").textContent =
-    "خلاصه متن:\n" + summary;
-});
-
-/* ساخت فلش کارت */
-getElement("addFlashBtn")?.addEventListener("click", () => {
-  const question = getElement("flashQuestion").value.trim();
-  const answer = getElement("flashAnswer").value.trim();
-
-  if (!question || !answer) {
-    showMessage("flashCards", "سوال و پاسخ را وارد کن.");
-    return;
-  }
-
-  const card = document.createElement("div");
-  card.className = "card";
-
-  const q = document.createElement("h3");
-  q.textContent = question;
-
-  const a = document.createElement("p");
-  a.textContent = answer;
-  a.hidden = true;
-
-  const button = document.createElement("button");
-  button.className = "secondary";
-  button.textContent = "نمایش پاسخ";
-
-  button.addEventListener("click", () => {
-    a.hidden = !a.hidden;
-    button.textContent = a.hidden
-      ? "نمایش پاسخ"
-      : "پنهان کردن پاسخ";
-  });
-
-  card.append(q, a, button);
-  getElement("flashCards").appendChild(card);
-
-  getElement("flashQuestion").value = "";
-  getElement("flashAnswer").value = "";
-});
-
-/* نقشه ذهنی */
-getElement("mindCreateBtn")?.addEventListener("click", () => {
-  const title = getElement("mindTitle").value.trim();
-  const items = getElement("mindItems").value
-    .split("\n")
-    .map(x => x.trim())
-    .filter(Boolean);
-
-  if (!title || !items.length) {
-    showMessage("mindOutput", "عنوان و شاخه‌ها را وارد کن.");
-    return;
-  }
-
-  const output = getElement("mindOutput");
-  output.replaceChildren();
-
-  const heading = document.createElement("h3");
-  heading.textContent = title;
-  output.appendChild(heading);
-
-  items.forEach(item => {
-    const branch = document.createElement("div");
-    branch.className = "card";
-    branch.style.margin = "10px";
-    branch.textContent = "↳ " + item;
-    output.appendChild(branch);
-  });
-});
-
-/* پیش‌نمایش پاورپوینت */
-getElement("pptCreateBtn")?.addEventListener("click", () => {
-  const title = getElement("pptTitle").value.trim();
-  const lines = getElement("pptContent").value
-    .split("\n")
-    .map(x => x.trim())
-    .filter(Boolean);
-
-  if (!title || !lines.length) {
-    showMessage("pptOutput", "عنوان و متن اسلایدها را وارد کن.");
-    return;
-  }
-
-  const output = getElement("pptOutput");
-  output.replaceChildren();
-
-  lines.forEach((line, index) => {
-    const slide = document.createElement("div");
-    slide.className = "card";
-    slide.style.margin = "12px 0";
-
-    const heading = document.createElement("h3");
-    heading.textContent = index === 0
-      ? title
-      : "اسلاید " + (index + 1);
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = line;
-
-    slide.append(heading, paragraph);
-    output.appendChild(slide);
-  });
-});
-
-/* دستیار آموزشی - بدون اتصال به هوش مصنوعی */
-getElement("helperSendBtn")?.addEventListener("click", () => {
-  const question = getElement("helperQuestion").value.trim();
-  const subject = getElement("helperSubject").value;
-
-  if (!question) {
-    showMessage("helperOutput", "سوالت را بنویس.");
-    return;
-  }
-
-  showMessage(
-    "helperOutput",
-    "سوال درس " + subject +
-    " ثبت شد. برای دریافت پاسخ هوشمند، باید سرویس هوش مصنوعی متصل شود."
-  );
-});
-
-/* تنظیمات رنگ */
-getElement("saveSettingsBtn")?.addEventListener("click", () => {
-  const theme = getElement("themeSelect").value;
-
-  const colors = {
-    green: "#167447",
-    blue: "#2463a5",
-    purple: "#7046a8"
-  };
-
-  document.documentElement.style.setProperty(
-    "--green", colors[theme] || colors.green
-  );
-
-  showMessage("profileInfo", "تنظیمات رنگ اعمال شد.");
-});
-
-/* نمایش صفحه آغازین */
-showPage("loginPage");
-                                             </script><script type="module">
-import {
-  initializeApp,
-  getApps
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithRedirect,
-  getRedirectResult,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
-  getFirestore
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-import {
-  getStorage
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-
-/* تنظیمات واقعی پروژه Firebase */
-const firebaseConfig = {
-  apiKey: "API_KEY_REAL",
-  authDomain: "hashtom-plus-c8d4a.firebaseapp.com",
-  projectId: "hashtom-plus-c8d4a",
-  storageBucket: "hashtom-plus-c8d4a.firebasestorage.app",
-  messagingSenderId: "SENDER_ID_REAL",
-  appId: "APP_ID_REAL"
-};
-
-const app = getApps().length
-  ? getApps()[0]
-  : initializeApp(firebaseConfig);
-
-const auth = getAuth(app);
-const db = getFirestore(app);
-const storage = getStorage(app);
-
-const provider = new GoogleAuthProvider();
-
-provider.setCustomParameters({
-  prompt: "select_account"
-});
-
-const googleBtn = document.getElementById("googleLoginBtn");
-const enterBtn = document.getElementById("enterSiteBtn");
-const statusBox = document.getElementById("loginStatus");
-
-let currentUser = null;
-
-function status(message) {
-  if (statusBox) statusBox.textContent = message;
-}
-
-/* شروع ورود */
-googleBtn?.addEventListener("click", async () => {
-  try {
-    googleBtn.disabled = true;
-    status("در حال انتقال به گوگل...");
-
-    await signInWithRedirect(auth, provider);
-
-  } catch (error) {
-    googleBtn.disabled = false;
-    status("خطا: " + error.code);
-    console.error(error);
-  }
-});
-
-/* دریافت نتیجه ورود */
-getRedirectResult(auth).catch(error => {
-  status("خطای ورود: " + error.code);
-  console.error(error);
-});
-
-/* بررسی وضعیت حساب */
-onAuthStateChanged(auth, user => {
-  currentUser = user;
-
-  if (user) {
-    status("ورود موفق: " + user.email);
-
-    if (googleBtn) googleBtn.hidden = true;
-    if (enterBtn) enterBtn.hidden = false;
-
-    const profile = document.getElementById("profileInfo");
-
-    if (profile) {
-      profile.textContent =
-        "نام: " + (user.displayName || "کاربر") +
-        " | ایمیل: " + user.email;
-    }
-
-  } else {
-    if (googleBtn) {
-      googleBtn.hidden = false;
-      googleBtn.disabled = false;
-    }
-
-    if (enterBtn) enterBtn.hidden = true;
-
-    status("برای ورود، حساب گوگل را انتخاب کن.");
-  }
-});
-
-/* ورود به سایت بعد از انتخاب حساب */
-enterBtn?.addEventListener("click", () => {
-  if (!currentUser) {
-    status("ابتدا وارد حساب گوگل شو.");
-    return;
-  }
-
-  window.showPage("homePage");
-});
-
-/* خروج از حساب */
-document.getElementById("logoutBtn")
-  ?.addEventListener("click", async () => {
-    try {
-      await signOut(auth);
-      window.showPage("loginPage");
-      status("از حساب خارج شدی.");
-    } catch (error) {
-      status("خطای خروج: " + error.code);
-    }
-  });
-
-/* دسترسی بخش‌های دیگر سایت */
-window.hpFirebase = {
-  app,
-  auth,
-  db,
-  storage,
-  currentUser: () => currentUser
-};
-
- </script><footer>
-  <p>هشتم‌پلاس | همراه یادگیری پایه هشتم</p>
-  <p>تمام حقوق محفوظ است.</p>
-  <p>نسخه ۲.۰</p>
-</footer>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const pages = document.querySelectorAll(".page");
-
-  if (!document.querySelector(".page.active")) {
-    document.getElementById("loginPage")?.classList.add("active");
-  }
-
-  document.querySelectorAll("nav button").forEach(button => {
-    button.addEventListener("click", () => {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-    });
-  });
-});
-</script>
-
-</main>
-</body>
-</html>
+<section id="quizPage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">📝 آزمون‌ساز هوشمند</h2><div class="card"><label>درس</label><select id="quizSubject"><option>علوم</option><option>ریاضی</option><option>فارسی</option><option>عربی</option><option>زبان انگلیسی</option><option>مطالعات اجتماعی</option><option>پیام‌های آسمان</option><option>قرآن</option><option>تفکر و سبک زندگی</option><option>کار و فناوری</option></select><label>محدوده آزمون</label><select id="quizRange"><option>فقط یک درس</option><option>از درس چند تا چند</option><option>فقط یک فصل</option><option>از فصل چند تا چند</option><option>کل کتاب</option></select><div class="grid"><div><label>از شماره</label><input id="quizFrom" type="number" min="1" value="1"></div><div><label>تا شماره</label><input id="quizTo" type="number" min="1" value="1"></div></div><label>نوع سؤال</label><div class="check-row"><label><input type="checkbox" class="qtype" value="چهارگزینه‌ای" checked> چهارگزینه‌ای</label><label><input type="checkbox" class="qtype" value="تشریحی"> تشریحی</label><label><input type="checkbox" class="qtype" value="کوتاه‌پاسخ"> کوتاه‌پاسخ</label><label><input type="checkbox" class="qtype" value="جای‌خالی"> جای‌خالی</label></div><div class="grid"><div><label>تعداد سؤال</label><input id="quizCount" type="number" min="1" max="50" value="15"></div><div><label>سطح دشواری</label><select id="quizLevel"><option>آسان</option><option selected>متوسط</option><option>سخت</option></select></div></div><label><input type="checkbox" id="quizTimer"> آزمون زمان‌دار باشد</label><label>توضیحات دلخواه</label><textarea id="quizNotes" placeholder="مثلاً سؤال‌ها فقط از متن کتاب باشند..."></textarea><button id="quizCreate">بررسی و ساخت آزمون</button><p id="quizStatus" class="notice">بانک سؤال معتبر هنوز به سایت متصل نشده؛ این فرم تنظیمات آزمون را آماده می‌کند و سؤال ساختگی تولید نمی‌کند.</p></div></section>
+<section id="pptPage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">📊 پاورپوینت‌ساز</h2><div class="card"><label>عنوان ارائه</label><input id="pptTitle" placeholder="موضوع پاورپوینت..."><label>سبک</label><select id="pptStyle"><option>آموزشی و جذاب</option><option>کاملاً درسی و رسمی</option><option>فانتزی و سرگرم‌کننده</option><option>ترکیبی با شوخی ملایم</option></select><label>رنگ</label><select id="pptColor"><option>سبز و سفید</option><option>آبی و سفید</option><option>بنفش و صورتی</option><option>رنگ‌های شاد</option></select><label>متن اسلایدها (هر اسلاید را با خط جدا کن)</label><textarea id="pptContent" rows="7" placeholder="عنوان اسلاید اول
+متن اسلاید اول
+---
+عنوان اسلاید دوم
+متن اسلاید دوم"></textarea><div class="grid"><button id="pptAdd">افزودن اسلاید خالی</button><button id="pptExport">دریافت فایل PPTX</button></div><p id="pptStatus" class="notice">می‌توانی هر تعداد اسلاید وارد کنی. ویرایش محتوای هر اسلاید از همین کادر انجام می‌شود.</p></div></section>
+<section id="mindPage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">🧠 ذهن‌نگاشت‌ساز</h2><div class="card"><label>موضوع مرکزی</label><input id="mindTitle" placeholder="موضوع اصلی"><label>شاخه‌ها (هر شاخه در یک خط)</label><textarea id="mindBranches" rows="7" placeholder="شاخه اول
+زیرموضوع اول
+شاخه دوم"></textarea><button id="mindPreview">نمایش ذهن‌نگاشت</button><button id="mindDownload">دریافت تصویر PNG</button><div id="mindCanvas" class="mind-canvas"></div><p class="notice">برای تغییر نقشه، متن شاخه‌ها را ویرایش و دوباره نمایش بده.</p></div></section>
+<section id="flashPage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">🃏 فلش‌کارت‌ساز</h2><div class="card"><label>درس / فصل</label><input id="flashCategory" placeholder="مثلاً علوم - فصل اول"><label>سؤال</label><textarea id="flashQ"></textarea><label>پاسخ</label><textarea id="flashA"></textarea><button id="flashSave">ذخیره کارت</button><div class="flash-card" id="flashDisplay">هنوز کارتی نساخته‌ای.</div><div class="grid"><button id="flashShow">نمایش پاسخ</button><button id="flashNext">کارت بعدی</button></div><p id="flashStats" class="notice"></p></div></section>
+<section id="summaryPage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">📚 خلاصه‌ساز</h2><div class="card"><label>متن درس را وارد کن</label><textarea id="summaryInput" rows="9" placeholder="متن خوانا را اینجا وارد کن..."></textarea><label>نوع خلاصه</label><select id="summaryMode"><option>خلاصه سریع</option><option>خلاصه کامل</option><option>شب امتحان</option><option>نکات کلیدی و تعاریف</option></select><label>سطح</label><select id="summaryLevel"><option>ساده</option><option selected>دانش‌آموزی</option><option>کامل و دقیق</option></select><button id="summaryMake">تهیه خلاصه از متن</button><div id="summaryOutput" class="card result-box" hidden></div><p class="notice">این نسخه فقط متن واردشده را پردازش می‌کند؛ فایل PDF و عکس تا زمان افزودن پردازشگر معتبر، خودکار خوانده نمی‌شوند.</p></div></section>
+<section id="gamePage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">🎮 بازی‌ساز آموزشی</h2><div class="card"><label>موضوع</label><i
