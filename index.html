@@ -66,6 +66,7 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
   <h2>🔐 ورود به حساب کاربری</h2>
   <p>برای استفاده از امکانات هشتم‌پلاس، ابتدا با حساب گوگل خود وارد شو.</p>
   <button id="loginBtn" type="button">ورود با حساب گوگل</button>
+  <button id="enterSiteBtn" type="button" hidden>ورود به سایت هشتم‌پلاس</button>
   <p id="statusMessage" aria-live="polite">در حال بررسی وضعیت ورود...</p>
  </div>
 </section>
@@ -109,8 +110,7 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
  <h2 class="section-title">🚀 ابزارهای آموزشی هشتم‌پلاس</h2>
  <p class="color-note">هر ابزار صفحه اختصاصی خودش را دارد. برای ورود روی کارت آن بزن.</p>
  <div class="grid tool-grid">
-  <button class="card tool tool-card" data-open="quizPage">📝<b>آزمون‌ساز هوشمند</b><small>ساخت آزمون از محدوده دلخواه</small></button>
-  <button class="card tool tool-card" data-open="pptPage">📊<b>پاورپوینت‌ساز</b><small>ساخت و دریافت فایل PPTX</small></button>
+  <button class="card tool tool-card" data-open="quizPage">📝<b>آزمون‌ساز هوشمند</b><small>ساخت آزمون از محدوده دلخواه</small></button>  <button class="card tool tool-card" data-open="pptPage">📊<b>پاورپوینت‌ساز</b><small>ساخت و دریافت فایل PPTX</small></button>
   <button class="card tool tool-card" data-open="mindPage">🧠<b>ذهن‌نگاشت‌ساز</b><small>ساخت و ویرایش نقشه ذهنی</small></button>
   <button class="card tool tool-card" data-open="flashPage">🃏<b>فلش‌کارت‌ساز</b><small>کارت سؤال و جواب و مرور</small></button>
   <button class="card tool tool-card" data-open="summaryPage">📚<b>خلاصه‌ساز</b><small>خلاصه متن واردشده</small></button>
@@ -119,9 +119,12 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
   <button class="card tool tool-card" data-open="helperPage">💡<b>دستیار آموزشی</b><small>راهنما و جست‌وجوی محتوای سایت</small></button>
  </div>
 </section>
+
 <section id="settingsPage" class="page">
  <h2 class="section-title">🎨 شخصی‌سازی هشتم‌پلاس</h2>
- <section class="card"><h3>🖼️ انتخاب رنگ پس‌زمینه</h3><p class="color-note">رنگ پس‌زمینه اصلی سایت را انتخاب کن.</p>
+ <section class="card">
+  <h3>🖼️ انتخاب رنگ پس‌زمینه</h3>
+  <p class="color-note">رنگ پس‌زمینه اصلی سایت را انتخاب کن.</p>
   <div class="color-grid" id="backgroundColors">
    <button class="color-option" data-color="#f3f8f4"><span class="color-circle" style="background:#f3f8f4"></span>سبز روشن</button>
    <button class="color-option" data-color="#eaf2ff"><span class="color-circle" style="background:#eaf2ff"></span>آبی روشن</button>
@@ -133,8 +136,11 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
    <button class="color-option" data-color="#ecfeff"><span class="color-circle" style="background:#ecfeff"></span>فیروزه‌ای روشن</button>
   </div>
  </section>
- <section class="card"><h3>🔘 انتخاب رنگ دکمه‌ها</h3><p class="color-note">رنگ دکمه‌ها و بخش‌های اصلی سایت را انتخاب کن.</p>
-   <div class="color-grid" id="buttonColors">
+
+ <section class="card">
+  <h3>🔘 انتخاب رنگ دکمه‌ها</h3>
+  <p class="color-note">رنگ دکمه‌ها و بخش‌های اصلی سایت را انتخاب کن.</p>
+  <div class="color-grid" id="buttonColors">
    <button class="color-option" data-color="#168452"><span class="color-circle" style="background:#168452"></span>سبز</button>
    <button class="color-option" data-color="#2563eb"><span class="color-circle" style="background:#2563eb"></span>آبی</button>
    <button class="color-option" data-color="#9333ea"><span class="color-circle" style="background:#9333ea"></span>بنفش</button>
@@ -145,204 +151,963 @@ footer{background:var(--header);color:white;text-align:center;padding:20px;margi
    <button class="color-option" data-color="#db2777"><span class="color-circle" style="background:#db2777"></span>صورتی</button>
   </div>
  </section>
- <section class="card"><h3>👀 پیش‌نمایش</h3><p>نمونه دکمه با رنگ انتخابی تو:</p><button type="button">دکمه نمونه هشتم‌پلاس</button>
-  <p class="color-note">انتخاب‌ها به‌صورت خودکار روی همین دستگاه ذخیره می‌شوند.</p><button id="resetColorsBtn" type="button">🔄 بازگشت به رنگ پیش‌فرض</button><p id="colorStatus" class="color-note" aria-live="polite"></p>
+
+ <section class="card">
+  <h3>👀 پیش‌نمایش</h3>
+  <p>نمونه دکمه با رنگ انتخابی تو:</p>
+  <button type="button">دکمه نمونه هشتم‌پلاس</button>
+  <p class="color-note">انتخاب‌ها به‌صورت خودکار روی همین دستگاه ذخیره می‌شوند.</p>
+  <button id="resetColorsBtn" type="button">🔄 بازگشت به رنگ پیش‌فرض</button>
+  <p id="colorStatus" class="color-note" aria-live="polite"></p>
  </section>
 </section>
 
-<section id="quizPage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">📝 آزمون‌ساز هوشمند</h2><div class="card"><label>درس</label><select id="quizSubject"><option>علوم</option><option>ریاضی</option><option>فارسی</option><option>عربی</option><option>زبان انگلیسی</option><option>مطالعات اجتماعی</option><option>پیام‌های آسمان</option><option>قرآن</option><option>تفکر و سبک زندگی</option><option>کار و فناوری</option></select><label>محدوده آزمون</label><select id="quizRange"><option>فقط یک درس</option><option>از درس چند تا چند</option><option>فقط یک فصل</option><option>از فصل چند تا چند</option><option>کل کتاب</option></select><div class="grid"><div><label>از شماره</label><input id="quizFrom" type="number" min="1" value="1"></div><div><label>تا شماره</label><input id="quizTo" type="number" min="1" value="1"></div></div><label>نوع سؤال</label><div class="check-row"><label><input type="checkbox" class="qtype" value="چهارگزینه‌ای" checked> چهارگزینه‌ای</label><label><input type="checkbox" class="qtype" value="تشریحی"> تشریحی</label><label><input type="checkbox" class="qtype" value="کوتاه‌پاسخ"> کوتاه‌پاسخ</label><label><input type="checkbox" class="qtype" value="جای‌خالی"> جای‌خالی</label></div><div class="grid"><div><label>تعداد سؤال</label><input id="quizCount" type="number" min="1" max="50" value="15"></div><div><label>سطح دشواری</label><select id="quizLevel"><option>آسان</option><option selected>متوسط</option><option>سخت</option></select></div></div><label><input type="checkbox" id="quizTimer"> آزمون زمان‌دار باشد</label><label>توضیحات دلخواه</label><textarea id="quizNotes" placeholder="مثلاً سؤال‌ها فقط از متن کتاب باشند..."></textarea><button id="quizCreate">بررسی و ساخت آزمون</button><p id="quizStatus" class="notice">بانک سؤال معتبر هنوز به سایت متصل نشده؛ این فرم تنظیمات آزمون را آماده می‌کند و سؤال ساختگی تولید نمی‌کند.</p></div></section>
-<section id="pptPage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">📊 پاورپوینت‌ساز</h2><div class="card"><label>عنوان ارائه</label><input id="pptTitle" placeholder="موضوع پاورپوینت..."><label>سبک</label><select id="pptStyle"><option>آموزشی و جذاب</option><option>کاملاً درسی و رسمی</option><option>فانتزی و سرگرم‌کننده</option><option>ترکیبی با شوخی ملایم</option></select><label>رنگ</label><select id="pptColor"><option>سبز و سفید</option><option>آبی و سفید</option><option>بنفش و صورتی</option><option>رنگ‌های شاد</option></select><label>متن اسلایدها (هر اسلاید را با خط جدا کن)</label><textarea id="pptContent" rows="7" placeholder="عنوان اسلاید اول
+<section id="quizPage" class="page">
+ <button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button>
+ <h2 class="section-title">📝 آزمون‌ساز هوشمند</h2>
+ <div class="card">
+  <label>درس</label>
+  <select id="quizSubject">
+   <option>علوم</option><option>ریاضی</option><option>فارسی</option>
+   <option>عربی</option><option>زبان انگلیسی</option>
+   <option>مطالعات اجتماعی</option><option>پیام‌های آسمان</option>
+   <option>قرآن</option><option>تفکر و سبک زندگی</option><option>کار و فناوری</option>
+  </select>
+  <label>محدوده آزمون</label>
+  <select id="quizRange">
+   <option>فقط یک درس</option><option>از درس چند تا چند</option>
+   <option>فقط یک فصل</option><option>از فصل چند تا چند</option><option>کل کتاب</option>
+  </select>
+  <div class="grid">
+   <div><label>از شماره</label><input id="quizFrom" type="number" min="1" value="1"></div>
+   <div><label>تا شماره</label><input id="quizTo" type="number" min="1" value="1"></div>
+  </div>
+  <label>نوع سؤال</label>
+  <div class="check-row">
+   <label><input type="checkbox" class="qtype" value="چهارگزینه‌ای" checked> چهارگزینه‌ای</label>
+   <label><input type="checkbox" class="qtype" value="تشریحی"> تشریحی</label>
+   <label><input type="checkbox" class="qtype" value="کوتاه‌پاسخ"> کوتاه‌پاسخ</label>
+   <label><input type="checkbox" class="qtype" value="جای‌خالی"> جای‌خالی</label>
+  </div>
+  <div class="grid">
+   <div><label>تعداد سؤال</label><input id="quizCount" type="number" min="1" max="50" value="15"></div>
+   <div><label>سطح دشواری</label><select id="quizLevel"><option>آسان</option><option selected>متوسط</option><option>سخت</option></select></div>
+  </div>
+  <label><input type="checkbox" id="quizTimer"> آزمون زمان‌دار باشد</label>
+  <label>توضیحات دلخواه</label>
+  <textarea id="quizNotes" placeholder="مثلاً سؤال‌ها فقط از متن کتاب باشند..."></textarea>
+  <button id="quizCreate">بررسی و ساخت آزمون</button>
+  <p id="quizStatus" class="notice">بانک سؤال معتبر هنوز به سایت متصل نشده؛ این فرم تنظیمات آزمون را آماده می‌کند و سؤال ساختگی تولید نمی‌کند.</p>
+ </div>
+</section>
+
+<section id="pptPage" class="page">
+ <button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button>
+ <h2 class="section-title">📊 پاورپوینت‌ساز</h2>
+ <div class="card">
+  <label>عنوان ارائه</label>
+  <input id="pptTitle" placeholder="موضوع پاورپوینت...">
+  <label>سبک</label>
+  <select id="pptStyle">
+   <option>آموزشی و جذاب</option><option>کاملاً درسی و رسمی</option>
+   <option>فانتزی و سرگرم‌کننده</option><option>ترکیبی با شوخی ملایم</option>
+  </select>
+  <label>رنگ</label>
+  <select id="pptColor">
+   <option>سبز و سفید</option><option>آبی و سفید</option>
+   <option>بنفش و صورتی</option><option>رنگ‌های شاد</option>
+  </select>
+  <label>متن اسلایدها (هر اسلاید را با خط جدا کن)</label>
+  <textarea id="pptContent" rows="7" placeholder="عنوان اسلاید اول
 متن اسلاید اول
 ---
 عنوان اسلاید دوم
-متن اسلاید دوم"></textarea><div class="grid"><button id="pptAdd">افزودن اسلاید خالی</button><button id="pptExport">دریافت فایل PPTX</button></div><p id="pptStatus" class="notice">می‌توانی هر تعداد اسلاید وارد کنی. ویرایش محتوای هر اسلاید از همین کادر انجام می‌شود.</p></div></section>
-<section id="mindPage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">🧠 ذهن‌نگاشت‌ساز</h2><div class="card"><label>موضوع مرکزی</label><input id="mindTitle" placeholder="موضوع اصلی"><label>شاخه‌ها (هر شاخه در یک خط)</label><textarea id="mindBranches" rows="7" placeholder="شاخه اول
+متن اسلاید دوم"></textarea>
+  <div class="grid">
+   <button id="pptAdd">افزودن اسلاید خالی</button>
+   <button id="pptExport">دریافت فایل PPTX</button>
+  </div>
+  <p id="pptStatus" class="notice">می‌توانی هر تعداد اسلاید وارد کنی. ویرایش محتوای هر اسلاید از همین کادر انجام می‌شود.</p>
+ </div>
+</section>
+
+<section id="mindPage" class="page">
+ <button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button>
+ <h2 class="section-title">🧠 ذهن‌نگاشت‌ساز</h2>
+ <div class="card">
+  <label>موضوع مرکزی</label>
+  <input id="mindTitle" placeholder="موضوع اصلی">
+  <label>شاخه‌ها (هر شاخه در یک خط)</label>
+  <textarea id="mindBranches" rows="7" placeholder="شاخه اول
 زیرموضوع اول
-شاخه دوم"></textarea><button id="mindPreview">نمایش ذهن‌نگاشت</button><button id="mindDownload">دریافت تصویر PNG</button><div id="mindCanvas" class="mind-canvas"></div><p class="notice">برای تغییر نقشه، متن شاخه‌ها را ویرایش و دوباره نمایش بده.</p></div></section>
-<section id="flashPage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">🃏 فلش‌کارت‌ساز</h2><div class="card"><label>درس / فصل</label><input id="flashCategory" placeholder="مثلاً علوم - فصل اول"><label>سؤال</label><textarea id="flashQ"></textarea><label>پاسخ</label><textarea id="flashA"></textarea><button id="flashSave">ذخیره کارت</button><div class="flash-card" id="flashDisplay">هنوز کارتی نساخته‌ای.</div><div class="grid"><button id="flashShow">نمایش پاسخ</button><button id="flashNext">کارت بعدی</button></div><p id="flashStats" class="notice"></p></div></section>
-<section id="summaryPage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">📚 خلاصه‌ساز</h2><div class="card"><label>متن درس را وارد کن</label><textarea id="summaryInput" rows="9" placeholder="متن خوانا را اینجا وارد کن..."></textarea><label>نوع خلاصه</label><select id="summaryMode"><option>خلاصه سریع</option><option>خلاصه کامل</option><option>شب امتحان</option><option>نکات کلیدی و تعاریف</option></select><label>سطح</label><select id="summaryLevel"><option>ساده</option><option selected>دانش‌آموزی</option><option>کامل و دقیق</option></select><button id="summaryMake">تهیه خلاصه از متن</button><div id="summaryOutput" class="card result-box" hidden></div><p class="notice">این نسخه فقط متن واردشده را پردازش می‌کند؛ فایل PDF و عکس تا زمان افزودن پردازشگر معتبر، خودکار خوانده نمی‌شوند.</p></div></section>
-<section id="gamePage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">🎮 بازی‌ساز آموزشی</h2><div class="card"><label>موضوع</label><input id="gameTopic" placeholder="مثلاً واژگان زبان هشتم"><label>نوع بازی</label><select id="gameType"><option>مسابقه اطلاعات درسی</option><option>جای خالی</option><option>جورکردن سؤال و جواب</option><option>پازل و معما</option></select><label>سطح دشواری</label><select id="gameLevel"><option>آسان</option><option selected>متوسط</option><option>سخت</option></select><button id="gameStart">شروع بازی تمرینی</button><p id="gameStatus" class="notice">برای بازی واقعی باید بانک سؤال معتبر اضافه شود؛ این بخش فعلاً تنظیمات بازی را نگه می‌دارد.</p></div></section>
-<section id="stepPage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">🪜 گام‌به‌گام هوشمند</h2><div class="card"><h3>📘 گام‌به‌گام کتاب</h3><p>کتاب، درس، فصل، صفحه و شماره تمرین را انتخاب کن. فایل‌های منتشرشده در این قسمت نمایش داده می‌شوند.</p>
-<div id="stepAdminPanel" hidden class="step-admin"><h3>🔐 پنل مدیریت PDF</h3><input id="stepAdminTitle" placeholder="عنوان فایل PDF"><select id="stepAdminSubject"><option value="ریاضی">ریاضی</option><option value="علوم">علوم</option><option value="فارسی">فارسی</option><option value="عربی">عربی</option><option value="زبان انگلیسی">زبان انگلیسی</option><option value="مطالعات اجتماعی">مطالعات اجتماعی</option><option value="پیام‌های آسمان">پیام‌های آسمان</option><option value="قرآن">قرآن</option><option value="کار و فناوری">کار و فناوری</option></select><input id="stepAdminChapter" placeholder="نام یا شماره فصل"><input id="stepAdminPage" placeholder="شماره صفحه یا توضیحات"><input id="stepAdminFile" type="file" accept="application/pdf,.pdf"><button id="stepAdminUpload" type="button">بارگذاری و انتشار PDF</button><p id="stepAdminStatus" class="notice" aria-live="polite"></p></div>
-<h3>📚 فایل‌های منتشرشده</h3><select id="stepFilterSubject"><option value="">همه درس‌ها</option><option>ریاضی</option><option>علوم</option><option>فارسی</option><option>عربی</option><option>زبان انگلیسی</option><option>مطالعات اجتماعی</option><option>پیام‌های آسمان</option><option>قرآن</option><option>کار و فناوری</option></select><input id="stepFilterChapter" placeholder="جست‌وجوی فصل"><div id="stepFilesList" aria-live="polite">در حال آماده‌سازی...</div>
-<hr><h3>✍️ گام‌به‌گام دفتر</h3><textarea id="stepQuestion" placeholder="سؤال را تایپ کن..."></textarea><button id="stepSend">بررسی سؤال</button><p id="stepStatus" class="notice">حل هوشمند و تشخیص عکس به سرویس پردازش معتبر نیاز دارد؛ در این نسخه پاسخ ساختگی نمایش داده نمی‌شود.</p></div></section>
-<section id="helperPage" class="page"><button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">💡 دستیار آموزشی هشتم‌پلاس</h2><div class="card"><p>راهنمای بخش‌های سایت و جست‌وجو در محتوای آموزشی ثبت‌شده.</p><input id="helperSearch" placeholder="مثلاً آزمون‌ساز کجاست؟"><button id="helperAsk">جست‌وجو</button><p id="helperResult" class="notice"></p></div></section>
-<section id="messengerPage" class="page"><h2 class="section-title">💬 پیام‌رسان هشتم‌پلاس</h2><div class="card"><p>گفت‌وگوی خصوصی، پیام متنی، صوتی و تصویر در طرح نهایی پیش‌بینی شده است.</p><label>نام کاربری گیرنده</label><input id="messageTo" placeholder="نام کاربری"><div id="messageList" class="message-list"></div><form id="messageForm"><textarea id="messageText" placeholder="پیامت را بنویس..."></textarea><button>ارسال در پیش‌نمایش همین دستگاه</button></form><p class="notice">توجه: پیام‌ها در این نسخه فقط روی همین دستگاه ذخیره می‌شوند و به کاربر دیگری ارسال نمی‌شوند. ارسال واقعی، جست‌وجوی اعضا، صوت/تصویر و امنیت گفتگو به Firestore و Storage و قوانین دسترسی امن نیاز دارد.</p></div></section>
-<section id="forumPage" class="page"><h2 class="section-title">👥 انجمن دانش‌آموزان</h2><div class="card"><textarea id="forumPost" placeholder="موضوع درسی یا پرسشت را بنویس..."></textarea><button id="forumSend">ثبت پیش‌نمایش مطلب</button><div id="forumList"></div><p class="notice">مطالب این پیش‌نمایش فقط در مرورگر خودت نگهداری می‌شوند؛ انتشار عمومی و گزارش‌دهی به پایگاه داده و نظارت مدیر نیاز دارد.</p></div></section>
-<section id="profilePage" class="page"><h2 class="section-title">👤 پروفایل و شخصی‌سازی</h2><div class="card"><label>نام نمایشی</label><input id="profileName" placeholder="نام نمایشی"><label>نام کاربری</label><input id="profileUsername" placeholder="نام کاربری دلخواه"><label>درباره من</label><textarea id="profileAbout" placeholder="چند خط درباره علایق درسی‌ات..."></textarea><label>درس‌های مورد علاقه</label><input id="profileSubjects" placeholder="علوم، ریاضی..."><button id="profileSave">ذخیره پروفایل روی این دستگاه</button><button id="openSettings">🎨 تنظیم رنگ و ظاهر</button><p id="profileStatus" class="notice"></p><p class="notice">اطلاعات پروفایل در این نسخه محلی است. تاریخ تولد یا شماره تماس درخواست نمی‌شود.</p></div></section>
-</main>
+شاخه دوم"></textarea>
+  <button id="mindPreview">نمایش ذهن‌نگاشت</button>
+  <button id="mindDownload">دریافت تصویر PNG</button>
+  <div id="mindCanvas" class="mind-canvas"></div>
+  <p class="notice">برای تغییر نقشه، متن شاخه‌ها را ویرایش و دوباره نمایش بده.</p>
+ </div>
+</section>
 
-<footer><p>هشتم‌پلاس 🌱</p><p>ساخته‌شده برای یادگیری بهتر دانش‌آموزان پایه هشتم</p></footer><nav class="bottom-nav" aria-label="منوی اصلی">
- <button class="nav-item active" data-page="homePage"><span class="nav-icon">🏠</span><span>خانه</span></button>
- <button class="nav-item" data-page="libraryPage"><span class="nav-icon">📚</span><span>کتابخانه</span></button>
- <button class="nav-item" data-page="toolsPage"><span class="nav-icon">🧰</span><span>ابزارها</span></button>
- <button class="nav-item" data-page="messengerPage"><span class="nav-icon">💬</span><span>پیام‌رسان</span></button>
- <button class="nav-item assistant-nav" data-page="textAssistantPage" aria-label="دستیار متنی"><span class="assistant-nav-mark"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M10 14a9 9 0 0 1 9-9h26a9 9 0 0 1 9 9v20a9 9 0 0 1-9 9H29L17 53v-10a9 9 0 0 1-7-9z" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/><path d="M31 17l3.2 7.8L42 28l-7.8 3.2L31 39l-3.2-7.8L20 28l7.8-3.2zM46 7l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="white"/></svg></span><span>دستیار</span></button>
- <button class="nav-item" data-page="forumPage"><span class="nav-icon">👥</span><span>انجمن</span></button>
- <button class="nav-item" data-page="profilePage"><span class="nav-icon">👤</span><span>پروفایل</span></button>
-</nav>
-<section id="textAssistantPage" class="page"><h2 class="section-title">✦ دستیار متنی هشتم‌پلاس</h2><div class="card assistant-card"><div class="assistant-mark"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M10 14a9 9 0 0 1 9-9h26a9 9 0 0 1 9 9v20a9 9 0 0 1-9 9H29L17 53v-10a9 9 0 0 1-7-9z" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/><path d="M31 17l3.2 7.8L42 28l-7.8 3.2L31 39l-3.2-7.8L20 28l7.8-3.2zM46 7l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="white"/></svg></div><h3>دستیار متنی هشتم‌پلاس</h3><p class="color-note">سؤال درسی یا پرسشت درباره سایت را تایپ کن.</p><div id="chatMessages" class="chat-messages" aria-live="polite"><div class="chat-message bot-message">سلام! من دستیار متنی هشتم‌پلاس هستم. می‌توانم بخش‌های سایت را راهنمایی کنم و در محتوای ثبت‌شده جست‌وجو کنم. هنوز به مدل هوش مصنوعی آنلاین متصل نیستم.</div></div><form id="chatForm" class="chat-form"><input id="chatInput" autocomplete="off" placeholder="پیامت را بنویس..." required><button id="chatSend" type="submit">ارسال</button></form></div></section>
-</div>
+<section id="flashPage" class="page">
+ <button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button>
+ <h2 class="section-title">🃏 فلش‌کارت‌ساز</h2>
+ <div class="card">
+  <label>درس / فصل</label>
+  <input id="flashCategory" placeholder="مثلاً علوم - فصل اول">
+  <label>سؤال</label><textarea id="flashQ"></textarea>
+  <label>پاسخ</label><textarea id="flashA"></textarea>
+  <button id="flashSave">ذخیره کارت</button>
+  <div class="flash-card" id="flashDisplay">هنوز کارتی نساخته‌ای.</div>
+  <div class="grid">
+   <button id="flashShow">نمایش پاسخ</button>
+   <button id="flashNext">کارت بعدی</button>
+  </div>
+  <p id="flashStats" class="notice"></p>
+ </div>
+</section>
 
-<script type="module">
-// احراز هویت مستقل از اسکریپت ابزارها؛ خرابی ابزارها مانع ورود گوگل نمی‌شود
-const statusEl=document.getElementById("statusMessage");
-const loginEl=document.getElementById("loginBtn");
-const gateEl=document.getElementById("loginGate");
-const shellEl=document.getElementById("appShell");
-const say=(m)=>{if(statusEl)statusEl.textContent=m;};
-let authApi=null, authInstance=null, provider=null, ready=false;
-function loggedOut(){window.currentHashtomUser=null;if(gateEl)gateEl.hidden=false;if(shellEl)shellEl.hidden=true;}
-function loggedIn(user){window.currentHashtomUser=user;if(gateEl)gateEl.hidden=true;if(shellEl)shellEl.hidden=false;const info=document.getElementById("userInfo");if(info)info.textContent=user.displayName||user.email||"کاربر هشتم‌پلاس";const uid=document.getElementById("uidValue");if(uid)uid.textContent=user.uid;const box=document.getElementById("uidBox");if(box)box.hidden=true;if(typeof window.loadColors==="function")window.loadColors();}
-if(loginEl){loginEl.addEventListener("click",async()=>{
- if(!ready||!authApi||!authInstance||!provider){say("سرویس ورود هنوز آماده نشده است. اتصال اینترنت را بررسی کن و صفحه را تازه‌سازی کن.");return;}
- loginEl.disabled=true;say("در حال انتقال امن به حساب گوگل...");
- try{
-  // در گوشی از انتقال صفحه استفاده می‌کنیم؛ پنجره بازشو در بسیاری از مرورگرهای موبایل مسدود می‌شود.
-  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){await authApi.signInWithRedirect(authInstance,provider);return;}
-  await authApi.signInWithPopup(authInstance,provider);
- }catch(e){say("ورود انجام نشد: "+(e.code||e.message||"خطای نامشخص"));loginEl.disabled=false;}
- });}
-try{
- say("در حال آماده‌سازی ورود گوگل...");
- const [appApi,authModule]=await Promise.all([import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"),import("https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js")]);
- const config={apiKey:"AIzaSyD3Kqnko4kJhauERFDCNGK4HCZ4CBRD-gE",authDomain:"hashtom-plus-c8d4a.firebaseapp.com",projectId:"hashtom-plus-c8d4a",storageBucket:"hashtom-plus-c8d4a.firebasestorage.app",messagingSenderId:"525332481197",appId:"1:525332481197:web:0ae2de0eade5bbf4453224"};
- const app=appApi.getApps().length?appApi.getApp():appApi.initializeApp(config);
- authApi=authModule;authInstance=authModule.getAuth(app);provider=new authModule.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});
- authModule.onAuthStateChanged(authInstance,user=>{if(user)loggedIn(user);else loggedOut();});
- try{await authModule.getRedirectResult(authInstance);}catch(e){say("بازگشت از گوگل ناموفق بود: "+(e.code||e.message));}
- const logout=document.getElementById("logoutBtn");if(logout)logout.addEventListener("click",async()=>{try{await authModule.signOut(authInstance);}catch(e){say("خروج ناموفق بود: "+e.message);}});
- const show=document.getElementById("showUidBtn"),hide=document.getElementById("hideUidBtn"),box=document.getElementById("uidBox"),copy=document.getElementById("copyUidBtn");
- if(show)show.addEventListener("click",()=>{if(box)box.hidden=false;});if(hide)hide.addEventListener("click",()=>{if(box)box.hidden=true;});
- if(copy)copy.addEventListener("click",async()=>{if(!authInstance.currentUser)return;try{await navigator.clipboard.writeText(authInstance.currentUser.uid);document.getElementById("uidStatus").textContent="شناسه کپی شد.";}catch(e){document.getElementById("uidStatus").textContent="امکان کپی شناسه وجود ندارد.";}});
- ready=true;say("اتصال برقرار شد. برای ورود، دکمه را بزن.");
-}catch(e){console.error("Firebase auth setup failed",e);say("راه‌اندازی ورود گوگل ناموفق بود: "+(e.code||e.message||"اتصال اینترنت یا تنظیمات Firebase را بررسی کن."));}
-</script>
-<script type="module">
-const navItems=document.querySelectorAll(".nav-item");
-const pages=document.querySelectorAll(".page");
-function showPage(target){
- const page=document.getElementById(target);if(!page)return;
- pages.forEach(item=>item.classList.toggle("active",item.id===target));
- navItems.forEach(item=>item.classList.toggle("active",item.dataset.page===target));
- window.scrollTo({top:0,behavior:"smooth"});
-}
-navItems.forEach(item=>item.addEventListener("click",()=>showPage(item.dataset.page)));
-function searchLibrary(){
- const value=document.getElementById("searchBox").value.trim();
- document.getElementById("searchResult").textContent=value?
- "موضوع «"+value+"» جست‌وجو شد. منابع این بخش به‌زودی اضافه می‌شوند.":"لطفاً نام درس یا موضوع را بنویس.";
-}
-document.getElementById("searchBtn").addEventListener("click",searchLibrary);
+<section id="summaryPage" class="page">
+ <button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button>
+ <h2 class="section-title">📚 خلاصه‌ساز</h2>
+ <div class="card">
+  <label>متن درس را وارد کن</label>
+  <textarea id="summaryInput" rows="9" placeholder="متن خوانا را اینجا وارد کن..."></textarea>
+  <label>نوع خلاصه</label>
+  <select id="summaryMode">
+   <option>خلاصه سریع</option><option>خلاصه کامل</option>
+   <option>شب امتحان</option><option>نکات کلیدی و تعاریف</option>
+  </select>
+  <label>سطح</label>
+  <select id="summaryLevel">
+   <option>ساده</option><option selected>دانش‌آموزی</option><option>کامل و دقیق</option>
+  </select>
+  <button id="summaryMake">تهیه خلاصه از متن</button>
+  <div id="summaryOutput" class="card result-box" hidden></div>
+  <p class="notice">این نسخه فقط متن واردشده را پردازش می‌کند؛ فایل PDF و عکس تا زمان افزودن پردازشگر معتبر، خودکار خوانده نمی‌شوند.</p>
+ </div>
+</section>
 
-const defaultColors={background:"#f3f8f4",button:"#168452"};
-let currentColors={...defaultColors};
-function getColorStorageKey(){const user=window.currentHashtomUser;return user?"hashtom-colors-"+user.uid:null;}
-function updateSelectedColors(){
- document.querySelectorAll("#backgroundColors .color-option").forEach(btn=>btn.classList.toggle("selected",btn.dataset.color===currentColors.background));
- document.querySelectorAll("#buttonColors .color-option").forEach(btn=>btn.classList.toggle("selected",btn.dataset.color===currentColors.button));
+<section id="gamePage" class="page">
+ <button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button>
+ <h2 class="section-title">🎮 بازی‌ساز آموزشی</h2>
+ <div class="card">
+  <label>موضوع</label>
+  <input id="gameTopic" placeholder="مثلاً واژگان زبان هشتم">
+  <label>نوع بازی</label>
+  <select id="gameType">
+   <option>مسابقه اطلاعات درسی</option><option>جای خالی</option>
+   <option>جورکردن سؤال و جواب</option><option>پازل و معما</option>
+  </select>
+  <label>سطح دشواری</label>
+  <select id="gameLevel"><option>آسان</option><option selected>متوسط</option><option>سخت</option></select>
+  <button id="gameStart">شروع بازی تمرینی</button>
+  <p id="gameStatus" class="notice">برای بازی واقعی باید بانک سؤال معتبر اضافه شود؛ این بخش فعلاً تنظیمات بازی را نگه می‌دارد.</p>
+ </div>
+</section>
+
+<section id="stepPage" class="page">
+ <button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button>
+ <h2 class="section-title">🪜 گام‌به‌گام هوشمند</h2>
+ <div class="card">
+  <h3>📘 گام‌به‌گام کتاب</h3>
+  <p>کتاب، درس، فصل، صفحه و شماره تمرین را انتخاب کن. فایل‌های منتشرشده در این قسمت نمایش داده می‌شوند.</p>  <div class="grid">
+   <div>
+    <label for="stepSubject">نام کتاب</label>
+    <select id="stepSubject">
+     <option>علوم تجربی</option>
+     <option>ریاضی</option>
+     <option>فارسی</option>
+     <option>عربی</option>
+     <option>زبان انگلیسی</option>
+     <option>مطالعات اجتماعی</option>
+     <option>پیام‌های آسمان</option>
+     <option>قرآن</option>
+     <option>تفکر و سبک زندگی</option>
+     <option>کار و فناوری</option>
+    </select>
+   </div>
+   <div>
+    <label for="stepGrade">پایه تحصیلی</label>
+    <input id="stepGrade" value="هشتم" readonly>
+   </div>
+  </div>
+
+  <div class="grid">
+   <div>
+    <label for="stepLesson">شماره درس</label>
+    <input id="stepLesson" type="number" min="1" placeholder="مثلاً ۳">
+   </div>
+   <div>
+    <label for="stepPageNumber">شماره صفحه</label>
+    <input id="stepPageNumber" type="number" min="1" placeholder="مثلاً ۴۵">
+   </div>
+  </div>
+
+  <label for="stepExercise">شماره تمرین</label>
+  <input id="stepExercise" type="text" placeholder="مثلاً فعالیت ۲">
+
+  <button id="stepSearchBtn" type="button">
+   🔍 جست‌وجوی پاسخ
+  </button>
+
+  <div id="stepResults" class="result-box" hidden></div>
+ </div>
+
+ <div class="card" id="stepAdminPanel" hidden>
+  <h3>🔐 مدیریت فایل‌های گام‌به‌گام</h3>
+  <p>مدیر سایت می‌تواند فایل PDF پاسخ تمرین‌ها را اضافه کند.</p>
+
+  <label for="stepAdminSubject">نام کتاب</label>
+  <select id="stepAdminSubject">
+   <option>علوم تجربی</option>
+   <option>ریاضی</option>
+   <option>فارسی</option>
+   <option>عربی</option>
+   <option>زبان انگلیسی</option>
+   <option>مطالعات اجتماعی</option>
+   <option>پیام‌های آسمان</option>
+   <option>قرآن</option>
+   <option>تفکر و سبک زندگی</option>
+   <option>کار و فناوری</option>
+  </select>
+
+  <label for="stepAdminLesson">شماره درس</label>
+  <input id="stepAdminLesson" type="number" min="1">
+
+  <label for="stepAdminPage">شماره صفحه</label>
+  <input id="stepAdminPage" type="number" min="1">
+
+  <label for="stepAdminExercise">شماره تمرین</label>
+  <input id="stepAdminExercise" placeholder="مثلاً تمرین ۱">
+
+  <label for="stepPdfFile">انتخاب فایل PDF</label>
+  <input id="stepPdfFile" type="file" accept="application/pdf">
+
+  <button id="stepUploadBtn" type="button">
+   📤 بارگذاری فایل
+  </button>
+
+  <p id="stepUploadStatus" class="notice" aria-live="polite"></p>
+ </div>
+</section>
+
+<section id="helperPage" class="page">
+ <button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button>
+ <h2 class="section-title">💡 دستیار آموزشی هشتم‌پلاس</h2>
+
+ <div class="card">
+  <h3>چه کمکی می‌خواهی؟</h3>
+  <p>موضوع یا پرسش درسی خودت را وارد کن.</p>
+
+  <label for="helperQuestion">پرسش تو</label>
+  <textarea id="helperQuestion" rows="6"
+   placeholder="مثلاً فتوسنتز را ساده توضیح بده..."></textarea>
+
+  <label for="helperSubject">درس مربوطه</label>
+  <select id="helperSubject">
+   <option>علوم</option>
+   <option>ریاضی</option>
+   <option>فارسی</option>
+   <option>عربی</option>
+   <option>زبان انگلیسی</option>
+   <option>مطالعات اجتماعی</option>
+   <option>پیام‌های آسمان</option>
+   <option>قرآن</option>
+   <option>تفکر و سبک زندگی</option>
+   <option>کار و فناوری</option>
+  </select>
+
+  <button id="helperSendBtn" type="button">
+   ✨ بررسی پرسش
+  </button>
+
+  <div id="helperOutput" class="card result-box" hidden></div>
+  <p class="notice">
+   برای پاسخ‌گویی هوشمند واقعی باید سرویس هوش مصنوعی به سایت متصل شود.
+  </p>
+ </div>
+</section>
+
+<section id="profilePage" class="page">
+ <button class="back-btn" data-back="homePage">← بازگشت</button>
+ <h2 class="section-title">👤 حساب کاربری</h2>
+
+ <div class="card">
+  <div id="profileInfo">
+   اطلاعات حساب پس از ورود نمایش داده می‌شود.
+  </div>
+  <button id="logoutBtn" type="button">خروج از حساب</button>
+ </div>
+</section>
+
+<section id="aboutPage" class="page">
+ <button class="back-btn" data-back="homePage">← بازگشت</button>
+ <h2 class="section-title">ℹ️ درباره هشتم‌پلاس</h2>
+
+ <div class="card">
+  <h3>هشتم‌پلاس چیست؟</h3>
+  <p>
+   هشتم‌پلاس یک محیط آموزشی برای دانش‌آموزان پایه هشتم است.
+  </p>
+  <p>
+   هدف این سایت، آسان‌تر کردن یادگیری، تمرین و آمادگی برای امتحان‌هاست.
+  </p>
+  <p>نسخه آموزشی هشتم‌پلاس</p>
+ </div>
+</section><script>
+"use strict";
+
+/* مدیریت صفحه‌ها */
+const pages = document.querySelectorAll(".page");
+
+function showPage(pageId) {
+  pages.forEach(page => {
+    page.classList.toggle("active", page.id === pageId);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
-function applyColors(){
- const root=document.documentElement;const dark=currentColors.background.toLowerCase()==="#171717";
- root.style.setProperty("--bg",currentColors.background);root.style.setProperty("--primary",currentColors.button);
- root.style.setProperty("--text",dark?"#f5f5f5":"#183b2b");root.style.setProperty("--card",dark?"#262626":"#ffffff");
- root.style.setProperty("--border",dark?"#444444":"#dcece1");root.style.setProperty("--soft",dark?"#383838":currentColors.background);
- root.style.setProperty("--header",currentColors.button);root.style.setProperty("--primary-hover",dark?"#444444":currentColors.button);
- updateSelectedColors();
+
+document.addEventListener("click", event => {
+  const openButton = event.target.closest("[data-open]");
+  const backButton = event.target.closest("[data-back]");
+
+  if (openButton) {
+    showPage(openButton.dataset.open);
+  }
+
+  if (backButton) {
+    showPage(backButton.dataset.back);
+  }
+});
+
+/* ابزارهای عمومی */
+function getElement(id) {
+  return document.getElementById(id);
 }
-function saveColors(){
- const key=getColorStorageKey();if(!key)return;
- try{localStorage.setItem(key,JSON.stringify(currentColors));document.getElementById("colorStatus").textContent="✅ رنگ‌های انتخابی ذخیره شدند.";}
- catch(error){document.getElementById("colorStatus").textContent="ذخیره‌سازی در این دستگاه در دسترس نیست.";}
+
+function showMessage(element, message) {
+  if (!element) return;
+  element.textContent = message;
+  element.hidden = false;
 }
-window.loadColors=function(){
- currentColors={...defaultColors};const key=getColorStorageKey();
- if(key){try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved){if(typeof saved.background==="string")currentColors.background=saved.background;if(typeof saved.button==="string")currentColors.button=saved.button;}}catch(error){console.log("تنظیمات رنگ خوانده نشد.");}}
- applyColors();
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+/* تنظیمات رنگ */
+function applyColor(selector, variable, storageKey) {
+  const container = getElement(selector);
+  if (!container) return;
+
+  container.querySelectorAll("[data-color]").forEach(button => {
+    button.addEventListener("click", () => {
+      const color = button.dataset.color;
+      document.documentElement.style.setProperty(variable, color);
+
+      try {
+        localStorage.setItem(storageKey, color);
+      } catch (error) {
+        console.warn("ذخیره رنگ انجام نشد.", error);
+      }
+
+      const status = getElement("colorStatus");
+      showMessage(status, "رنگ انتخابی اعمال شد.");
+    });
+  });
+
+  try {
+    const savedColor = localStorage.getItem(storageKey);
+    if (savedColor) {
+      document.documentElement.style.setProperty(variable, savedColor);
+    }
+  } catch (error) {
+    console.warn(error);
+  }
+}
+
+applyColor("backgroundColors", "--page-bg", "hp-background");
+applyColor("buttonColors", "--main-color", "hp-button-color");
+
+getElement("resetColorsBtn")?.addEventListener("click", () => {
+  document.documentElement.style.setProperty("--page-bg", "#f3f8f4");
+  document.documentElement.style.setProperty("--main-color", "#168452");
+
+  try {
+    localStorage.removeItem("hp-background");
+    localStorage.removeItem("hp-button-color");
+  } catch (error) {
+    console.warn(error);
+  }
+
+  showMessage(getElement("colorStatus"), "رنگ‌ها به حالت پیش‌فرض برگشتند.");
+});
+
+/* آزمون‌ساز */
+getElement("quizCreate")?.addEventListener("click", () => {
+  const subject = getElement("quizSubject").value;
+  const count = Number(getElement("quizCount").value);
+  const from = Number(getElement("quizFrom").value);
+  const to = Number(getElement("quizTo").value);
+
+  const types = [...document.querySelectorAll(".qtype:checked")]
+    .map(item => item.value);
+
+  if (!count || count < 1 || count > 50) {
+    showMessage(getElement("quizStatus"), "تعداد سؤال باید بین ۱ تا ۵۰ باشد.");
+    return;
+  }
+
+  if (!types.length) {
+    showMessage(getElement("quizStatus"), "حداقل یک نوع سؤال انتخاب کن.");
+    return;
+  }
+
+  if (!from || !to || from > to) {
+    showMessage(getElement("quizStatus"), "محدوده شماره‌ها را بررسی کن.");
+    return;
+  }
+
+  showMessage(
+    getElement("quizStatus"),
+    `تنظیمات آزمون ${subject} ثبت شد. برای ساخت سؤال واقعی باید بانک سؤال معتبر متصل شود.`
+  );
+});
+
+/* افزودن اسلاید */
+getElement("pptAdd")?.addEventListener("click", () => {
+  const content = getElement("pptContent");
+  content.value += (content.value.trim() ? "\n---\n" : "") +
+    "عنوان اسلاید جدید\nمتن اسلاید جدید";
+  getElement("pptStatus").textContent = "اسلاید جدید اضافه شد.";
+});
+
+/* پاورپوینت */
+getElement("pptExport")?.addEventListener("click", async () => {
+  const title = getElement("pptTitle").value.trim();
+  const content = getElement("pptContent").value.trim();
+  const status = getElement("pptStatus");
+
+  if (!title || !content) {
+    showMessage(status, "عنوان و متن اسلایدها را وارد کن.");
+    return;
+  }
+
+  showMessage(status, "برای دریافت PPTX باید کتابخانه ساخت پاورپوینت بارگذاری شود.");
+});
+
+/* ذهن‌نگاشت */
+getElement("mindPreview")?.addEventListener("click", () => {
+  const title = getElement("mindTitle").value.trim();
+  const branches = getElement("mindBranches").value
+    .split("\n")
+    .map(item => item.trim())
+    .filter(Boolean);
+
+  const canvas = getElement("mindCanvas");
+
+  if (!title || !branches.length) {
+    canvas.textContent = "موضوع مرکزی و شاخه‌ها را وارد کن.";
+    return;
+  }
+
+  canvas.innerHTML = `
+    <div class="mind-center">${escapeHTML(title)}</div>
+    <div class="mind-branches">
+      ${branches.map(branch =>
+        `<div class="mind-branch">${escapeHTML(branch)}</div>`
+      ).join("")}
+    </div>
+  `;
+});
+
+/* فلش‌کارت */
+let flashCards = [];
+let flashIndex = 0;
+let flashAnswerVisible = false;
+
+function renderFlashCard() {
+  const display = getElement("flashDisplay");
+
+  if (!flashCards.length) {
+    display.textContent = "هنوز کارتی نساخته‌ای.";
+    return;
+  }
+
+  const card = flashCards[flashIndex];
+
+  display.textContent = flashAnswerVisible
+    ? "پاسخ: " + card.answer
+    : "سؤال: " + card.question;
+
+  getElement("flashStats").textContent =
+    `کارت ${flashIndex + 1} از ${flashCards.length}`;
+}
+
+getElement("flashSave")?.addEventListener("click", () => {
+  const question = getElement("flashQ").value.trim();
+  const answer = getElement("flashA").value.trim();
+
+  if (!question || !answer) {
+    showMessage(getElement("flashStats"), "سؤال و پاسخ را وارد کن.");
+    return;
+  }
+
+  flashCards.push({ question, answer });
+  flashIndex = flashCards.length - 1;
+  flashAnswerVisible = false;
+
+  getElement("flashQ").value = "";
+  getElement("flashA").value = "";
+
+  renderFlashCard();
+});
+
+getElement("flashShow")?.addEventListener("click", () => {
+  if (!flashCards.length) return;
+  flashAnswerVisible = !flashAnswerVisible;
+  renderFlashCard();
+});
+
+getElement("flashNext")?.addEventListener("click", () => {
+  if (!flashCards.length) return;
+  flashIndex = (flashIndex + 1) % flashCards.length;
+  flashAnswerVisible = false;
+  renderFlashCard();
+});
+
+/* خلاصه‌ساز ساده متن */
+getElement("summaryMake")?.addEventListener("click", () => {
+  const input = getElement("summaryInput").value.trim();
+  const output = getElement("summaryOutput");
+
+  if (!input) {
+    showMessage(output, "ابتدا متن درس را وارد کن.");
+    return;
+  }
+
+  const sentences = input
+    .split(/[.!؟?\n]+/)
+    .map(sentence => sentence.trim())
+    .filter(Boolean);
+
+  const mode = getElement("summaryMode").value;
+  let result;
+
+  if (mode === "خلاصه سریع") {
+    result = sentences.slice(0, 3);
+  } else if (mode === "نکات کلیدی و تعاریف") {
+    result = sentences.filter(sentence => sentence.length < 180);
+  } else {
+    result = sentences;
+  }
+
+  output.innerHTML =
+    "<h3>خلاصه متن</h3><ul>" +
+    result.map(item => `<li>${escapeHTML(item)}</li>`).join("") +
+    "</ul>";
+
+  output.hidden = false;
+});
+
+/* بازی آموزشی */
+getElement("gameStart")?.addEventListener("click", () => {
+  const topic = getElement("gameTopic").value.trim();
+
+  if (!topic) {
+    showMessage(getElement("gameStatus"), "ابتدا موضوع بازی را وارد کن.");
+    return;
+  }
+
+  showMessage(
+    getElement("gameStatus"),
+    "موضوع بازی ثبت شد. برای اجرای بازی واقعی باید سؤال‌های معتبر اضافه شوند."
+  );
+});
+
+/* دستیار آموزشی */
+getElement("helperSendBtn")?.addEventListener("click", () => {
+  const question = getElement("helperQuestion").value.trim();
+  const output = getElement("helperOutput");
+
+  if (!question) {
+    showMessage(output, "پرسش خود را وارد کن.");
+    return;
+  }
+
+  showMessage(
+    output,
+    "پرسش ثبت شد. برای دریافت پاسخ هوشمند باید سرویس هوش مصنوعی به سایت متصل شود."
+  );
+});
+
+/* شروع سایت */
+showPage("homePage");
+
+</script><script type="module">
+import { initializeApp }
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ GoogleAuthProvider,
+ signInWithPopup,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ addDoc,
+ getDocs,
+ query,
+ where,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+ getStorage,
+ ref,
+ uploadBytes,
+ getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+/* تنظیمات پروژه Firebase */
+const firebaseConfig = {
+ apiKey: "API_KEY_HERE",
+ authDomain: "hashtom-plus-c8d4a.firebaseapp.com",
+ projectId: "hashtom-plus-c8d4a",
+ storageBucket: "hashtom-plus-c8d4a.firebasestorage.app",
+ messagingSenderId: "SENDER_ID_HERE",
+ appId: "APP_ID_HERE"
 };
-document.querySelectorAll("#backgroundColors .color-option").forEach(btn=>btn.addEventListener("click",()=>{currentColors.background=btn.dataset.color;applyColors();saveColors();}));
-document.querySelectorAll("#buttonColors .color-option").forEach(btn=>btn.addEventListener("click",()=>{currentColors.button=btn.dataset.color;applyColors();saveColors();}));
-document.getElementById("resetColorsBtn").addEventListener("click",()=>{currentColors={...defaultColors};applyColors();saveColors();document.getElementById("colorStatus").textContent="رنگ‌ها به حالت پیش‌فرض برگشتند.";});
-applyColors();
 
-// دستیار متنی آزمایشی و راهبری بخش‌ها
-const chatInput=document.getElementById("chatInput"),chatMessages=document.getElementById("chatMessages");
-function addMessage(message,type){const div=document.createElement("div");div.className="chat-message "+(type==="user"?"user-message":"bot-message");div.textContent=message;chatMessages.appendChild(div);chatMessages.scrollTop=chatMessages.scrollHeight;}
-function assistantReply(message){const t=message.trim().toLowerCase();const routes=[["خانه","homePage","خانه"],["کتابخانه","libraryPage","کتابخانه"],["ابزار","toolsPage","ابزارها"],["پیام","messengerPage","پیام‌رسان"],["انجمن","forumPage","انجمن"],["پروفایل","profilePage","پروفایل"],["شخصی","settingsPage","شخصی‌سازی"],["آزمون","quizPage","آزمون‌ساز"],["پاورپوینت","pptPage","پاورپوینت‌ساز"],["فلش","flashPage","فلش‌کارت‌ساز"],["خلاصه","summaryPage","خلاصه‌ساز"],["گام","stepPage","گام‌به‌گام"]];for(const [key,id,label] of routes){if(t.includes(key)){showPage(id);return "صفحه «"+label+"» باز شد.";}}if(t.includes("سلام"))return "سلام! چه چیزی می‌خواهی در هشتم‌پلاس پیدا کنی؟";return "در نسخه فعلی می‌توانم مسیر بخش‌های سایت را پیدا کنم. برای پاسخ دقیق درسی، باید محتوای معتبر یا دستیار هوش مصنوعی پشتیبان به سایت متصل شود.";}
-document.getElementById("chatForm").addEventListener("submit",e=>{e.preventDefault();const m=chatInput.value.trim();if(!m)return;addMessage(m,"user");chatInput.value="";addMessage(assistantReply(m),"bot");});
-// ورود به صفحه‌های اختصاصی ابزارها
- document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.open)));
- document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.back)));
- document.getElementById("openSettings").addEventListener("click",()=>showPage("settingsPage"));
- document.getElementById("quizCreate").addEventListener("click",()=>{const types=[...document.querySelectorAll(".qtype:checked")].map(x=>x.value);document.getElementById("quizStatus").textContent=types.length?"تنظیمات ذخیره شد: "+document.getElementById("quizSubject").value+"، "+document.getElementById("quizRange").value+"، "+document.getElementById("quizCount").value+" سؤال، "+types.join("، ")+". برای تولید سؤال باید بانک معتبر اضافه شود.":"حداقل یک نوع سؤال انتخاب کن.";});
- document.getElementById("pptAdd").addEventListener("click",()=>{const el=document.getElementById("pptContent");el.value+=(el.value.trim()?"\n---\n":"")+"عنوان اسلاید جدید\nمتن اسلاید را اینجا بنویس";document.getElementById("pptStatus").textContent="اسلاید جدید اضافه شد؛ هر تعداد اسلاید می‌توانی اضافه کنی.";});
- document.getElementById("pptExport").addEventListener("click",async()=>{const title=document.getElementById("pptTitle").value.trim()||"ارائه هشتم‌پلاس";const chunks=document.getElementById("pptContent").value.split(/\n---+\n/).filter(x=>x.trim());if(!chunks.length){document.getElementById("pptStatus").textContent="ابتدا متن اسلایدها را وارد کن.";return;}try{if(!window.PptxGenJS){await new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}const PptxCtor=window.PptxGenJS||window.pptxgen;if(!PptxCtor)throw new Error("PptxGenJS global not found");const pptx=new PptxCtor();pptx.layout="LAYOUT_WIDE";pptx.author="Hashtom Plus";pptx.subject="پایه هشتم";pptx.title=title;const bg=document.getElementById("pptColor").value.includes("سبز")?"EAF5EE":"EAF2FF";chunks.forEach((c,i)=>{const lines=c.trim().split("\n");const slide=pptx.addSlide();slide.background={color:bg};slide.addText(lines[0]||title,{x:.7,y:.5,w:12,h:1,fontFace:"Arial",fontSize:28,bold:true,color:"126B45",align:"center",rtlMode:true});slide.addText(lines.slice(1).join("\n")||" ",{x:1,y:2,w:11.3,h:4.5,fontFace:"Arial",fontSize:20,color:"183B2B",breakLine:false,rtlMode:true, valign:"mid"});slide.addText(String(i+1),{x:12.1,y:6.8,w:.5,h:.3,fontSize:10,color:"718579"});});await pptx.writeFile({fileName:title.replace(/[\\/:*?"<>|]/g,"-")+".pptx"});document.getElementById("pptStatus").textContent="فایل PowerPoint ساخته شد.";}catch(e){document.getElementById("pptStatus").textContent="ساخت فایل انجام نشد؛ اتصال اینترنت برای بارگذاری کتابخانه PPTX لازم است.";}});
-  function drawMind(){const title=document.getElementById("mindTitle").value.trim()||"موضوع مرکزی";const branches=document.getElementById("mindBranches").value.split("\n").map(x=>x.trim()).filter(Boolean);const box=document.getElementById("mindCanvas");box.innerHTML="";const h=document.createElement("h3");h.textContent=title;h.className="mind-center";box.appendChild(h);const ul=document.createElement("div");ul.className="mind-branches";branches.forEach(x=>{const d=document.createElement("div");d.className="mind-branch";d.textContent=x;ul.appendChild(d);});box.appendChild(ul);}document.getElementById("mindPreview").addEventListener("click",drawMind);document.getElementById("mindDownload").addEventListener("click",()=>{drawMind();const title=document.getElementById("mindTitle").value||"ذهن‌نگاشت";const nodes=[...document.querySelectorAll(".mind-branch")].map((x,i)=>`<rect x="${40+(i%3)*260}" y="${150+Math.floor(i/3)*110}" width="220" height="65" rx="15" fill="#e4f4e9" stroke="#168452"/><text x="${150+(i%3)*260}" y="${190+Math.floor(i/3)*110}" text-anchor="middle" font-size="20" fill="#183b2b">${x.textContent.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</text>`).join("");const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><rect width="100%" height="100%" fill="#f3f8f4"/><text x="450" y="75" text-anchor="middle" font-size="30" font-weight="bold" fill="#126b45">${title}</text>${nodes}</svg>`;const img=new Image();const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));img.onload=()=>{const canvas=document.createElement("canvas");canvas.width=900;canvas.height=600;const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0);URL.revokeObjectURL(url);const a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download="hashtom-mindmap.png";a.click();};img.onerror=()=>{URL.revokeObjectURL(url);alert("ساخت تصویر ممکن نشد.");};img.src=url;});
- let flashcards=JSON.parse(localStorage.getItem("hp-flashcards")||"[]"),flashIndex=0,flashAnswer=false;function renderFlash(){const f=flashcards[flashIndex];document.getElementById("flashDisplay").textContent=f?(flashAnswer?"پاسخ: "+f.a:"سؤال: "+f.q):"هنوز کارتی نساخته‌ای.";document.getElementById("flashStats").textContent=`تعداد کارت‌ها: ${flashcards.length}`;}document.getElementById("flashSave").addEventListener("click",()=>{const q=document.getElementById("flashQ").value.trim(),a=document.getElementById("flashA").value.trim();if(!q||!a)return;flashcards.push({q,a,category:document.getElementById("flashCategory").value});localStorage.setItem("hp-flashcards",JSON.stringify(flashcards));flashIndex=flashcards.length-1;flashAnswer=false;renderFlash();});document.getElementById("flashShow").addEventListener("click",()=>{flashAnswer=!flashAnswer;renderFlash();});document.getElementById("flashNext").addEventListener("click",()=>{if(flashcards.length)flashIndex=(flashIndex+1)%flashcards.length;flashAnswer=false;renderFlash();});renderFlash();
- document.getElementById("summaryMake").addEventListener("click",()=>{const text=document.getElementById("summaryInput").value.trim();if(!text){alert("متن درس را وارد کن.");return;}const sentences=text.split(/[.!؟\n]+/).map(x=>x.trim()).filter(x=>x.length>15);const count=document.getElementById("summaryMode").value==="خلاصه سریع"?Math.max(2,Math.ceil(sentences.length*.25)):Math.max(4,Math.ceil(sentences.length*.55));const out=sentences.slice(0,count).map(x=>"• "+x).join("\n");const box=document.getElementById("summaryOutput");box.hidden=false;box.textContent=out||text.slice(0,500);});
- document.getElementById("gameStart").addEventListener("click",()=>{document.getElementById("gameStatus").textContent="موضوع «"+document.getElementById("gameTopic").value+"» ثبت شد. برای اجرای بازی سؤال‌های معتبر این درس باید به بانک محتوا افزوده شوند.";});
- document.getElementById("stepSend").addEventListener("click",()=>{document.getElementById("stepStatus").textContent=document.getElementById("stepQuestion").value.trim()?"سؤال ثبت شد؛ برای حل مرحله‌به‌مرحله باید موتور حل معتبر به سایت متصل شود.":"ابتدا سؤال را بنویس.";});
- document.getElementById("helperAsk").addEventListener("click",()=>{const q=document.getElementById("helperSearch").value.trim();document.getElementById("helperResult").textContent=q?assistantReply(q):"عبارت موردنظر را بنویس.";});
- let localMessages=JSON.parse(localStorage.getItem("hp-local-messages")||"[]");function renderMessages(){document.getElementById("messageList").innerHTML="";localMessages.forEach(m=>{const d=document.createElement("div");d.className="chat-message user-message";d.textContent=m.to+" | "+m.text;document.getElementById("messageList").appendChild(d);});}document.getElementById("messageForm").addEventListener("submit",e=>{e.preventDefault();const text=document.getElementById("messageText").value.trim(),to=document.getElementById("messageTo").value.trim();if(!text||!to)return;localMessages.push({to,text,date:Date.now()});localStorage.setItem("hp-local-messages",JSON.stringify(localMessages));document.getElementById("messageText").value="";renderMessages();});renderMessages();
- let posts=JSON.parse(localStorage.getItem("hp-forum-posts")||"[]");function renderPosts(){const box=document.getElementById("forumList");box.innerHTML="";posts.forEach(p=>{const d=document.createElement("div");d.className="card";d.textContent=p;box.appendChild(d);});}document.getElementById("forumSend").addEventListener("click",()=>{const p=document.getElementById("forumPost").value.trim();if(!p)return;posts.unshift(p);localStorage.setItem("hp-forum-posts",JSON.stringify(posts));document.getElementById("forumPost").value="";renderPosts();});renderPosts();
- const profileKey=()=>"hp-profile-"+(window.currentHashtomUser?.uid||"guest");function loadProfile(){try{const p=JSON.parse(localStorage.getItem(profileKey())||"{}");for(const [id,key] of [["profileName","name"],["profileUsername","username"],["profileAbout","about"],["profileSubjects","subjects"]])document.getElementById(id).value=p[key]||"";}catch(e){}}document.getElementById("profileSave").addEventListener("click",()=>{const p={name:document.getElementById("profileName").value,username:document.getElementById("profileUsername").value,about:document.getElementById("profileAbout").value,subjects:document.getElementById("profileSubjects").value};localStorage.setItem(profileKey(),JSON.stringify(p));document.getElementById("profileStatus").textContent="پروفایل روی همین دستگاه ذخیره شد.";});
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+const provider = new GoogleAuthProvider();
 
+const ADMIN_EMAIL = "yasin.king12009872@gmail.com";
 
-// افزونه ابزارهای آموزشی هشتم‌پلاس؛ مستقل از بخش‌های دست‌نخورده
-(()=>{
-const $=id=>document.getElementById(id), safe=(s='')=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store=(k,v)=>localStorage.setItem('hp2-'+k,JSON.stringify(v)); const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('hp2-'+k))??d}catch{return d}};
-const replace=(id,html)=>{const p=$(id);if(p)p.innerHTML=html};replace('flashPage',`<button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">🃏 فلش‌کارت‌ساز و مرور هوشمند</h2><div class="card"><label>دسته / درس</label><input id="fCat" placeholder="علوم - فصل اول"><label>سؤال یا واژه</label><textarea id="fQ"></textarea><label>پاسخ یا معنی</label><textarea id="fA"></textarea><div class="hp2-actions"><button id="fSave">ذخیره کارت</button><button id="fUpdate" class="hp2-hidden">ذخیره ویرایش</button><button id="fExport">خروجی کارت‌ها</button><label class="button">ورود کارت‌ها<input id="fImport" type="file" accept=".json,application/json" hidden></label></div><div class="hp2-grid"><div><label>فیلتر دسته</label><select id="fFilter"><option value="">همه دسته‌ها</option></select></div><div><label>حالت مرور</label><select id="fMode"><option value="all">همه کارت‌ها</option><option value="new">جدیدها</option><option value="hard">نیاز به مرور</option><option value="easy">بلدم</option></select></div></div><div id="fDisplay" class="hp2-preview">هنوز کارتی نساخته‌ای.</div><div class="hp2-actions"><button id="fShow">نمایش پاسخ</button><button id="fPrev">قبلی</button><button id="fNext">بعدی</button><button id="fHard">نیاز به مرور</button><button id="fEasy">بلدم</button><button id="fEdit">ویرایش</button><button id="fDelete">حذف</button><button id="fShuffle">ترتیب تصادفی</button></div><p id="fStats" class="notice"></p><div id="fList"></div></div>`);
-replace('summaryPage',`<button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">📚 خلاصه‌ساز و نکته‌بردار</h2><div class="card"><label>متن درس</label><textarea id="sInput" rows="10" placeholder="متن درس را وارد یا در اینجا جای‌گذاری کن..."></textarea><label>یا بارگذاری فایل متنی</label><input id="sFile" type="file" accept=".txt,text/plain"><div class="hp2-grid"><div><label>نوع خروجی</label><select id="sMode"><option value="quick">خلاصه سریع</option><option value="full">خلاصه کامل</option><option value="exam">شب امتحان</option><option value="key">نکات کلیدی و تعاریف</option></select></div><div><label>سطح بیان</label><select id="sLevel"><option>ساده</option><option selected>دانش‌آموزی</option><option>کامل و دقیق</option></select></div></div><div class="hp2-actions"><button id="sMake">تهیه خلاصه</button><button id="sCopy">کپی خلاصه</button><button id="sTxt">دریافت TXT</button><button id="sPrint">چاپ / PDF</button></div><div id="sOutput" class="hp2-item" hidden></div><p class="hp2-muted">این نسخه از روش استخراج جمله‌ها و کلیدواژه‌ها استفاده می‌کند؛ فایل PDF و عکس را OCR نمی‌کند و ادعای خلاصه‌سازی هوش مصنوعی ندارد.</p></div>`);
-replace('gamePage',`<button class="back-btn" data-back="toolsPage">← بازگشت به ابزارها</button><h2 class="section-title">🎮 بازی‌ساز آموزشی</h2><div class="card"><label>نام بازی / موضوع</label><input id="gTopic" placeholder="مثلاً مرور فصل نور"><label>نوع بازی</label><select id="gType"><option value="quiz">مسابقه چهارگزینه‌ای</option><option value="short">پرسش و پاسخ</option><option value="fill">جای خالی</option></select><label>درجه دشواری</label><select id="gLevel"><option>آسان</option><option selected>متوسط</option><option>سخت</option></select><hr><h3>ساخت بانک سؤال بازی</h3><label>سؤال</label><textarea id="gQuestion"></textarea><label>گزینه‌ها (برای مسابقه، هر خط یک گزینه)</label><textarea id="gOptions" placeholder="گزینه ۱&#10;گزینه ۲&#10;گزینه ۳&#10;گزینه ۴"></textarea><label>پاسخ درست (متن پاسخ یا شماره گزینه)</label><input id="gAnswer"><div class="hp2-actions"><button id="gAdd">افزودن به بازی</button><button id="gStart">شروع بازی</button><button id="gClear">پاک‌کردن بانک</button></div><p id="gStatus" class="notice"></p><div id="gPlay"></div></div>`);
-const prof=$('profilePage');if(prof){const card=prof.querySelector('.card');if(card&&!$('profileImageInput'))card.insertAdjacentHTML('afterbegin',`<div class="hp2-item"><h3>🖼️ تصویر پروفایل</h3><img id="profileImagePreview" class="hp2-profile-img" alt="پیش‌نمایش تصویر پروفایل" src="" hidden><label>افزودن تصویر از گوشی</label><input id="profileImageInput" type="file" accept="image/*"><div class="hp2-actions"><button id="profileImageSave">ذخیره تصویر روی این دستگاه</button><button id="profileImageRemove">حذف تصویر</button></div><p id="profileImageStatus" class="hp2-muted">فعلاً تصویر فقط روی همین دستگاه ذخیره می‌شود؛ برای نمایش تصویر به دیگر کاربران باید Firebase Storage و قوانین امن آن فعال شود.</p></div>`)}
-let qb=read('quiz-bank',[]), exam=null; const renderQB=()=>{const b=$('qBank');if(b)b.innerHTML=qb.map((q,i)=>`<div class="hp2-item"><b>${i+1}. ${safe(q.text)}</b><div class="hp2-muted">${safe(q.subject)} | ${safe(q.type)}</div><button data-qdel="${i}">حذف</button></div>`).join('')||'<p class="hp2-muted">بانک سؤال خالی است.</p>'};
-$('qAdd').onclick=()=>{let text=$('qText').value.trim(),type=$('qType').value,opts=$('qOptions').value.split('\n').map(x=>x.trim()).filter(Boolean),answer=$('qAnswer').value.trim();if(!text){$('qStatus').textContent='متن سؤال را بنویس.';return}if(type==='چهارگزینه‌ای'&&(opts.length<2||!$('qCorrect').value)){ $('qStatus').textContent='حداقل دو گزینه و شماره پاسخ درست را وارد کن.';return}qb.push({text,type,options:opts,correct:Number($('qCorrect').value)-1,answer,subject:$('qSubject').value,range:$('qRange').value,level:$('qLevel').value});store('quiz-bank',qb);$('qText').value='';$('qOptions').value='';$('qAnswer').value='';renderQB();$('qStatus').textContent='سؤال به بانک شخصی اضافه شد.'};
-$('qBank').onclick=e=>{let i=e.target.dataset.qdel;if(i!==undefined){qb.splice(+i,1);store('quiz-bank',qb);renderQB()}};
-$('qBuild').onclick=()=>{if(!qb.length){$('qStatus').textContent='ابتدا سؤال‌های خودت را به بانک اضافه کن.';return}let count=Math.min(100,Math.max(1,+$('qCount')?.value||qb.length));exam=qb.filter(q=>q.subject===$('qSubject').value);if(!exam.length)exam=qb.slice();exam=exam.slice(0,count);$('qExam').innerHTML=`<h3>آزمون ${safe($('qSubject').value)}</h3>`+exam.map((q,i)=>`<div class="hp2-item"><b>${i+1}. ${safe(q.text)}</b>${q.type==='چهارگزینه‌ای'?q.options.map((o,j)=>`<label class="hp2-option"><input type="radio" name="qe${i}" value="${j}"> ${safe(o)}</label>`).join(''):`<textarea id="qe${i}" placeholder="پاسخت..."></textarea>`}</div>`).join('')+`<button id="qSubmit">ثبت پاسخ‌ها و نمره</button><p id="qResult"></p>`;$('qSubmit').onclick=()=>{let score=0,marked=0;exam.forEach((q,i)=>{if(q.type==='چهارگزینه‌ای'){let v=document.querySelector('input[name="qe'+i+'"]:checked');if(v){marked++;if(+v.value===q.correct)score++}}else{let v=$('qe'+i).value.trim();if(v){marked++;if(q.answer&&v===q.answer)score++}}});$('qResult').textContent=`پاسخ داده‌شده: ${marked} از ${exam.length} | پاسخ‌های دقیقاً مطابق کلید: ${score}. پاسخ تشریحی نیازمند تصحیح انسانی است.`};};
-$('qPrint').onclick=()=>window.print();$('qExport').onclick=()=>download('hashtom-question-bank.json',JSON.stringify(qb,null,2),'application/json');$('qImport').onchange=async e=>{try{const a=JSON.parse(await e.target.files[0].text());if(Array.isArray(a)){qb.push(...a);store('quiz-bank',qb);renderQB();$('qStatus').textContent='بانک وارد شد.'}}catch{$('qStatus').textContent='فایل JSON معتبر نیست.'}};renderQB();
-let slides=[{title:'عنوان اسلاید اول',body:'متن خود را اینجا بنویس',notes:''}];const renderSlides=()=>{$('pSlides').innerHTML=slides.map((s,i)=>`<div class="hp2-item hp2-slide"><b>اسلاید ${i+1}</b><label>عنوان</label><input data-pt="${i}" value="${safe(s.title)}"><label>متن</label><textarea data-pb="${i}">${safe(s.body)}</textarea><label>یادداشت ارائه‌دهنده</label><textarea data-pn="${i}" placeholder="یادداشت اختیاری">${safe(s.notes)}</textarea><label>تصویر (اختیاری)</label><input type="file" accept="image/*" data-pi="${i}"><div class="hp2-actions"><button data-pup="${i}">↑ جابه‌جایی</button><button data-pdn="${i}">↓ جابه‌جایی</button><button data-pdel="${i}">حذف</button></div></div>`).join('')};
-$('pSlides').oninput=e=>{let i=e.target.dataset.pt??e.target.dataset.pb??e.target.dataset.pn;if(i!==undefined){if(e.target.dataset.pt!==undefined)slides[i].title=e.target.value;if(e.target.dataset.pb!==undefined)slides[i].body=e.target.value;if(e.target.dataset.pn!==undefined)slides[i].notes=e.target.value}};
-$('pSlides').onchange=e=>{if(e.target.dataset.pi!==undefined){let i=+e.target.dataset.pi,f=e.target.files[0];if(f){let r=new FileReader();r.onload=()=>slides[i].image=r.result;r.readAsDataURL(f)}}};$('pSlides').onclick=e=>{let i=+(e.target.dataset.pdel??e.target.dataset.pup??e.target.dataset.pdn);if(e.target.dataset.pdel!==undefined)slides.splice(i,1);else if(e.target.dataset.pup!==undefined&&i>0)[slides[i-1],slides[i]]=[slides[i],slides[i-1]];else if(e.target.dataset.pdn!==undefined&&i<slides.length-1)[slides[i+1],slides[i]]=[slides[i],slides[i+1]];renderSlides()};
-$('pAdd').onclick=()=>{slides.push({title:'اسلاید جدید',body:'متن اسلاید را وارد کن',notes:''});renderSlides()};$('pptManual').onclick=()=>{$('pAutoBox').classList.add('hp2-hidden');$('pManualBox').classList.remove('hp2-hidden')};$('pptAuto').onclick=()=>{$('pAutoBox').classList.remove('hp2-hidden');$('pManualBox').classList.remove('hp2-hidden')};
-$('pGenerate').onclick=()=>{let text=$('pSource').value.trim();if(!text){$('pStatus').textContent='متن منبع را وارد کن.';return}let n=Math.max(1,Math.min(60,+$('pCount').value||8)),parts=text.split(/(?<=[.!؟])\s+|\n+/).filter(Boolean),per=Math.ceil(parts.length/n);slides=[];if($('pIntro').checked)slides.push({title:$('pTitle').value||'ارائه آموزشی',body:'ارائه آموزشی پایه هشتم',notes:'معرفی موضوع'});for(let i=0;i<n;i++){let body=parts.slice(i*per,(i+1)*per).join(' ').trim();if(body)slides.push({title:'بخش '+(i+1),body,notes:$('pNotes').checked?'این بخش را با مثال توضیح بده.':''})}if($('pConclusion').checked)slides.push({title:'جمع‌بندی',body:'نکته‌های اصلی را مرور کن و پرسش‌ها را پاسخ بده.',notes:'از مخاطبان سؤال بپرس.'});renderSlides();$('pStatus').textContent='اسلایدها از متن واردشده ساخته شدند؛ عنوان‌ها و متن هر اسلاید قابل ویرایش است.'};
-$('pPreview').onclick=()=>{$('pPreviewBox').classList.remove('hp2-hidden');let i=0;const draw=()=>{let s=slides[i];$('pPreviewBox').innerHTML=`<div class="hp2-muted">پیش‌نمایش ${i+1} از ${slides.length}</div><h2>${safe(s.title)}</h2><p>${safe(s.body).replace(/\n/g,'<br>')}</p>${s.image?`<img src="${s.image}" style="max-width:100%;max-height:180px">`:''}<div class="hp2-actions"><button id="pPrevOne">قبلی</button><button id="pNextOne">بعدی</button></div>`;$('pPrevOne').onclick=()=>{i=(i-1+slides.length)%slides.length;draw()};$('pNextOne').onclick=()=>{i=(i+1)%slides.length;draw()}};if(slides.length)draw()};
-$('pPdf').onclick=()=>window.print();$('pExport').onclick=async()=>{try{if(!window.PptxGenJS)await loadScript('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js');let C=window.PptxGenJS||window.pptxgen;if(!C)throw Error('کتابخانه پاورپوینت در دسترس نیست');let ppt=new C();ppt.layout='LAYOUT_WIDE';ppt.author='Hashtom Plus';ppt.title=$('pTitle').value||'ارائه هشتم‌پلاس';let themes={green:['EAF5EE','126B45'],blue:['EAF2FF','174A7E'],purple:['F2ECFA','633B83'],dark:['242424','FFFFFF']},t=themes[$('pTheme').value];slides.forEach((s,i)=>{let sl=ppt.addSlide();sl.background={color:t[0]};sl.addText(s.title,{x:.7,y:.5,w:12,h:1,fontFace:'Arial',fontSize:+$('pSize').value+4,bold:true,color:t[1],align:'center',rtlMode:true});sl.addText(s.body,{x:1,y:1.8,w:11.3,h:4.7,fontFace:'Arial',fontSize:+$('pSize').value,color:$('pTheme').value==='dark'?'FFFFFF':'183B2B',rtlMode:true,valign:'mid',breakLine:false});if(s.image)sl.addImage({data:s.image,x:8.8,y:4.8,w:3.1,h:1.5});sl.addText(String(i+1),{x:12,y:6.8,w:.5,h:.3,fontSize:10,color:'718579'});if(s.notes)sl.addNotes(s.notes)});await ppt.writeFile({fileName:($('pTitle').value||'hashtom-plus').replace(/[\\/:*?"<>|]/g,'-')+'.pptx'});$('pStatus').textContent='فایل PPTX ساخته شد.'}catch(e){$('pStatus').textContent='ساخت PPTX ناموفق بود؛ اتصال اینترنت برای بارگذاری کتابخانه لازم است.'}};renderSlides();
-const getMind=()=>{let lines=$('mBranches').value.split('\n').filter(x=>x.trim()),root=[],stack=[];lines.forEach(line=>{let level=(line.match(/^\s*/)[0].length>=2?Math.floor(line.match(/^\s*/)[0].length/2):0),node={text:line.trim(),children:[]};if(level===0){root.push(node);stack=[node]}else{let parent=stack[Math.min(level-1,stack.length-1)];if(parent){parent.children.push(node);stack[level]=node}}});return root};const mindHTML=nodes=>'<ul>'+nodes.map(n=>`<li><span>${safe(n.text)}</span>${n.children.length?mindHTML(n.children):''}</li>`).join('')+'</ul>';$('mDraw').onclick=()=>{$('mCanvas').innerHTML=`<h3>${safe($('mTitle').value||'موضوع مرکزی')}</h3>${mindHTML(getMind())}`};$('mAdd').onclick=()=>{$('mBranches').value+=($('mBranches').value?'\n':'')+'شاخه جدید';$('mDraw').click()};$('mPng').onclick=()=>{let text=[$('mTitle').value||'ذهن‌نگاشت',$('mBranches').value].join('\n'),svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="100%" height="100%" fill="#f3f8f4"/><foreignObject x="35" y="30" width="1130" height="830"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Arial;direction:rtl;color:#183b2b;white-space:pre-wrap;font-size:25px;line-height:1.8"><h2>${safe($('mTitle').value||'ذهن‌نگاشت')}</h2>${safe($('mBranches').value)}</div></foreignObject></svg>`;let img=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));img.onload=()=>{let c=document.createElement('canvas');c.width=1200;c.height=900;c.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(url);let a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='hashtom-mindmap.png';a.click()};img.onerror=()=>{URL.revokeObjectURL(url);$('mStatus').textContent='خروجی تصویر ساخته نشد؛ از چاپ PDF استفاده کن.'};img.src=url};$('mPrint').onclick=()=>window.print();// Flashcards full CRUD + review tags
-let fc=read('flashcards',[]),fi=0,face=false,edit=-1;const filtered=()=>{let cat=$('fFilter').value,mode=$('fMode').value;return fc.map((x,i)=>({...x,_i:i})).filter(x=>(!cat||x.cat===cat)&&(mode==='all'||(mode==='new'&&!x.status)||(mode==='hard'&&x.status==='hard')||(mode==='easy'&&x.status==='easy')))};const fRender=()=>{let a=filtered();if(fi>=a.length)fi=0;let x=a[fi];$('fDisplay').innerHTML=x?`<div class="hp2-muted">${safe(x.cat||'بدون دسته')} | کارت ${fi+1} از ${a.length}</div><h3>${safe(face?x.a:x.q)}</h3>`:'کارت متناسب با این فیلتر وجود ندارد.';$('fStats').textContent=`کل کارت‌ها: ${fc.length} | بلدم: ${fc.filter(x=>x.status==='easy').length} | نیاز به مرور: ${fc.filter(x=>x.status==='hard').length}`;$('fList').innerHTML=fc.map((x,i)=>`<div class="hp2-item">${i+1}. ${safe(x.q)} <span class="hp2-muted">(${safe(x.cat)})</span></div>`).join('');let cats=[...new Set(fc.map(x=>x.cat).filter(Boolean))];$('fFilter').innerHTML='<option value="">همه دسته‌ها</option>'+cats.map(c=>`<option>${safe(c)}</option>`).join('')};$('fSave').onclick=()=>{let q=$('fQ').value.trim(),a=$('fA').value.trim();if(!q||!a)return;fc.push({q,a,cat:$('fCat').value,status:''});store('flashcards',fc);$('fQ').value='';$('fA').value='';fi=fc.length-1;fRender()};$('fShow').onclick=()=>{face=!face;fRender()};$('fNext').onclick=()=>{fi++;face=false;fRender()};$('fPrev').onclick=()=>{fi=Math.max(0,fi-1);face=false;fRender()};$('fHard').onclick=()=>{let x=filtered()[fi];if(x){fc[x._i].status='hard';store('flashcards',fc);fRender()}};$('fEasy').onclick=()=>{let x=filtered()[fi];if(x){fc[x._i].status='easy';store('flashcards',fc);fRender()}};$('fEdit').onclick=()=>{let x=filtered()[fi];if(!x)return;edit=x._i;$('fCat').value=fc[edit].cat;$('fQ').value=fc[edit].q;$('fA').value=fc[edit].a;$('fUpdate').classList.remove('hp2-hidden')};$('fUpdate').onclick=()=>{if(edit<0)return;fc[edit]={...fc[edit],q:$('fQ').value,a:$('fA').value,cat:$('fCat').value};store('flashcards',fc);edit=-1;$('fUpdate').classList.add('hp2-hidden');fRender()};$('fDelete').onclick=()=>{let x=filtered()[fi];if(x){fc.splice(x._i,1);store('flashcards',fc);fi=0;fRender()}};$('fShuffle').onclick=()=>{fc.sort(()=>Math.random()-.5);store('flashcards',fc);fi=0;fRender()};$('fFilter').onchange=$('fMode').onchange=()=>{fi=0;fRender()};$('fExport').onclick=()=>download('hashtom-flashcards.json',JSON.stringify(fc,null,2),'application/json');$('fImport').onchange=async e=>{try{let a=JSON.parse(await e.target.files[0].text());if(Array.isArray(a)){fc.push(...a);store('flashcards',fc);fRender()}}catch{alert('فایل JSON معتبر نیست')}};fRender();
+const loginBtn = document.getElementById("loginBtn");
+const enterSiteBtn = document.getElementById("enterSiteBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+const statusMessage = document.getElementById("statusMessage");
+const loginGate = document.getElementById("loginGate");
+const appShell = document.getElementById("appShell");
 
-// Extractive summary and exports
-let lastSummary='';$('sFile').onchange=async e=>{let f=e.target.files[0];if(f)$('sInput').value=await f.text()};$('sMake').onclick=()=>{let text=$('sInput').value.trim();if(!text){$('sOutput').hidden=false;$('sOutput').textContent='ابتدا متن را وارد کن.';return}let sentences=text.split(/(?<=[.!؟؛])\s+|\n+/).map(x=>x.trim()).filter(x=>x.length>12),mode=$('sMode').value,n=mode==='quick'?Math.max(1,Math.ceil(sentences.length*.2)):mode==='exam'?Math.max(1,Math.ceil(sentences.length*.4)):mode==='key'?Math.max(1,Math.ceil(sentences.length*.3)):Math.max(1,Math.ceil(sentences.length*.65));let selected=sentences.slice(0,n);if(mode==='key'){let terms=[...new Set((text.match(/[\u0600-\u06FF]{5,}/g)||[]))].filter(w=>!['برای','است','باشد','اینکه','می‌شود','هستند'].includes(w)).slice(0,15);lastSummary='نکات منتخب:\n'+selected.map(x=>'• '+x).join('\n')+'\n\nواژه‌های پرتکرار احتمالی: '+terms.join('، ')}else lastSummary=selected.map(x=>'• '+x).join('\n');$('sOutput').hidden=false;$('sOutput').textContent=lastSummary||text.slice(0,700)};$('sCopy').onclick=async()=>{if(lastSummary)try{await navigator.clipboard.writeText(lastSummary);$('sOutput').textContent=lastSummary+'\n\n(کپی شد)'}catch{$('sOutput').textContent='امکان کپی خودکار نیست؛ متن را انتخاب کن.'}};$('sTxt').onclick=()=>lastSummary&&download('kholase-hashtom.txt',lastSummary,'text/plain;charset=utf-8');$('sPrint').onclick=()=>window.print();
+let currentUser = null;
 
-// Educational game builder and playable quiz
-let games=read('game-bank',[]),gameOrder=[],gi=0,gscore=0;const gameRender=()=>{$('gStatus').textContent=`تعداد سؤال‌های بانک بازی: ${games.length}`};$('gAdd').onclick=()=>{let q=$('gQuestion').value.trim(),ans=$('gAnswer').value.trim(),opts=$('gOptions').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!q||!ans){$('gStatus').textContent='سؤال و پاسخ درست را وارد کن.';return}games.push({q,ans,opts,topic:$('gTopic').value,type:$('gType').value});store('game-bank',games);$('gQuestion').value='';$('gAnswer').value='';$('gOptions').value='';gameRender()};$('gClear').onclick=()=>{games=[];store('game-bank',games);$('gPlay').innerHTML='';gameRender()};$('gStart').onclick=()=>{if(!games.length){$('gStatus').textContent='ابتدا بانک سؤال بازی را بساز.';return}gameOrder=games.map((_,i)=>i).sort(()=>Math.random()-.5);gi=0;gscore=0;playGame()};function playGame(){if(gi>=gameOrder.length){$('gPlay').innerHTML=`<h3>بازی تمام شد!</h3><p>امتیاز: ${gscore} از ${gameOrder.length}</p><button id="gAgain">بازی دوباره</button>`;$('gAgain').onclick=$('gStart').onclick;return}let q=games[gameOrder[gi]],opts=q.opts.length?q.opts:[q.ans];$('gPlay').innerHTML=`<div class="hp2-item"><div class="hp2-muted">سؤال ${gi+1} از ${gameOrder.length} | امتیاز ${gscore}</div><h3>${safe(q.q)}</h3>${opts.map((o,i)=>`<label class="hp2-option"><input type="radio" name="gChoice" value="${i}"> ${safe(o)}</label>`).join('')}<button id="gCheck">بررسی پاسخ</button><p id="gFeedback"></p><button id="gNext" class="hp2-hidden">سؤال بعدی</button></div>`;$('gCheck').onclick=()=>{let v=document.querySelector('input[name="gChoice"]:checked');if(!v){$('gFeedback').textContent='یک گزینه انتخاب کن.';return}let correct=q.opts.length?opts[+v.value]===q.ans:opts[+v.value]===q.ans;if(correct){gscore++;$('gFeedback').textContent='آفرین! پاسخ درست است.'}else $('gFeedback').textContent='پاسخ درست: '+q.ans;$('gNext').classList.remove('hp2-hidden');$('gCheck').disabled=true};$('gNext').onclick=()=>{gi++;playGame()}}gameRender();
+function message(text) {
+ if (statusMessage) statusMessage.textContent = text;
+}
 
-// Profile picture preview saved per signed-in user locally
-const pKey=()=> 'hp2-profile-image-'+(window.currentHashtomUser?.uid||'guest');const savedImg=read('profile-image',null);const loadImg=()=>{let src=localStorage.getItem(pKey());if(src){$('profileImagePreview').src=src;$('profileImagePreview').hidden=false}};loadImg();$('profileImageInput').onchange=e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return;$('profileImageStatus').textContent='تصویر انتخاب شد؛ برای ذخیره روی این دستگاه دکمه ذخیره را بزن.';let r=new FileReader();r.onload=()=>{$('profileImagePreview').src=r.result;$('profileImagePreview').hidden=false};r.readAsDataURL(f)};$('profileImageSave').onclick=()=>{let f=$('profileImageInput').files[0];if(!f){$('profileImageStatus').textContent='ابتدا تصویر را انتخاب کن.';return}let r=new FileReader();r.onload=()=>{try{localStorage.setItem(pKey(),r.result);$('profileImageStatus').textContent='تصویر پروفایل روی همین دستگاه ذخیره شد.'}catch{$('profileImageStatus').textContent='حجم تصویر زیاد است؛ یک تصویر کم‌حجم‌تر انتخاب کن.'}};r.readAsDataURL(f)};$('profileImageRemove').onclick=()=>{localStorage.removeItem(pKey());$('profileImagePreview').removeAttribute('src');$('profileImagePreview').hidden=true;$('profileImageStatus').textContent='تصویر از این دستگاه حذف شد.'};
+function showApp() {
+ if (loginGate) loginGate.hidden = true;
+ if (appShell) appShell.hidden = false;
+}
 
-function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}function loadScript(src){return new Promise((ok,no)=>{let s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-})();
+function showLogin() {
+ if (loginGate) loginGate.hidden = false;
+ if (appShell) appShell.hidden = true;
+ if (enterSiteBtn) enterSiteBtn.hidden = true;
+}
 
-</script>
-<script type="module">
-// مخزن PDF گام‌به‌گام؛ از همان Firebase App و ورود گوگل سایت استفاده می‌کند.
-import {getApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import {getStorage,ref,uploadBytes,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
-const STEP_ADMIN_EMAIL="yasin.king12009872@gmail.com";
-const stepApp=getApp(),stepAuth=getAuth(stepApp),stepDb=getFirestore(stepApp),stepStorage=getStorage(stepApp);
-let stepUser=null;
-const step$=id=>document.getElementById(id);
-const stepSafe=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const stepIsAdmin=()=>!!(stepUser&&stepUser.email&&stepUser.email.toLowerCase()===STEP_ADMIN_EMAIL&&stepUser.emailVerified);
-function stepStatus(m){const el=step$("stepAdminStatus");if(el)el.textContent=m;}
-function stepPanel(){const el=step$("stepAdminPanel");if(el)el.hidden=!stepIsAdmin();}
-async function stepLoad(){const box=step$("stepFilesList");if(!box)return;box.textContent="در حال دریافت فایل‌ها...";try{const snap=await getDocs(collection(stepDb,"stepFiles"));const subj=step$("stepFilterSubject")?.value||"",chapter=(step$("stepFilterChapter")?.value||"").trim().toLowerCase();const rows=[];snap.forEach(d=>{const x=d.data();if(subj&&x.subject!==subj)return;if(chapter&&!String(x.chapter||"").toLowerCase().includes(chapter))return;rows.push({id:d.id,...x});});rows.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));if(!rows.length){box.textContent="هنوز فایلی برای این درس ثبت نشده است.";return;}box.innerHTML=rows.map(x=>`<article class="step-file-card"><h4>${stepSafe(x.title)}</h4><p>درس: ${stepSafe(x.subject)} | فصل: ${stepSafe(x.chapter)}</p><p>${stepSafe(x.page||"")}</p><a href="${stepSafe(x.downloadURL)}" target="_blank" rel="noopener">مشاهده و دریافت PDF</a>${stepIsAdmin()?` <button type="button" data-step-delete="${stepSafe(x.id)}">حذف</button>`:""}</article>`).join("");box.querySelectorAll("[data-step-delete]").forEach(b=>b.addEventListener("click",()=>stepDelete(b.dataset.stepDelete)));}catch(e){console.error(e);box.textContent="دریافت فایل‌ها ناموفق بود: "+e.message;}}
-async function stepUpload(){if(!stepIsAdmin()){stepStatus("این حساب مدیر مجاز نیست.");return;}const title=step$("stepAdminTitle").value.trim(),subject=step$("stepAdminSubject").value,chapter=step$("stepAdminChapter").value.trim(),page=step$("stepAdminPage").value.trim(),file=step$("stepAdminFile").files[0];if(!title||!chapter||!file){stepStatus("عنوان، فصل و فایل PDF را وارد کن.");return;}if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){stepStatus("فقط فایل PDF مجاز است.");return;}if(file.size>20*1024*1024){stepStatus("حجم فایل باید کمتر از ۲۰ مگابایت باشد.");return;}const btn=step$("stepAdminUpload");btn.disabled=true;stepStatus("در حال بارگذاری...");let storagePath="";try{const safeName=file.name.replace(/[^\w.\-آ-ی]/g,"_");storagePath=`step-files/${stepUser.uid}/${Date.now()}_${safeName}`;const fileRef=ref(stepStorage,storagePath);await uploadBytes(fileRef,file,{contentType:"application/pdf"});const downloadURL=await getDownloadURL(fileRef);await addDoc(collection(stepDb,"stepFiles"),{title,subject,chapter,page,fileName:file.name,storagePath,downloadURL,createdBy:stepUser.uid,createdByEmail:stepUser.email,createdAt:serverTimestamp()});stepStatus("PDF با موفقیت منتشر شد.");step$("stepAdminTitle").value="";step$("stepAdminChapter").value="";step$("stepAdminPage").value="";step$("stepAdminFile").value="";await stepLoad();}catch(e){console.error(e);stepStatus("بارگذاری ناموفق بود: "+e.message);if(storagePath){try{await deleteObject(ref(stepStorage,storagePath));}catch(_){}}}finally{btn.disabled=false;}}
-async function stepDelete(id){if(!stepIsAdmin()||!confirm("این PDF برای همه حذف شود؟"))return;try{const snap=await getDocs(collection(stepDb,"stepFiles"));const found=snap.docs.find(d=>d.id===id);if(!found)return;const data=found.data();if(data.storagePath)await deleteObject(ref(stepStorage,data.storagePath));await deleteDoc(doc(stepDb,"stepFiles",id));stepStatus("فایل حذف شد.");await stepLoad();}catch(e){console.error(e);stepStatus("حذف ناموفق بود: "+e.message);}}
-step$("stepAdminUpload")?.addEventListener("click",stepUpload);step$("stepFilterSubject")?.addEventListener("change",stepLoad);let stepTimer;step$("stepFilterChapter")?.addEventListener("input",()=>{clearTimeout(stepTimer);stepTimer=setTimeout(stepLoad,250);});
-onAuthStateChanged(stepAuth,user=>{stepUser=user;stepPanel();stepLoad();});
+loginBtn?.addEventListener("click", async () => {
+ try {
+  message("در حال اتصال به حساب گوگل...");
+
+  const result = await signInWithPopup(auth, provider);
+
+  currentUser = result.user;
+
+  message("حساب گوگل انتخاب شد. برای ورود به سایت دکمه زیر را بزن.");
+
+  if (enterSiteBtn) {
+   enterSiteBtn.hidden = false;
+  }
+
+ } catch (error) {
+  console.error(error);
+  message("ورود انجام نشد: " + error.message);
+ }
+});
+
+enterSiteBtn?.addEventListener("click", () => {
+ if (!currentUser) {
+  message("ابتدا با حساب گوگل وارد شو.");
+  return;
+ }
+
+ showApp();
+
+ const profile = document.getElementById("profileInfo");
+
+ if (profile) {
+  profile.textContent =
+   "نام: " + (currentUser.displayName || "کاربر") +
+   " | ایمیل: " + currentUser.email;
+ }
+
+ document.dispatchEvent(
+  new CustomEvent("hp-user-ready", {
+   detail: { user: currentUser }
+  })
+});
+
+logoutBtn?.addEventListener("click", async () => {
+ try {
+  await signOut(auth);
+  currentUser = null;
+  showLogin();
+  message("از حساب خود خارج شدی.");
+ } catch (error) {
+  console.error(error);
+  message("خروج از حساب انجام نشد.");
+ }
+});
+
+onAuthStateChanged(auth, user => {
+ currentUser = user;
+
+ if (user) {
+  message("حساب گوگل شناسایی شد. برای ورود به سایت دکمه ورود را بزن.");
+  if (enterSiteBtn) enterSiteBtn.hidden = false;
+  if (appShell) appShell.hidden = true;
+  if (loginGate) loginGate.hidden = false;
+ } else {
+  showLogin();
+  message("برای استفاده از هشتم‌پلاس وارد حساب گوگل شو.");
+ }
+});
+
+/* مدیریت فایل‌های گام‌به‌گام در قسمت بعدی */
+window.hpFirebase = {
+ auth,
+ db,
+ storage,
+ collection,
+ addDoc,
+ getDocs,
+ query,
+ where,
+ serverTimestamp,
+ ref,
+ uploadBytes,
+ getDownloadURL,
+ currentUser: () => currentUser,
+ adminEmail: ADMIN_EMAIL
+};
+
+</script><script type="module">
+const waitForFirebase = () => window.hpFirebase;
+
+const firebase = waitForFirebase();
+
+if (!firebase) {
+ console.error("اتصال Firebase پیدا نشد.");
+} else {
+ const {
+  db,
+  storage,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  where,
+  serverTimestamp,
+  ref,
+  uploadBytes,
+  getDownloadURL,
+  currentUser,
+  adminEmail
+ } = firebase;
+
+ const adminPanel = document.getElementById("stepAdminPanel");
+ const uploadButton = document.getElementById("stepUploadBtn");
+ const searchButton = document.getElementById("stepSearchBtn");
+
+ function status(id, text) {
+  const element = document.getElementById(id);
+  if (element) element.textContent = text;
+ }
+
+ function isAdmin() {
+  const user = currentUser();
+  return !!user && user.email === adminEmail;
+ }
+
+ document.addEventListener("hp-user-ready", () => {
+  if (adminPanel) {
+   adminPanel.hidden = !isAdmin();
+  }
+ });
+
+ /* بارگذاری PDF توسط مدیر */
+ uploadButton?.addEventListener("click", async () => {
+  if (!isAdmin()) {
+   status("stepUploadStatus", "فقط مدیر سایت اجازه بارگذاری دارد.");
+   return;
+  }
+
+  const file = document.getElementById("stepPdfFile").files[0];
+  const subject = document.getElementById("stepAdminSubject").value;
+  const lesson = document.getElementById("stepAdminLesson").value;
+  const page = document.getElementById("stepAdminPage").value;
+  const exercise = document.getElementById("stepAdminExercise").value.trim();
+
+  if (!file || file.type !== "application/pdf") {
+   status("stepUploadStatus", "لطفاً یک فایل PDF معتبر انتخاب کن.");
+   return;
+  }
+
+  if (!lesson || !page || !exercise) {
+   status("stepUploadStatus", "اطلاعات درس، صفحه و تمرین را کامل کن.");
+   return;
+  }
+
+  if (file.size > 15 * 1024 * 1024) {
+   status("stepUploadStatus", "حجم فایل باید کمتر از ۱۵ مگابایت باشد.");
+   return;
+  }
+
+  uploadButton.disabled = true;
+  status("stepUploadStatus", "در حال بارگذاری فایل...");
+
+  try {
+   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+   const filePath =
+    "step-pdfs/" + Date.now() + "-" + safeName;
+
+   const fileRef = ref(storage, filePath);
+
+   await uploadBytes(fileRef, file, {
+    contentType: "application/pdf"
+   });
+
+   const downloadURL = await getDownloadURL(fileRef);
+
+   await addDoc(collection(db, "stepFiles"), {
+    subject,
+    lesson: Number(lesson),
+    page: Number(page),
+    exercise,
+    fileName: file.name,
+    filePath,
+    downloadURL,
+    createdAt: serverTimestamp(),
+    createdBy: currentUser().email
+   });
+
+   status("stepUploadStatus", "فایل با موفقیت ثبت شد.");
+   document.getElementById("stepPdfFile").value = "";
+
+  } catch (error) {
+   console.error(error);
+   status("stepUploadStatus", "خطا در بارگذاری: " + error.message);
+  } finally {
+   uploadButton.disabled = false;
+  }
+ });
+
+ /* جست‌وجوی PDF */
+ searchButton?.addEventListener("click", async () => {
+  const subject = document.getElementById("stepSubject").value;
+  const lesson = Number(document.getElementById("stepLesson").value);
+  const page = Number(document.getElementById("stepPageNumber").value);
+  const exercise = document.getElementById("stepExercise").value.trim();
+
+  const results = document.getElementById("stepResults");
+
+  if (!lesson || !page || !exercise) {
+   results.hidden = false;
+   results.textContent = "شماره درس، صفحه و تمرین را کامل وارد کن.";
+   return;
+  }
+
+  results.hidden = false;
+  results.textContent = "در حال جست‌وجو...";
+
+  try {
+   const filesRef = collection(db, "stepFiles");
+
+   const searchQuery = query(
+    filesRef,
+    where("subject", "==", subject),
+    where("lesson", "==", lesson),
+    where("page", "==", page)
+   );
+
+   const snapshot = await getDocs(searchQuery);
+
+   const matches = [];
+
+   snapshot.forEach(doc => {
+    const data = doc.data();
+
+    if (
+     String(data.exercise).trim().toLowerCase() ===
+     exercise.toLowerCase()
+    ) {
+     matches.push(data);
+    }
+   });
+
+   if (!matches.length) {
+    results.textContent = "فایلی برای این تمرین پیدا نشد.";
+    return;
+   }
+
+   results.innerHTML = matches.map(file => `
+    <div class="card">
+     <h3>${escapeHTML(file.fileName)}</h3>
+     <p>کتاب: ${escapeHTML(file.subject)}</p>
+     <p>درس: ${file.lesson} | صفحه: ${file.page}</p>
+     <p>تمرین: ${escapeHTML(file.exercise)}</p>
+     <a href="${escapeHTML(file.downloadURL)}"
+       target="_blank" rel="noopener">
+       📄 مشاهده و دریافت PDF
+     </a>
+    </div>
+   `).join("");
+
+  } catch (error) {
+   console.error(error);
+   results.textContent =
+    "خطا در جست‌وجو. تنظیمات Firestore را بررسی کن.";
+  }
+ });
+}
+</script><script>
+/* بررسی اولیه بخش‌های سایت */
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("هشتم‌پلاس آماده اجراست.");
+
+  const year = new Date().getFullYear();
+  const footerYear = document.getElementById("footerYear");
+
+  if (footerYear) {
+    footerYear.textContent = year;
+  }
+
+  /* جلوگیری از ارسال فرم با Enter در فیلدهای عددی */
+  document.querySelectorAll("input[type='number']").forEach(input => {
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+      }
+    });
+  });
+});
 </script>
 
 </body>
