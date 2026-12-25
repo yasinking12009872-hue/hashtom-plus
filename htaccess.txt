@@ -1,0 +1,22 @@
+# هشتم‌پلاس - تنظیمات Apache
+# فایل را با همین نام دقیقِ .htaccess در کنار index.php و api.php قرار بده.
+
+Options -Indexes
+DirectoryIndex index.php
+
+# جلوگیری از دسترسی مستقیم به فایل‌های پیکربندی و دیتابیس
+<FilesMatch "^(schema\.sql|\.env|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+# جلوگیری از نمایش فایل‌های مخفی
+<FilesMatch "^\.(?!well-known/)">
+    Require all denied
+</FilesMatch>
+
+# امنیت پایه برای فایل‌های PHP
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
