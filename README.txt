@@ -1,17 +1,27 @@
-Hashtom Plus - PHP/MySQL starter
+هشتم‌پلاس - بسته PHP برای Wasmer
 
-Files:
-- index.php: original Hashtom Plus interface with Firebase/Google login removed and PHP-backed register/login forms.
-- api.php: PHP session authentication, MySQL users table auto-creation, password_hash/password_verify.
-- .htaccess: disables directory listing and blocks direct access to documentation/schema files.
+فایل‌های این بسته را در ریشه مخزن پروژه قرار بده و فایل‌های هم‌نام را جایگزین کن.
 
-Host environment variables required:
-DB_HOST, DB_NAME, DB_USERNAME, DB_PASSWORD, DB_PORT
-These should be injected by the Wasmer MySQL integration. Never paste database passwords into public files.
+امکانات افزوده‌شده:
+- کتابخانه ۱۳ عنوان کتاب پایه هشتم
+- بارگذاری PDF برای چهار نوع: کتاب اصلی، گام‌به‌گام، نمونه‌سؤال و جزوه
+- دسته‌بندی فایل بر اساس کتاب و فصل
+- جست‌وجوی کتاب‌ها و فایل‌های ثبت‌شده
+- نشانک صفحه، یادداشت شخصی و پیگیری فصل‌ها با ذخیره در پایگاه داده هر حساب
+- آزمون آنلاین چهارگزینه‌ای با پاسخ تشریحی؛ مدیر سؤال و پاسخ را در پنل ثبت می‌کند
+- مدیر اصلی: yasin13
+- مدیر دوم: mohammad taha (با فاصله دقیق)
+- همه عملیات تغییردهنده مدیر دوم به‌صورت درخواست در پنل مدیر اصلی نمایش داده می‌شود و تا تأیید اجرا نمی‌شود.
+- تاریخچه درخواست‌ها و فعالیت مدیران
 
-Important:
-1. Upload/deploy these files to the PHP app root, not to GitHub Pages as a static site.
-2. The PHP runtime must have PDO MySQL enabled.
-3. Enable HTTPS before real users register.
-4. Test account creation, logout, and login before publishing the address.
-5. The old app's learning tools and visual layout are preserved from the recovered HTML file. Profile preferences remain browser-local; this package only makes account registration/login server-backed. It does not yet sync all learning progress across devices.
+نکات نصب:
+1) نسخه PHP 8.3 یا بالاتر و MySQL 8 لازم است.
+2) متغیرهای DB_HOST, DB_NAME, DB_USERNAME, DB_PASSWORD و در صورت نیاز DB_PORT باید در میزبان تنظیم باشند.
+3) این بسته از جدول کاربران و فایل‌های گام‌به‌گام قبلی استفاده می‌کند و جدول‌های جدید را خودکار ایجاد می‌کند.
+4) پوشه‌های uploads/library و uploads/pending و uploads/steps باید قابل نوشتن توسط PHP باشند.
+5) فایل‌های PDF در پوشه uploads ذخیره می‌شوند. پایداری این پوشه در استقرارهای جدید را در تنظیمات میزبان بررسی کن؛ اگر فضای فایل میزبان موقتی باشد، باید فضای ذخیره‌سازی دائمی جداگانه تنظیم شود.
+6) برای مدیر دوم، حسابی با نام کاربری دقیق mohammad taha بساز. نام نمایشی او می‌تواند محمد طاها باشد.
+7) تأیید درخواست‌های مدیر دوم در صفحه admin.php انجام می‌شود. اعلان در صفحه اصلی برای مدیر اصلی ظاهر می‌شود و شمار درخواست‌ها هر ۲۰ ثانیه بررسی می‌شود.
+
+آدرس پنل: /admin.php
+آدرس صفحه اصلی: /index.php
